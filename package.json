@@ -1,0 +1,80 @@
+{
+    "name": "cm-hexagonal-nodejs-op-template",
+    "version": "1.0.0",
+    "main": "dist/infrastructure/api/Server.js",
+    "description": "Proyecto que contiene la plantilla para los microservicios de Coordinadora",
+    "license": "UNLICENSED",
+    "private": true,
+    "author": {
+        "email": "it@coordinadora.com",
+        "name": "Coordinadora Mercantil S.A"
+    },
+    "scripts": {
+        "build": "rimraf dist && tsc -p tsconfig.build.json",
+        "infra-as-code": "echo Infrastructure as code",
+        "lint": "eslint . --ext .ts --fix",
+        "format": "prettier --write \"./src/**/*.ts\"",
+        "format-check": "prettier --list-different \"./src/**/*.ts\"",
+        "dev": "tsc-watch -p tsconfig.build.json --onSuccess \"node dist/infrastructure/api/Server.js\"",
+        "start": "node dist/infrastructure/api/Server.js",
+        "start:debug": "tsc-watch -p tsconfig.build.json --onSuccess \"node --inspect-brk dist/infrastructure/api/Server.js\"",
+        "test": "jest --color --verbose --no-cache",
+        "coverage": "jest --coverage",
+        "release": "standard-version",
+        "deploy:dev": "ENV=dev sh deploy/deploy.sh",
+        "deploy:testing": "ENV=testing sh deploy/deploy.sh",
+        "deploy:prod": "ENV=production sh deploy/deploy.sh",
+        "husky:install": "husky install",
+        "pre-commit": "yarn test && yarn lint"
+    },
+    "dependencies": {
+        "@fastify/cors": "^7.0.0",
+        "@fastify/formbody": "^6.0.0",
+        "@fastify/helmet": "^8.0.0",
+        "@fastify/swagger": "^6.0.0",
+        "@google-cloud/firestore": "5.0.2",
+        "crypto": "^1.0.1",
+        "dotenv": "^16.0.0",
+        "fastify": "^3.28.0",
+        "inversify": "6.0.1",
+        "joi": "17.6.0",
+        "module-alias": "2.2.2",
+        "pg-promise": "^10.11.1",
+        "reflect-metadata": "0.1.13"
+    },
+    "devDependencies": {
+        "@commitlint/cli": "16.2.4",
+        "@commitlint/config-conventional": "16.2.4",
+        "@types/jest": "27.4.1",
+        "@types/node": "17.0.29",
+        "@types/supertest": "2.0.12",
+        "@typescript-eslint/eslint-plugin": "5.21.0",
+        "@typescript-eslint/parser": "5.21.0",
+        "eslint": "8.14.0",
+        "eslint-config-prettier": "8.5.0",
+        "eslint-plugin-prettier": "4.0.0",
+        "husky": "7.0.4",
+        "jest": "27.5.1",
+        "mock-cloud-firestore": "^0.12.0",
+        "prettier": "2.6.2",
+        "rimraf": "3.0.2",
+        "standard-version": "9.3.2",
+        "ts-jest": "27.1.4",
+        "ts-node": "10.7.0",
+        "tsc-watch": "5.0.3",
+        "typescript": "4.6.3"
+    },
+    "_moduleAliases": {
+        "@application": "dist/application",
+        "@domain": "dist/domain",
+        "@infrastructure": "dist/infrastructure",
+        "@configuration": "dist/configuration",
+        "@util": "dist/util"
+    },
+    "husky": {
+        "hooks": {
+            "pre-commit": "yarn pre-commit",
+            "commit-msg": "commitlint -E HUSKY_GIT_PARAMS"
+        }
+    }
+}

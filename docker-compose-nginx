@@ -1,0 +1,39 @@
+version: "3.7"
+
+services:
+    nginx-proxy:
+        restart: always
+        image: jwilder/nginx-proxy:alpine
+        volumes:
+            - /var/run/docker.sock:/tmp/docker.sock:ro
+        environment:
+            - DEFAULT_HOST=proxy.microservice
+        depends_on:
+            - microservice
+        ports:
+            - "3000:80"
+        logging:
+            driver: "json-file"
+            options:
+                max-size: '5m'
+                max-file: '10'
+    microservice:
+        restart: always
+        build: .
+        env_file: .env
+        environment:
+            - VIRTUAL_HOST=proxy.microservice
+        volumes:
+            - .:/microservice
+            - node_modules:/microservice/node_modules
+        # logging:
+        #     driver: "fluentd"
+        #     options:
+        #         fluentd-address: localhost:24224
+        #         tag: microservice
+volumes:
+    node_modules:
+networks:
+    default:
+        external:
+            name: br0
