@@ -4,7 +4,7 @@ services:
         restart: always
         image: dockercloud/haproxy
         links:
-            - cm-microservice
+            - ms-sigo-configuracones-back
         volumes:
             - /var/run/docker.sock:/var/run/docker.sock
         environment:
@@ -13,14 +13,14 @@ services:
             TIMEOUT_CLIENT: "300s"
             TIMEOUT_SERVER: "300s"
         ports:
-            - '4119:8080'
+            - '4186:8080'
         logging:
             driver: 'json-file'
             options:
                 max-size: '5m'
                 max-file: '5'
-                labels: cm-microservice-lb-log
-    cm-microservice:
+                labels: ms-sigo-configuracones-back
+    ms-sigo-configuracones-back:
         restart: always
         build: .
         env_file: .env
@@ -28,14 +28,14 @@ services:
         environment:
             - 'VIRTUAL_HOST=*:8080'
         volumes:
-            - .:/cm-microservice
-            - node_modules:/cm-microservice/node_modules
+            - .:/ms-sigo-configuracones-back
+            - node_modules:/ms-sigo-configuracones-back/node_modules
         logging:
             driver: 'json-file'
             options:
                 max-size: '5m'
                 max-file: '5'
-                labels: cm-microservice-log
+                labels: ms-sigo-configuracones-back-log
 volumes:
     node_modules:
 networks:

@@ -1,8 +1,6 @@
 import { FastifyInstance } from 'fastify';
-import { example } from './ExampleRouter';
-import { exampleGetSchema, examplePostSchema } from '../swagger';
+import { equipoSugeridoRoutter } from './EquipoSugeridoRoutter';
 
 export const initRoutes = async (application: FastifyInstance): Promise<void> => {
-    application.get('/', exampleGetSchema, example);
-    application.post('/', examplePostSchema, example);
+    application.get('/equipo-sugerido/inicio/:inicio/fin/:fin/terminal/:terminal/tipo-equipo/:tipo_equipo', equipoSugeridoRoutter);
 };
