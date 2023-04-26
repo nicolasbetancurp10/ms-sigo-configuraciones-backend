@@ -3,7 +3,7 @@ export const findFirstCodigoEquipo = (codigos_equipos: number[], maximo: number,
     let numeroDisponible = null;
 
     for (minimo; minimo <= maximo; minimo++) {
-        if (!numerosPresentes.has(minimo)) {
+        if (!numerosPresentes.has(+minimo)) {
             numeroDisponible = minimo;
             break;
         }
