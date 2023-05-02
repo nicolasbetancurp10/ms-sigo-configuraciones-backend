@@ -1,1 +1,1 @@
-export * from './ExampleDAO';
+export * from './EquiposDAO';
