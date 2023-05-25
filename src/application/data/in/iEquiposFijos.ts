@@ -21,6 +21,7 @@ export interface iEquiposFijos {
     largo: string;
     ancho: string;
     alto: string;
+    dane_departamento: string;
     visualizacion_widget: boolean;
     horario_detallado: DetalleHorario[];
 }

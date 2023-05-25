@@ -29,4 +29,5 @@ export const iEquiposFijosSchema = Joi.object<iEquiposFijos>({
     alto: Joi.string().required().messages(messages('alto')),
     horario_detallado: horarioDetalladoSchema.required().messages(messages('horario_detallado')),
     visualizacion_widget: Joi.boolean().required().messages(messages('visualizacion_widget')),
+    dane_departamento: Joi.string().required().messages(messages('dane_departamento')),
 });
