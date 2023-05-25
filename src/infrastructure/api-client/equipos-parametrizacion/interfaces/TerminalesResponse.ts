@@ -1,4 +1,4 @@
-export interface TerminalesResponse {
+export interface EquiposResponse {
     isError: boolean;
-    data: { codigo_terminal: number } | null;
+    data: string[] | null | string;
 }
