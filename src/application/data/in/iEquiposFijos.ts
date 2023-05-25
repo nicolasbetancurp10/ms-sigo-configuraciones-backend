@@ -1,0 +1,25 @@
+interface DetalleHorario {
+    dia: string;
+    hora_inicio: string;
+    hora_fin: string;
+    venticuatro_horas: boolean;
+    activo: boolean;
+}
+
+export interface iEquiposFijos {
+    nombre: string;
+    codigo_droop: string;
+    usuario_equipo: string;
+    fijo_principal: string;
+    Correo: string;
+    codigo_dane: string;
+    departamento: string;
+    ciudad: string;
+    direccion: string;
+    activo: boolean;
+    telefono: string;
+    largo: string;
+    ancho: string;
+    alto: string;
+    horario_detallado: DetalleHorario[];
+}

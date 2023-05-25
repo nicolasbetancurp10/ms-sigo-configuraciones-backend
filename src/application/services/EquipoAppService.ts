@@ -1,6 +1,6 @@
 import { injectable } from 'inversify';
 import { Result, Response } from '@domain/response';
-import { IEquipoSugerido } from '@application/data/in';
+import { IEquipoSugerido, iEquiposFijos } from '@application/data/in';
 import { DEPENDENCY_CONTAINER, TYPES } from '@configuration';
 import { EquipoRepository } from '@domain/repository';
 import { filterRange, findFirstCodigoEquipo } from '@domain/services';
@@ -26,5 +26,9 @@ export class EquipoService {
         if (data.fin < 0 || data.inicio < 0) errores.push('No es permitido ingresar números negativos');
         if (data.fin < data.inicio) errores.push('El rango inicio no puede ser mayor al rango fin');
         return errores;
+    }
+    async createEquipoFijo(data: iEquiposFijos): Promise<Response<string | null>> {
+        console.log(data);
+        return Result.ok('Equipo creado');
     }
 }
