@@ -1,0 +1,14 @@
+import Joi from 'joi';
+import { messages } from './util';
+import { IEquipoMovil } from '@application/data/in';
+
+export const equipoMovilSchema = Joi.object<IEquipoMovil>({
+    nombre: Joi.string().required().messages(messages('nombre')),
+    codigo_equipo: Joi.string().required().messages(messages('codigo_equipo')),
+    usuario: Joi.string().required().messages(messages('usuario')),
+    id_categoria: Joi.number().required().messages(messages('id_categoria')),
+    terminal: Joi.number().required().messages(messages('terminal')),
+    id_atributos: Joi.array().items(Joi.string()).required().messages(messages('id_atributos')),
+    activo: Joi.boolean().required().messages(messages('activo')),
+    exige_movil: Joi.boolean().required().messages(messages('exige_movil')),
+});

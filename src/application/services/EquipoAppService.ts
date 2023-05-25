@@ -1,6 +1,6 @@
 import { injectable } from 'inversify';
 import { Result, Response } from '@domain/response';
-import { IEquipoSugerido, iEquiposFijos } from '@application/data/in';
+import { IEquipoMovil, IEquipoSugerido, iEquiposFijos } from '@application/data/in';
 import { DEPENDENCY_CONTAINER, TYPES } from '@configuration';
 import { EquipoRepository } from '@domain/repository';
 import { filterRange, findFirstCodigoEquipo } from '@domain/services';
@@ -28,6 +28,10 @@ export class EquipoService {
         return errores;
     }
     async createEquipoFijo(data: iEquiposFijos): Promise<Response<string | null>> {
+        console.log(data);
+        return Result.ok('Equipo creado');
+    }
+    async createEquipoMovil(data: IEquipoMovil): Promise<Response<string | null>> {
         console.log(data);
         return Result.ok('Equipo creado');
     }
