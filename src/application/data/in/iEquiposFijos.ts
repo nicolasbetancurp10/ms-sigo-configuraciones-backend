@@ -11,7 +11,7 @@ export interface iEquiposFijos {
     codigo_droop: string;
     usuario_equipo: string;
     fijo_principal: string;
-    Correo: string;
+    correo: string;
     codigo_dane: string;
     departamento: string;
     ciudad: string;

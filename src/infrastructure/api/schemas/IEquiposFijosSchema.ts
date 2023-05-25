@@ -17,7 +17,7 @@ export const iEquiposFijosSchema = Joi.object<iEquiposFijos>({
     codigo_droop: Joi.string().required().messages(messages('codigo_droop')),
     usuario_equipo: Joi.string().required().messages(messages('usuario_equipo')),
     fijo_principal: Joi.string().required().messages(messages('fijo_principal')),
-    Correo: Joi.string().email().required().messages(messages('correo')),
+    correo: Joi.string().email().required().messages(messages('correo')),
     codigo_dane: Joi.string().required().messages(messages('codigo_dane')),
     departamento: Joi.string().required().messages(messages('departamento')),
     ciudad: Joi.string().required().messages(messages('ciudad')),
