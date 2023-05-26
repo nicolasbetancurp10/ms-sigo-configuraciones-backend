@@ -28,9 +28,10 @@ export class EquipoService {
         return errores;
     }
     async createEquipoFijo(data: iEquiposFijos): Promise<Response<string | null>> {
-        console.log(data);
+        console.log('DAAATA', data);
         return Result.ok('Equipo creado');
     }
+
     async createEquipoMovil(data: IEquipoMovil): Promise<Response<string | null>> {
         console.log(data);
         return Result.ok('Equipo creado');

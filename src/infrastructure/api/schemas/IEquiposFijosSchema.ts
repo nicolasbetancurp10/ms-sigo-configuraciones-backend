@@ -4,8 +4,8 @@ import { iEquiposFijos } from '@application/data/in';
 
 const horarioDetalladoSchema = Joi.array().items(
     Joi.object({
-        dia: Joi.string().required().messages(messages('horario_detallado.dia')),
-        hora_inicio: Joi.string().required().messages(messages('horario_detallado.hora_inicio')),
+        dia: Joi.string().required().allow(null).messages(messages('horario_detallado.dia')),
+        hora_inicio: Joi.string().required().allow(null).messages(messages('horario_detallado.hora_inicio')),
         hora_fin: Joi.string().required().messages(messages('horario_detallado.hora_fin')),
         venticuatro_horas: Joi.boolean().required().messages(messages('horario_detallado.veinticuatro_horas')),
         activo: Joi.boolean().required().messages(messages('horario_detallado.activo')),
