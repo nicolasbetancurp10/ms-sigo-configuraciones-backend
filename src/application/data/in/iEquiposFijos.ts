@@ -1,4 +1,4 @@
-interface DetalleHorario {
+export interface DetalleHorario {
     dia: string;
     hora_inicio: string;
     hora_fin: string;
@@ -7,6 +7,8 @@ interface DetalleHorario {
 }
 
 export interface iEquiposFijos {
+    categoria: number;
+    terminal: number;
     nombre: string;
     codigo_droop: string;
     usuario_equipo: string;
@@ -24,4 +26,5 @@ export interface iEquiposFijos {
     dane_departamento: string;
     visualizacion_widget: boolean;
     horario_detallado: DetalleHorario[];
+    origen: string;
 }
