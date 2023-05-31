@@ -8,7 +8,7 @@ const horarioDetalladoSchema = Joi.array().items(
         hora_inicio: Joi.string().required().allow(null).messages(messages('horario_detallado.hora_inicio')),
         hora_fin: Joi.string().required().allow(null).messages(messages('horario_detallado.hora_fin')),
         veinticuatro_horas: Joi.boolean().required().messages(messages('horario_detallado.veinticuatro_horas')),
-        activo: Joi.boolean().required().messages(messages('horario_detallado.activo')),
+        abierto: Joi.boolean().required().messages(messages('horario_detallado.abierto')),
     }),
 );
 

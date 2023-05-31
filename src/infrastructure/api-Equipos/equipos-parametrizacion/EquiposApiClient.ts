@@ -7,16 +7,16 @@ import { EquipoFijoEntity } from '@domain/entities';
 
 @injectable()
 export class EquiposApiClient {
-    async createEquipo(data: EquipoFijoEntity): Promise<boolean> {
+    async createEquipo(data: EquipoFijoEntity): Promise<string[] | string | null> {
         try {
             const response = await got.post<EquiposResponse>({
-                url: `${URL_EQUIPOS}`,
+                url: `${URL_EQUIPOS}equipo`,
                 responseType: 'json',
                 resolveBodyOnly: true,
                 json: data,
             });
-            if (!response.data) return false;
-            return true;
+            console.log(response);
+            return response.data;
         } catch (e) {
             console.error(`No se pudo obtener conectar al servicio de equipos`, e);
             throw new Error(`El equipo no pudo ser registrado`);

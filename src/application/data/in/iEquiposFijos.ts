@@ -3,7 +3,7 @@ export interface DetalleHorario {
     hora_inicio: string;
     hora_fin: string;
     venticuatro_horas: boolean;
-    activo: boolean;
+    abierto: boolean;
 }
 
 export interface iEquiposFijos {

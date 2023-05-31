@@ -32,8 +32,8 @@ export class EquipoService {
         if (data.fin < data.inicio) errores.push('El rango inicio no puede ser mayor al rango fin');
         return errores;
     }
-    async createEquipoFijo(data: iEquiposFijos): Promise<Response<string | null>> {
-        const geo = await this.geo.getGeo(data.codigo_dane, data.direccion);
+    async createEquipoFijo(data: iEquiposFijos): Promise<Response<string | null | string[]>> {
+        const geo = await this.geo.getGeo(data.direccion, data.codigo_dane);
         console.log('GEO', geo);
         if (!geo) return Result.notOk('No se pudo obtener la georeferenciación');
         if (
@@ -48,9 +48,10 @@ export class EquipoService {
             +geo.response.longitud,
             geo.response.subzona,
         );
-        const equiposResponse = this.equiposApi.createEquipo(equipos);
+        const equiposResponse = await this.equiposApi.createEquipo(equipos);
+        console.log('EQUIPOS', equiposResponse);
         if (!equiposResponse) return Result.notOk('No se pudo crear el equipo');
-        return Result.ok('Equipo creado');
+        return Result.ok(equiposResponse);
     }
 
     async createEquipoMovil(data: IEquipoMovil): Promise<Response<string | null>> {
