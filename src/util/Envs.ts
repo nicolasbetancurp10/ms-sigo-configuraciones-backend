@@ -7,3 +7,5 @@ export const getURI = (): string => (process.env.URI ? `/${process.env.URI}` : '
 export const HOST = process.env.HOST || 'localhost';
 
 export const URL_EQUIPOS = process.env.URL_EQUIPOS;
+
+export const GEO_REFERENCIACION = process.env.GEO_REFERENCIACION;

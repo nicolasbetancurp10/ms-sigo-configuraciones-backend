@@ -4,6 +4,8 @@ import { EquipoService } from '@application/services';
 import { cm, EquiposDAO } from '@infrastructure/repositories';
 import { EquipoRepository } from '@domain/repository';
 import { TYPES } from '@configuration';
+import { EquiposApiClient } from '@infrastructure/api-Equipos/equipos-parametrizacion';
+import { GeoApiClient } from '@infrastructure/api-geo/equipos-parametrizacion';
 
 export const DEPENDENCY_CONTAINER = new Container();
 
@@ -11,4 +13,6 @@ export const createDependencyContainer = (): void => {
     DEPENDENCY_CONTAINER.bind<IDatabase<IMain>>(TYPES.Postgresql).toConstantValue(cm);
     DEPENDENCY_CONTAINER.bind(EquipoService).toSelf().inSingletonScope();
     DEPENDENCY_CONTAINER.bind<EquipoRepository>(TYPES.EquiposRepository).to(EquiposDAO).inSingletonScope();
+    DEPENDENCY_CONTAINER.bind(EquiposApiClient).toSelf().inSingletonScope();
+    DEPENDENCY_CONTAINER.bind(GeoApiClient).toSelf().inSingletonScope();
 };

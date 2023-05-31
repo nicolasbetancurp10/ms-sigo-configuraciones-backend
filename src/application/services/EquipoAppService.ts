@@ -4,10 +4,15 @@ import { IEquipoMovil, IEquipoSugerido, iEquiposFijos } from '@application/data/
 import { DEPENDENCY_CONTAINER, TYPES } from '@configuration';
 import { EquipoRepository } from '@domain/repository';
 import { filterRange, findFirstCodigoEquipo } from '@domain/services';
+import { GeoApiClient } from '@infrastructure/api-geo/equipos-parametrizacion';
+import { EquiposApiClient } from '@infrastructure/api-Equipos/equipos-parametrizacion';
+import { EquipoFijoEntity } from '@domain/entities';
 
 @injectable()
 export class EquipoService {
     private equipoRepository = DEPENDENCY_CONTAINER.get<EquipoRepository>(TYPES.EquiposRepository);
+    private geo = DEPENDENCY_CONTAINER.get(GeoApiClient);
+    private equiposApi = DEPENDENCY_CONTAINER.get(EquiposApiClient);
 
     async codigoEquipoSuggested(data: IEquipoSugerido): Promise<Response<number | null | string[]>> {
         const errores = await this.dataErrors(data);
@@ -28,7 +33,23 @@ export class EquipoService {
         return errores;
     }
     async createEquipoFijo(data: iEquiposFijos): Promise<Response<string | null>> {
-        console.log('DAAATA', data);
+        const geo = await this.geo.getGeo(data.codigo_dane, data.direccion);
+        console.log('GEO', geo);
+        if (!geo) return Result.notOk('No se pudo obtener la georeferenciación');
+        if (
+            (geo.response.latitud === '0' && geo.response.longitud === '0') ||
+            (!geo.response.latitud && !geo.response.longitud)
+        )
+            return Result.notOk('No se pudo georeferenciar la dirección');
+
+        const equipos = EquipoFijoEntity.create(
+            data,
+            +geo.response.latitud,
+            +geo.response.longitud,
+            geo.response.subzona,
+        );
+        const equiposResponse = this.equiposApi.createEquipo(equipos);
+        if (!equiposResponse) return Result.notOk('No se pudo crear el equipo');
         return Result.ok('Equipo creado');
     }
 
