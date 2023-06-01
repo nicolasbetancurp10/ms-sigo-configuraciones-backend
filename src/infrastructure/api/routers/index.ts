@@ -6,5 +6,4 @@ export const initRoutes = async (application: FastifyInstance): Promise<void> =>
     application.get('/equipo-sugerido/inicio/:inicio/fin/:fin/terminal/:terminal', equipoSugeridoRoutter);
     application.post('/equipoFijo', equipoFijo);
     application.post('/equipoMovil', equipoMovil);
-
 };

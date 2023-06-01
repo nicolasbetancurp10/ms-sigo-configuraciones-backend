@@ -7,4 +7,5 @@ export interface IEquipoMovil {
     id_atributos: string[];
     activo: boolean;
     exige_movil: boolean;
+    origen: string;
 }

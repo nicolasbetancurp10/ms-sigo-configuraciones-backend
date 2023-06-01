@@ -16,6 +16,7 @@ export class GeoApiClient {
                 tipo_codigo: 1,
             };
             console.log(json);
+            console.log(GEO_REFERENCIACION);
             const response = await got.post<GeoResponse>({
                 url: `${GEO_REFERENCIACION}`,
                 responseType: 'json',

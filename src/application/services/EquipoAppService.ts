@@ -7,6 +7,7 @@ import { filterRange, findFirstCodigoEquipo } from '@domain/services';
 import { GeoApiClient } from '@infrastructure/api-geo/equipos-parametrizacion';
 import { EquiposApiClient } from '@infrastructure/api-Equipos/equipos-parametrizacion';
 import { EquipoFijoEntity } from '@domain/entities';
+import { EquipoMovilEntity } from '@domain/entities/EquipoMovilEntity';
 
 @injectable()
 export class EquipoService {
@@ -51,11 +52,16 @@ export class EquipoService {
         const equiposResponse = await this.equiposApi.createEquipo(equipos);
         console.log('EQUIPOS', equiposResponse);
         if (!equiposResponse) return Result.notOk('No se pudo crear el equipo');
-        return Result.ok(equiposResponse);
+        if (equiposResponse.isError) return Result.notOk(equiposResponse.data);
+        return Result.ok(equiposResponse.data);
     }
 
-    async createEquipoMovil(data: IEquipoMovil): Promise<Response<string | null>> {
-        console.log(data);
-        return Result.ok('Equipo creado');
+    async createEquipoMovil(data: IEquipoMovil): Promise<Response<string | null | string[]>> {
+        const entity = EquipoMovilEntity.create(data);
+        const equiposResponse = await this.equiposApi.createEquipo(entity);
+        console.log('EQUIPOS Movil', equiposResponse);
+        if (!equiposResponse) return Result.notOk('No se pudo crear el equipo');
+        if (equiposResponse.isError) return Result.notOk(equiposResponse.data);
+        return Result.ok(equiposResponse.data);
     }
 }
