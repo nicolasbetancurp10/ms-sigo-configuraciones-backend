@@ -41,22 +41,22 @@ export class EquipoFijoEntity {
                 tipo_atributo: 'vinculo',
             },
             {
-                id_atributo: '1-2',
+                id_atributo: '2-1',
                 nombre_atributo: 'movil',
                 tipo_atributo: 'modalidad',
             },
             {
-                id_atributo: '1-3',
+                id_atributo: '3-1',
                 nombre_atributo: 'agrupada',
                 tipo_atributo: 'estrubtura',
             },
             {
-                id_atributo: '1-4',
+                id_atributo: '4-1',
                 nombre_atributo: 'nomina',
                 tipo_atributo: 'liquidacion',
             },
             {
-                id_atributo: '0-5',
+                id_atributo: '5-0',
                 nombre_atributo: 'No aplica',
                 tipo_atributo: 'transversal',
             },
