@@ -1,9 +1,21 @@
-export interface DetalleHorario {
-    dia: string;
-    hora_inicio: string;
-    hora_fin: string;
-    venticuatro_horas: boolean;
+export interface HorarioDetallado {
+    Lunes: HorarioDia;
+    Martes: HorarioDia;
+    Miercoles: HorarioDia;
+    Jueves: HorarioDia;
+    Viernes: HorarioDia;
+    Sabado: HorarioDia;
+    Domingo: HorarioDia;
+}
+export interface HorarioDia {
+    veinticuatro_horas: boolean;
     abierto: boolean;
+    horarios: HorarioHoras[];
+}
+
+export interface HorarioHoras {
+    horaInicio: string;
+    horaFin: string;
 }
 
 export interface iEquiposFijos {
@@ -25,6 +37,6 @@ export interface iEquiposFijos {
     alto: string;
     dane_departamento: string;
     visualizacion_widget: boolean;
-    horario_detallado: DetalleHorario[];
+    horario_detallado: HorarioDetallado;
     origen: string;
 }

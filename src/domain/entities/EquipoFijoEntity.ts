@@ -1,4 +1,4 @@
-import { DetalleHorario, iEquiposFijos } from '@application/data/in';
+import { HorarioDetallado, iEquiposFijos } from '@application/data/in';
 import { AtributosAdicionales, AtributosOperativos } from '@application/data/out/IEquiposFijo';
 
 export class EquipoFijoEntity {
@@ -10,7 +10,7 @@ export class EquipoFijoEntity {
     readonly tiene_atributos_adicionales: boolean;
     readonly tiene_horario_detallado: boolean;
     readonly atributos_adicionales: AtributosAdicionales[];
-    readonly horario_detallado: DetalleHorario[];
+    readonly horario_detallado: HorarioDetallado;
     readonly atributos_operativos: AtributosOperativos[];
     readonly usuario: string;
     readonly origen: string;

@@ -2,15 +2,40 @@ import Joi from 'joi';
 import { messages } from './util';
 import { iEquiposFijos } from '@application/data/in';
 
-const horarioDetalladoSchema = Joi.array().items(
-    Joi.object({
-        dia: Joi.string().required().messages(messages('horario_detallado.dia')),
-        hora_inicio: Joi.string().required().allow(null).messages(messages('horario_detallado.hora_inicio')),
-        hora_fin: Joi.string().required().allow(null).messages(messages('horario_detallado.hora_fin')),
-        veinticuatro_horas: Joi.boolean().required().messages(messages('horario_detallado.veinticuatro_horas')),
-        abierto: Joi.boolean().required().messages(messages('horario_detallado.abierto')),
-    }),
-);
+const HorarioDetalladoSchemaHoras = {
+    horaInicio: Joi.string().required().allow(null).messages(messages('horaInicio')),
+    horaFin: Joi.string().required().allow(null).messages(messages('horaFin')),
+};
+
+const HorarioDetalladoSchemaDias = {
+    veinticuatro_horas: Joi.boolean().required().messages(messages('veinticuatro_horas')),
+    abierto: Joi.boolean().required().messages(messages('abierto')),
+    horarios: Joi.array().items(HorarioDetalladoSchemaHoras).required().messages(messages('horarios')),
+};
+
+export const HorarioDetalladoSchema = {
+    Lunes: Joi.object({ ...HorarioDetalladoSchemaDias })
+        .required()
+        .messages(messages('horario_detallado.Lunes')),
+    Martes: Joi.object({ ...HorarioDetalladoSchemaDias })
+        .required()
+        .messages(messages('horario_detallado.Martes')),
+    Miercoles: Joi.object({ ...HorarioDetalladoSchemaDias })
+        .required()
+        .messages(messages('horario_detallado.Miercoles')),
+    Jueves: Joi.object({ ...HorarioDetalladoSchemaDias })
+        .required()
+        .messages(messages('horario_detallado.Jueves')),
+    Viernes: Joi.object({ ...HorarioDetalladoSchemaDias })
+        .required()
+        .messages(messages('horario_detallado.Viernes')),
+    Sabado: Joi.object({ ...HorarioDetalladoSchemaDias })
+        .required()
+        .messages(messages('horario_detallado.Sabado')),
+    Domingo: Joi.object({ ...HorarioDetalladoSchemaDias })
+        .required()
+        .messages(messages('horario_detallado.Domingo')),
+};
 
 export const iEquiposFijosSchema = Joi.object<iEquiposFijos>({
     categoria: Joi.number().required().messages(messages('categoria')),
@@ -29,7 +54,9 @@ export const iEquiposFijosSchema = Joi.object<iEquiposFijos>({
     largo: Joi.string().required().messages(messages('largo')),
     ancho: Joi.string().required().messages(messages('ancho')),
     alto: Joi.string().required().messages(messages('alto')),
-    horario_detallado: horarioDetalladoSchema.required().messages(messages('horario_detallado')),
+    horario_detallado: Joi.object({ ...HorarioDetalladoSchema })
+        .required()
+        .messages(messages('horario_detallado')),
     visualizacion_widget: Joi.boolean().required().messages(messages('visualizacion_widget')),
     dane_departamento: Joi.string().required().messages(messages('dane_departamento')),
     origen: Joi.string().required().messages(messages('origen')),
