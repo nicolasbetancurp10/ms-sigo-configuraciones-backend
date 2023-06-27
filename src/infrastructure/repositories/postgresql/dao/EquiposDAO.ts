@@ -20,4 +20,32 @@ export class EquiposDAO implements EquipoRepository {
             throw new PostgresError(code as string, message as string);
         }
     }
+    public async getAsociado(asociado: string): Promise<boolean> {
+        try {
+            const query = `SELECT asociacion from asociacion_equipos where asociacion = '${asociado}'`;
+            const response = await this.db.manyOrNone(query);
+            return response.length > 0 ? true : false;
+        } catch ({ code, name, message, stack }) {
+            console.error(`Error en getAsociado, ${message}`);
+            throw new PostgresError(code as string, message as string);
+        }
+    }
+    public async changeEstadoToAllRonderos(codigos_equipo: string, activo: boolean): Promise<void> {
+        try {
+            const query = `UPDATE equipos SET activo = ${activo} WHERE id_equipo in (${codigos_equipo}) `;
+            await this.db.query(query);
+        } catch ({ code, name, message, stack }) {
+            console.error(`Error en getAsociado, ${message}`);
+            throw new PostgresError(code as string, message as string);
+        }
+    }
+    public async changeEstadoEquipo(codigo_equipo: string, activo: boolean): Promise<void> {
+        try {
+            const query = `UPDATE equipos SET activo = ${activo} WHERE id_equipo = '${codigo_equipo}' `;
+            await this.db.query(query);
+        } catch ({ code, name, message, stack }) {
+            console.error(`Error en getAsociado, ${message}`);
+            throw new PostgresError(code as string, message as string);
+        }
+    }
 }

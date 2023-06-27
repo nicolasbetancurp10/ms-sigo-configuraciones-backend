@@ -1,6 +1,6 @@
 import { injectable } from 'inversify';
 import { Result, Response } from '@domain/response';
-import { IEquipoMovil, IEquipoSugerido, iEquiposFijos } from '@application/data/in';
+import { IEquipoMovil, IEquipoSugerido, IEquiposEstado, iEquiposFijos } from '@application/data/in';
 import { DEPENDENCY_CONTAINER, TYPES } from '@configuration';
 import { EquipoRepository } from '@domain/repository';
 import { filterRange, findFirstCodigoEquipo } from '@domain/services';
@@ -8,12 +8,14 @@ import { GeoApiClient } from '@infrastructure/api-geo/equipos-parametrizacion';
 import { EquiposApiClient } from '@infrastructure/api-Equipos/equipos-parametrizacion';
 import { EquipoFijoEntity } from '@domain/entities';
 import { EquipoMovilEntity } from '@domain/entities/EquipoMovilEntity';
+import { EquiposConsultaApiClient } from '@infrastructure/api-client';
 
 @injectable()
 export class EquipoService {
     private equipoRepository = DEPENDENCY_CONTAINER.get<EquipoRepository>(TYPES.EquiposRepository);
     private geo = DEPENDENCY_CONTAINER.get(GeoApiClient);
     private equiposApi = DEPENDENCY_CONTAINER.get(EquiposApiClient);
+    private consultaEquiposApiClient = DEPENDENCY_CONTAINER.get(EquiposConsultaApiClient);
 
     async codigoEquipoSuggested(data: IEquipoSugerido): Promise<Response<number | null | string[]>> {
         const errores = await this.dataErrors(data);
@@ -63,5 +65,28 @@ export class EquipoService {
         if (!equiposResponse) return Result.notOk('No se pudo crear el equipo');
         if (equiposResponse.isError) return Result.notOk(equiposResponse.data);
         return Result.ok(equiposResponse.data);
+    }
+
+    async changeEstadoEquipo(data: IEquiposEstado): Promise<Response<string | null>> {
+        const asociadoExist = await this.equipoRepository.getAsociado(`${data.asociado}-${data.terminal}`);
+        const idAsociado = `${data.asociado}-${data.terminal}`;
+        if (!asociadoExist)
+            return Result.notOk(`No existe ningún equipo con asociación al código ${data.asociado}-${data.terminal}`);
+        if (data.rondero) {
+            const equipos = await this.consultaEquiposApiClient.getEquipo(data);
+            const codigosEquiposToChange: string[] = [];
+            equipos.forEach((e) => {
+                codigosEquiposToChange.push(`${e.codigo_equipo}-${e.terminal}`);
+            });
+            codigosEquiposToChange.push(idAsociado);
+            const codigosEquipos = codigosEquiposToChange.map((codigo) => `'${codigo}'`).join();
+            console.log('codigosEquipos', codigosEquipos);
+            this.equipoRepository.changeEstadoToAllRonderos(codigosEquipos, data.activo);
+            return Result.ok(
+                `Estado actualizado exitosamente del equipo ${data.asociado} y sus ${equipos.length} asociados`,
+            );
+        }
+        this.equipoRepository.changeEstadoEquipo(idAsociado, data.activo);
+        return Result.ok(`Estado actualizado exitosamente del equipo ${data.asociado}`);
     }
 }
