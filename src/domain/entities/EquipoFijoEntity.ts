@@ -82,7 +82,7 @@ export class EquipoFijoEntity {
                 id_atributo: 3,
                 nombre_campo: 'correo',
                 valor: data.correo,
-                tipo_validacion: 'correo',
+                tipo_validacion: 'email',
             },
             {
                 id_atributo: 4,
