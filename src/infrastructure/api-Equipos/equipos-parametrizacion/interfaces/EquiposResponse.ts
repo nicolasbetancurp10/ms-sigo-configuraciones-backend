@@ -1,4 +1,6 @@
+import { errorsResponse } from '@application/data/out/IEquiposMoviles';
+
 export interface EquiposResponse {
     isError: boolean;
-    data: string[] | null | string;
+    data: errorsResponse[] | null | string;
 }

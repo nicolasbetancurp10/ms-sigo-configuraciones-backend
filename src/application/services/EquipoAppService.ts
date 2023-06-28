@@ -9,6 +9,7 @@ import { EquiposApiClient } from '@infrastructure/api-Equipos/equipos-parametriz
 import { EquipoFijoEntity } from '@domain/entities';
 import { EquipoMovilEntity } from '@domain/entities/EquipoMovilEntity';
 import { EquiposConsultaApiClient } from '@infrastructure/api-client';
+import { errorsResponse } from '@application/data/out/IEquiposMoviles';
 
 @injectable()
 export class EquipoService {
@@ -35,9 +36,8 @@ export class EquipoService {
         if (data.fin < data.inicio) errores.push('El rango inicio no puede ser mayor al rango fin');
         return errores;
     }
-    async createEquipoFijo(data: iEquiposFijos): Promise<Response<string | null | string[]>> {
+    async createEquipoFijo(data: iEquiposFijos): Promise<Response<string | null | errorsResponse[]>> {
         const geo = await this.geo.getGeo(data.direccion, data.codigo_dane);
-        console.log('GEO', geo);
         if (!geo) return Result.notOk('No se pudo obtener la georeferenciación');
         if (
             (geo.response.latitud === '0' && geo.response.longitud === '0') ||
@@ -52,16 +52,15 @@ export class EquipoService {
             geo.response.subzona,
         );
         const equiposResponse = await this.equiposApi.createEquipo(equipos);
-        console.log('EQUIPOS', equiposResponse);
         if (!equiposResponse) return Result.notOk('No se pudo crear el equipo');
         if (equiposResponse.isError) return Result.notOk(equiposResponse.data);
         return Result.ok(equiposResponse.data);
     }
 
-    async createEquipoMovil(data: IEquipoMovil): Promise<Response<string | null | string[]>> {
+    async createEquipoMovil(data: IEquipoMovil): Promise<Response<string | null | errorsResponse[]>> {
         const entity = EquipoMovilEntity.create(data);
         const equiposResponse = await this.equiposApi.createEquipo(entity);
-        console.log('EQUIPOS Movil', equiposResponse);
+        console.log('EQUIPOS Movil', entity);
         if (!equiposResponse) return Result.notOk('No se pudo crear el equipo');
         if (equiposResponse.isError) return Result.notOk(equiposResponse.data);
         return Result.ok(equiposResponse.data);

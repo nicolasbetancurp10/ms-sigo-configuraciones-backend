@@ -8,3 +8,8 @@ export interface IEquipoMovilCreacion {
     activo: boolean;
     exige_movil: boolean;
 }
+
+export interface errorsResponse {
+    field?: string;
+    cause: string;
+}
