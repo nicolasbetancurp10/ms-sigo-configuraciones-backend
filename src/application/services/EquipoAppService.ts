@@ -38,12 +38,12 @@ export class EquipoService {
     }
     async createEquipoFijo(data: iEquiposFijos): Promise<Response<string | null | errorsResponse[]| errorsResponse>> {
         const geo = await this.geo.getGeo(data.direccion, data.codigo_dane);
-        if (!geo) return Result.notOk({ field: 'direccion', cause: 'No se pudo obtener la georeferenciación' });
+        if (!geo) return Result.notOk([{ field: 'direccion', cause: 'No se pudo obtener la georeferenciación' }]);
         if (
             (geo.response.latitud === '0' && geo.response.longitud === '0') ||
             (!geo.response.latitud && !geo.response.longitud)
         )
-            return Result.notOk({ field: 'direccion', cause: 'No se pudo georeferenciar la dirección' });
+            return Result.notOk([{ field: 'direccion', cause: 'No se pudo georeferenciar la dirección' }]);
 
         const equipos = EquipoFijoEntity.create(
             data,
