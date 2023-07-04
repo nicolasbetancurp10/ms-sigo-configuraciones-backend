@@ -160,7 +160,7 @@ export class EquipoFijoEntity {
                 id_atributo: 20,
                 nombre_campo: 'codigo_droop',
                 valor: data.codigo_droop,
-                tipo_validacion: 'numerico',
+                tipo_validacion: 'alfanumerico',
             },
             {
                 id_atributo: 21,

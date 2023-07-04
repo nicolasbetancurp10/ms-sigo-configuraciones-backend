@@ -51,6 +51,7 @@ export class EquipoService {
             +geo.response.longitud,
             geo.response.subzona,
         );
+        console.log(equipos);
         const equiposResponse = await this.equiposApi.createEquipo(equipos);
         if (!equiposResponse) return Result.notOk('No se pudo crear el equipo');
         if (equiposResponse.isError) return Result.notOk(equiposResponse.data);
