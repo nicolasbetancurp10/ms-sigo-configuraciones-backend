@@ -36,14 +36,14 @@ export class EquipoService {
         if (data.fin < data.inicio) errores.push('El rango inicio no puede ser mayor al rango fin');
         return errores;
     }
-    async createEquipoFijo(data: iEquiposFijos): Promise<Response<string | null | errorsResponse[]>> {
+    async createEquipoFijo(data: iEquiposFijos): Promise<Response<string | null | errorsResponse[]| errorsResponse>> {
         const geo = await this.geo.getGeo(data.direccion, data.codigo_dane);
-        if (!geo) return Result.notOk('No se pudo obtener la georeferenciación');
+        if (!geo) return Result.notOk({ field: 'direccion', cause: 'No se pudo obtener la georeferenciación' });
         if (
             (geo.response.latitud === '0' && geo.response.longitud === '0') ||
             (!geo.response.latitud && !geo.response.longitud)
         )
-            return Result.notOk('No se pudo georeferenciar la dirección');
+            return Result.notOk({ field: 'direccion', cause: 'No se pudo georeferenciar la dirección' });
 
         const equipos = EquipoFijoEntity.create(
             data,
@@ -60,7 +60,6 @@ export class EquipoService {
     async createEquipoMovil(data: IEquipoMovil): Promise<Response<string | null | errorsResponse[]>> {
         const entity = EquipoMovilEntity.create(data);
         const equiposResponse = await this.equiposApi.createEquipo(entity);
-        console.log('EQUIPOS Movil', entity);
         if (!equiposResponse) return Result.notOk('No se pudo crear el equipo');
         if (equiposResponse.isError) return Result.notOk(equiposResponse.data);
         return Result.ok(equiposResponse.data);
