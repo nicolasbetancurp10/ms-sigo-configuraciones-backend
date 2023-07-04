@@ -130,7 +130,7 @@ export class EquipoFijoEntity {
                 id_atributo: 13,
                 nombre_campo: 'ciudad',
                 valor: data.ciudad,
-                tipo_validacion: 'alfanumerico',
+                tipo_validacion: 'alfanumericotildes',
             },
             {
                 id_atributo: 14,
@@ -154,7 +154,7 @@ export class EquipoFijoEntity {
                 id_atributo: 19,
                 nombre_campo: 'departamento',
                 valor: data.departamento,
-                tipo_validacion: 'alfanumerico',
+                tipo_validacion: 'alfanumericotildes',
             },
             {
                 id_atributo: 20,
