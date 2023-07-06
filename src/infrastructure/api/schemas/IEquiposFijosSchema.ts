@@ -10,7 +10,7 @@ const HorarioDetalladoSchemaHoras = {
 const HorarioDetalladoSchemaDias = {
     veinticuatro_horas: Joi.boolean().required().messages(messages('veinticuatro_horas')),
     abierto: Joi.boolean().required().messages(messages('abierto')),
-    horarios: Joi.array().items(HorarioDetalladoSchemaHoras).required().messages(messages('horarios')),
+    horarios: Joi.array().items(HorarioDetalladoSchemaHoras).min(1).required().messages(messages('horarios')),
 };
 
 export const HorarioDetalladoSchema = {
