@@ -115,11 +115,15 @@ export class EquipoService {
             return Result.ok({ mensaje: asociacionResponse, reintentar: false });
         if (!asociacionResponse)
             return Result.notOk({
-                mensaje: 'Error en el servicio de asociar',
+                mensaje: 'Error en la asociación del equipo, reintentar',
                 error: 'Servicio de asociar caído',
                 reintentar: true,
             });
-        return Result.notOk({ mensaje: asociacionResponse, error: asociacionResponse, reintentar: false });
+        return Result.notOk({
+            mensaje: 'Error en la asociación del equipo, solicitar soporte',
+            error: asociacionResponse,
+            reintentar: false,
+        });
     }
 
     async changeEstadoEquipo(data: IEquiposEstado): Promise<Response<string | null>> {
