@@ -48,4 +48,14 @@ export class EquiposDAO implements EquipoRepository {
             throw new PostgresError(code as string, message as string);
         }
     }
+    public async getTieneAsociado(codigo_equipo: string, terminal: number): Promise<boolean | null> {
+        try {
+            const query = `SELECT tiene_asociado from equipos WHERE id_equipo = '${codigo_equipo}-${terminal}' `;
+            const response: { tiene_asociado: boolean } | null = await this.db.oneOrNone(query);
+            return response ? response.tiene_asociado : null;
+        } catch ({ code, name, message, stack }) {
+            console.error(`Error en getAsociado, ${message}`);
+            throw new PostgresError(code as string, message as string);
+        }
+    }
 }

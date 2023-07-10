@@ -157,12 +157,6 @@ export class EquipoFijoEntity {
                 tipo_validacion: 'alfanumericotildes',
             },
             {
-                id_atributo: 20,
-                nombre_campo: 'codigo_droop',
-                valor: data.codigo_droop,
-                tipo_validacion: 'alfanumerico',
-            },
-            {
                 id_atributo: 21,
                 nombre_campo: 'dane_departamento',
                 valor: data.dane_departamento,

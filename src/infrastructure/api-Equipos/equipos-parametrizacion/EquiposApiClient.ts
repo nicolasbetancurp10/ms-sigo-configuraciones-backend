@@ -1,10 +1,11 @@
 import 'reflect-metadata';
 import { injectable } from 'inversify';
 import got from 'got';
-import { EquiposResponse } from './interfaces/EquiposResponse';
+import { AsociarResponse, EquiposResponse } from './interfaces/EquiposResponse';
 import { URL_EQUIPOS } from '@util';
 import { EquipoFijoEntity } from '@domain/entities';
 import { EquipoMovilEntity } from '@domain/entities/EquipoMovilEntity';
+import { IEquiposRelacionDataIn } from './interfaces/IAsociarEquipoRequest';
 
 @injectable()
 export class EquiposApiClient {
@@ -16,11 +17,24 @@ export class EquiposApiClient {
                 resolveBodyOnly: true,
                 json: data,
             });
-            console.log(response);
             return response;
         } catch (e) {
             console.error(`No se pudo obtener conectar al servicio de equipos`, e);
-            throw new Error(`El equipo no pudo ser registrado`);
+            return null;
+        }
+    }
+    async asociateEquipo(data: IEquiposRelacionDataIn): Promise<string | null> {
+        try {
+            const response = await got.post<AsociarResponse>({
+                url: `${URL_EQUIPOS}relacion`,
+                responseType: 'json',
+                resolveBodyOnly: true,
+                json: data,
+            });
+            return response.data;
+        } catch (e) {
+            console.error(`No se pudo obtener conectar al servicio de asociación`, e);
+            return null;
         }
     }
 }
