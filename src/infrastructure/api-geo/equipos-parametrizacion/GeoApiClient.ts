@@ -11,7 +11,7 @@ export class GeoApiClient {
             const json = {
                 direccion,
                 codigo_dane_ciudad,
-                categoria: 1,
+                categoria: 2,
                 codigo: '1234',
                 tipo_codigo: 1,
             };

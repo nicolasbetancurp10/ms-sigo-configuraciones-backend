@@ -20,7 +20,7 @@ export interface HorarioHoras {
 
 export interface iEquiposFijos {
     categoria: number;
-    terminal: number;
+    terminal: number;//
     nombre: string;
     codigo_droop: string;
     usuario_equipo: string;
@@ -37,6 +37,6 @@ export interface iEquiposFijos {
     alto: string;
     dane_departamento: string;
     visualizacion_widget: boolean;
-    horario_detallado: HorarioDetallado;
+    horario_detallado: HorarioDetallado;//
     origen: string;
 }

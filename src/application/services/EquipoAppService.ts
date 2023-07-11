@@ -1,12 +1,19 @@
 import { injectable } from 'inversify';
 import { Result, Response } from '@domain/response';
-import { IEquipoMovil, IEquipoSugerido, IEquiposEstado, IEquiposRonderos, iEquiposFijos } from '@application/data/in';
+import {
+    IEditEquipos,
+    IEquipoMovil,
+    IEquipoSugerido,
+    IEquiposEstado,
+    IEquiposRonderos,
+    iEquiposFijos,
+} from '@application/data/in';
 import { DEPENDENCY_CONTAINER, TYPES } from '@configuration';
 import { EquipoRepository } from '@domain/repository';
 import { filterRange, findFirstCodigoEquipo } from '@domain/services';
 import { GeoApiClient } from '@infrastructure/api-geo/equipos-parametrizacion';
 import { EquiposApiClient } from '@infrastructure/api-Equipos/equipos-parametrizacion';
-import { EquipoFijoEntity, EquipoRonderoEntity } from '@domain/entities';
+import { EquipoEditEntity, EquipoFijoEntity, EquipoRonderoEntity } from '@domain/entities';
 import { EquipoMovilEntity } from '@domain/entities/EquipoMovilEntity';
 import { EquiposConsultaApiClient } from '@infrastructure/api-client';
 import { errorsResponse } from '@application/data/out/IEquiposMoviles';
@@ -56,6 +63,30 @@ export class EquipoService {
         if (!equiposResponse) return Result.notOk('No se pudo crear el equipo');
         if (equiposResponse.isError) return Result.notOk(equiposResponse.data);
         return Result.ok(equiposResponse.data);
+    }
+
+    async editEquipoFijo(data: IEditEquipos): Promise<Response<string | null | errorsResponse[] | errorsResponse>> {
+        if (data.direccion) {
+            if (!data.codigo_dane)
+                return Result.notOk([{ field: 'codigo_dane', cause: 'El codigo_dane es requerido' }]);
+            const geo = await this.geo.getGeo(data.direccion, data.codigo_dane);
+            if (!geo) return Result.notOk([{ field: 'direccion', cause: 'No se pudo obtener la georeferenciación' }]);
+            if (
+                (geo.response.latitud === '0' && geo.response.longitud === '0') ||
+                (!geo.response.latitud && !geo.response.longitud)
+            )
+                return Result.notOk([{ field: 'direccion', cause: 'No se pudo georeferenciar la dirección' }]);
+            data.latitud = +geo.response.latitud;
+            data.longitud = +geo.response.longitud;
+            data.subzona = geo.response.subzona;
+        }
+        const equipos = EquipoEditEntity.create(data);
+        !equipos.horario_detallado ? delete equipos.horario_detallado : equipos.horario_detallado;
+        if (equipos.atributos && equipos.atributos.length < 1) delete equipos.atributos;
+        const responseUpdate = await this.equiposApi.modifyEquipo(equipos);
+        if (!responseUpdate) return Result.notOk('El servicio de modificar se encuentra caído');
+        if (responseUpdate?.includes('éxito')) return Result.ok(responseUpdate);
+        return Result.notOk(responseUpdate);
     }
 
     async createEquipoMovil(data: IEquipoMovil): Promise<Response<string | null | errorsResponse[]>> {

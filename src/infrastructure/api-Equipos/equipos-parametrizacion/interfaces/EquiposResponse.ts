@@ -5,7 +5,7 @@ export interface EquiposResponse {
     data: errorsResponse[] | string;
 }
 
-export interface AsociarResponse {
+export interface AsociarYModificarResponse {
     isError: boolean;
     data: string;
 }

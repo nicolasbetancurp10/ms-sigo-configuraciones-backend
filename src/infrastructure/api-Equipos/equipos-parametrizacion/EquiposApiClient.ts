@@ -1,9 +1,9 @@
 import 'reflect-metadata';
 import { injectable } from 'inversify';
 import got from 'got';
-import { AsociarResponse, EquiposResponse } from './interfaces/EquiposResponse';
+import { AsociarYModificarResponse, EquiposResponse } from './interfaces/EquiposResponse';
 import { URL_EQUIPOS } from '@util';
-import { EquipoFijoEntity } from '@domain/entities';
+import { EquipoEditEntity, EquipoFijoEntity } from '@domain/entities';
 import { EquipoMovilEntity } from '@domain/entities/EquipoMovilEntity';
 import { IEquiposRelacionDataIn } from './interfaces/IAsociarEquipoRequest';
 
@@ -25,7 +25,7 @@ export class EquiposApiClient {
     }
     async asociateEquipo(data: IEquiposRelacionDataIn): Promise<string | null> {
         try {
-            const response = await got.post<AsociarResponse>({
+            const response = await got.post<AsociarYModificarResponse>({
                 url: `${URL_EQUIPOS}relacion`,
                 responseType: 'json',
                 resolveBodyOnly: true,
@@ -34,6 +34,21 @@ export class EquiposApiClient {
             return response.data;
         } catch (e) {
             console.error(`No se pudo obtener conectar al servicio de asociación`, e);
+            return null;
+        }
+    }
+    async modifyEquipo(data: EquipoEditEntity): Promise<string | null> {
+        try {
+            const response = await got.put<AsociarYModificarResponse>({
+                url: `${URL_EQUIPOS}equipo`,
+                responseType: 'json',
+                resolveBodyOnly: true,
+                json: data,
+            });
+            console.log('RESPUESTASERVICIO>>', response);
+            return response.data;
+        } catch (e) {
+            console.error(`No se pudo obtener conectar al servicio de modificar`, e);
             return null;
         }
     }

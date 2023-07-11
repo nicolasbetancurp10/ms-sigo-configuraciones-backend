@@ -3,3 +3,4 @@ export * from './iEquiposFijos';
 export * from './IEquiposMoviles';
 export * from './IEquiposEstado';
 export * from './IEquiposRonderos';
+export * from './IEditEquiposFijos';
