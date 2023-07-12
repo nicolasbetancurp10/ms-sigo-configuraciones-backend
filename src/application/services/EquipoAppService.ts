@@ -164,6 +164,7 @@ export class EquipoService {
             return Result.notOk(`No existe ningún equipo con asociación al código ${data.asociado}-${data.terminal}`);
         if (data.rondero) {
             const equipos = await this.consultaEquiposApiClient.getEquipo(data);
+            console.log('equipos>', equipos);
             const codigosEquiposToChange: string[] = [];
             equipos.forEach((e) => {
                 codigosEquiposToChange.push(`${e.codigo_equipo}-${e.terminal}`);

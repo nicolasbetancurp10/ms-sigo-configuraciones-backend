@@ -10,7 +10,9 @@ export class EquiposConsultaApiClient {
     async getEquipo(data: IEquiposEstado): Promise<ResponseConsultaEquipos[] | []> {
         try {
             const response = await got.get<APIConsultaEquiposResponse>({
-                url: `${URL_EQUIPOS_CONSULTA}asociacion?tipo_asociacion=${data.codigo_asociacion}&codigo_asociado=${data.asociado}&terminal=${data.terminal}}`,
+                url:
+                    `${URL_EQUIPOS_CONSULTA}asociacion?tipo_asociacion=${data.codigo_asociacion}&codigo_asociado=${data.asociado}&terminal=` +
+                    data.terminal,
                 responseType: 'json',
                 resolveBodyOnly: true,
             });
