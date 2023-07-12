@@ -22,7 +22,7 @@ export class EquiposDAO implements EquipoRepository {
     }
     public async getAsociado(asociado: string): Promise<boolean> {
         try {
-            const query = `SELECT asociacion from asociacion_equipos where asociacion = '${asociado}'`;
+            const query = `SELECT nombre from equipos where id_equipo = '${asociado}'`;
             const response = await this.db.manyOrNone(query);
             return response.length > 0 ? true : false;
         } catch ({ code, name, message, stack }) {
