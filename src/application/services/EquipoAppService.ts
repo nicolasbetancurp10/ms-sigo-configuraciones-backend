@@ -158,12 +158,15 @@ export class EquipoService {
     }
 
     async changeEstadoEquipo(data: IEquiposEstado): Promise<Response<string | null>> {
+        if (data.codigo_asociacion !== 1 && data.codigo_asociacion !== 2 && data.codigo_asociacion !== 0)
+            return Result.notOk('El código de asociación no es válido');
         const asociadoExist = await this.equipoRepository.getAsociado(`${data.asociado}-${data.terminal}`);
         const idAsociado = `${data.asociado}-${data.terminal}`;
         if (!asociadoExist)
             return Result.notOk(`No existe ningún equipo con asociación al código ${data.asociado}-${data.terminal}`);
         if (data.rondero) {
             const equipos = await this.consultaEquiposApiClient.getEquipo(data);
+            console.log('equipos>', equipos);
             const codigosEquiposToChange: string[] = [];
             equipos.forEach((e) => {
                 codigosEquiposToChange.push(`${e.codigo_equipo}-${e.terminal}`);
