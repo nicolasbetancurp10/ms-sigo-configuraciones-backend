@@ -158,7 +158,8 @@ export class EquipoService {
     }
 
     async changeEstadoEquipo(data: IEquiposEstado): Promise<Response<string | null>> {
-        if (data.codigo_asociacion !== 1 && data.codigo_asociacion !== 2 && data.codigo_asociacion !== 0)
+        const codigosAsociados = await this.equipoRepository.getCodigoAsociacion();
+        if (!codigosAsociados.includes(data.codigo_asociacion))
             return Result.notOk('El código de asociación no es válido');
         const asociadoExist = await this.equipoRepository.getAsociado(`${data.asociado}-${data.terminal}`);
         const idAsociado = `${data.asociado}-${data.terminal}`;

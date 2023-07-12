@@ -6,4 +6,5 @@ export interface EquipoRepository {
     changeEstadoToAllRonderos(codigos_equipo: string, activo: boolean): Promise<void>;
     changeEstadoEquipo(codigo_equipo: string, activo: boolean): Promise<void>;
     getTieneAsociado(codigo_equipo: string, terminal: number): Promise<boolean | null>;
+    getCodigoAsociacion(): Promise<number[]>;
 }

@@ -37,6 +37,7 @@ export class EquiposApiClient {
             return null;
         }
     }
+
     async modifyEquipo(data: EquipoEditEntity): Promise<string | null> {
         try {
             const response = await got.put<AsociarYModificarResponse>({
