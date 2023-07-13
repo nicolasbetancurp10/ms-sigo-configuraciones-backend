@@ -108,7 +108,7 @@ export class EquipoService {
             const message = `El equipo ${data.codigo_equipo} ya existe y no es un equipo rondero`;
             return Result.notOk([
                 {
-                    field: message,
+                    field: 'codigo_equipo',
                     cause: message,
                     retry: false,
                 },
@@ -119,8 +119,7 @@ export class EquipoService {
         if (!equiposResponse)
             return Result.notOk([
                 {
-                    field: 'Problemas en el servicio de registrar equipos',
-                    cause: 'Servicio de registrar caído',
+                    cause: 'Problemas en el servicio de registrar equipos, servicio caído',
                     retry: true,
                 },
             ]);
@@ -129,8 +128,7 @@ export class EquipoService {
             console.error(`error en el equipo ${data.codigo_equipo}-${data.terminal}: ${error}`);
             return Result.notOk([
                 {
-                    field: `No se pudo crear el equipo por errores de data`,
-                    cause: error,
+                    cause: `error en la creación del equipo ${data.codigo_equipo}-${data.terminal}: ${error}`,
                     retry: false,
                 },
             ]);
@@ -155,23 +153,21 @@ export class EquipoService {
         if (!asociacionResponse)
             return Result.notOk([
                 {
-                    field: 'Error en la asociación del equipo, reintentar',
-                    cause: 'Servicio de asociar caído',
+                    cause: 'Error en la asociación del equipo, servicio caído, reintentar',
                     retry: true,
                 },
             ]);
         if (asociacionResponse.includes('ya tiene una asociacion'))
             return Result.notOk([
                 {
-                    field: 'Código de equipo en uso',
-                    cause: asociacionResponse,
+                    field: 'codigo_equipo',
+                    cause: 'Código equipo en uso',
                     retry: false,
                 },
             ]);
         return Result.notOk([
             {
-                field: 'Error en la asociación del equipo, solicitar soporte',
-                cause: asociacionResponse,
+                cause: 'Error en la asociación del equipo, solicitar soporte',
                 retry: false,
             },
         ]);
