@@ -12,4 +12,5 @@ export interface IEquipoMovilCreacion {
 export interface errorsResponse {
     field?: string;
     cause: string;
+    retry?: boolean;
 }

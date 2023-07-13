@@ -99,42 +99,50 @@ export class EquipoService {
 
     async createEquipoRondero(
         data: IEquiposRonderos,
-    ): Promise<Response<{ mensaje: string | null; error?: string; reintentar: boolean } | null>> {
+    ): Promise<Response<errorsResponse[] | { message: string; retry: boolean } | null>> {
         const equipoExist = await this.equipoRepository.getTieneAsociado(data.codigo_equipo, data.terminal);
         if (equipoExist) {
             return this.asociateEquipo(data);
         }
         if (equipoExist === false) {
             const message = `El equipo ${data.codigo_equipo} ya existe y no es un equipo rondero`;
-            return Result.notOk({
-                mensaje: message,
-                error: message,
-                reintentar: false,
-            });
+            return Result.notOk([
+                {
+                    field: message,
+                    cause: message,
+                    retry: false,
+                },
+            ]);
         }
         const entity = EquipoRonderoEntity.create(data);
         const equiposResponse = await this.equiposApi.createEquipo(entity);
         if (!equiposResponse)
-            return Result.notOk({
-                mensaje: 'Problemas en el servicio de registrar equipos',
-                error: 'Servicio de registrar caído',
-                reintentar: true,
-            });
+            return Result.notOk([
+                {
+                    field: 'Problemas en el servicio de registrar equipos',
+                    cause: 'Servicio de registrar caído',
+                    retry: true,
+                },
+            ]);
         if (equiposResponse?.isError === true) {
             const error = JSON.stringify(equiposResponse.data);
             console.error(`error en el equipo ${data.codigo_equipo}-${data.terminal}: ${error}`);
-            return Result.notOk({
-                mensaje: `No se pudo crear el equipo por errores de data`,
-                error: error,
-                reintentar: false,
-            });
+            return Result.notOk([
+                {
+                    field: `No se pudo crear el equipo por errores de data`,
+                    cause: error,
+                    retry: false,
+                },
+            ]);
         }
         const asociar = await this.asociateEquipo(data);
-        if (asociar.isError === false) return Result.ok({ mensaje: 'Equipo creado con éxito', reintentar: false });
+        if (asociar.isError === false) return Result.ok({ message: 'Equipo creado con éxito', retry: false });
         return asociar;
     }
 
-    async asociateEquipo(data: IEquiposRonderos) {
+    async asociateEquipo(
+        data: IEquiposRonderos,
+    ): Promise<Response<errorsResponse[] | { message: string; retry: boolean } | null>> {
         const asociarObject = {
             codigo_equipo: data.codigo_equipo,
             terminal: data.terminal,
@@ -143,24 +151,30 @@ export class EquipoService {
         };
         const asociacionResponse = await this.equiposApi.asociateEquipo(asociarObject);
         if (asociacionResponse?.includes('correctamente'))
-            return Result.ok({ mensaje: asociacionResponse, reintentar: false });
+            return Result.ok({ message: asociacionResponse, retry: false });
         if (!asociacionResponse)
-            return Result.notOk({
-                mensaje: 'Error en la asociación del equipo, reintentar',
-                error: 'Servicio de asociar caído',
-                reintentar: true,
-            });
+            return Result.notOk([
+                {
+                    field: 'Error en la asociación del equipo, reintentar',
+                    cause: 'Servicio de asociar caído',
+                    retry: true,
+                },
+            ]);
         if (asociacionResponse.includes('ya tiene una asociacion'))
-            return Result.notOk({
-                mensaje: 'Código de equipo en uso',
-                error: asociacionResponse,
-                reintentar: false,
-            });
-        return Result.notOk({
-            mensaje: 'Error en la asociación del equipo, solicitar soporte',
-            error: asociacionResponse,
-            reintentar: false,
-        });
+            return Result.notOk([
+                {
+                    field: 'Código de equipo en uso',
+                    cause: asociacionResponse,
+                    retry: false,
+                },
+            ]);
+        return Result.notOk([
+            {
+                field: 'Error en la asociación del equipo, solicitar soporte',
+                cause: asociacionResponse,
+                retry: false,
+            },
+        ]);
     }
 
     async changeEstadoEquipo(data: IEquiposEstado): Promise<Response<string | null>> {
