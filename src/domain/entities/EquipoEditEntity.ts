@@ -88,7 +88,7 @@ export class EquipoEditEntity {
                 valor: atributos.direccion,
                 tipo_validacion: 'direccion',
             });
-        if (atributos.fijo_principal)
+        if (atributos.fijo_principal === false || atributos.fijo_principal === true)
             atributos_adicionales.push({
                 id_atributo: 16,
                 nombre_campo: 'fijo_principal',
@@ -130,7 +130,7 @@ export class EquipoEditEntity {
                 valor: String(atributos.telefono),
                 tipo_validacion: 'telefono',
             });
-        if (atributos.visibilidad_widget)
+        if (atributos.visibilidad_widget === false || atributos.visibilidad_widget === true)
             atributos_adicionales.push({
                 id_atributo: 14,
                 nombre_campo: 'visibilidad_widget',
@@ -138,6 +138,7 @@ export class EquipoEditEntity {
                 tipo_validacion: 'buleano',
             });
         atributos_adicionales.length === 0 ? null : atributos_adicionales;
+        if (atributos_adicionales.length === 0) throw new Error('Debe enviar al menos un atributo para modificar');
         return atributos_adicionales;
     }
 
