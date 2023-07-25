@@ -10,4 +10,6 @@ export const URL_EQUIPOS = process.env.URL_EQUIPOS;
 
 export const URL_EQUIPOS_CONSULTA = process.env.URL_EQUIPOS_CONSULTA;
 
+export const URL_ALIADOS_CONSULTA = process.env.URL_ALIADOS_CONSULTA;
+
 export const GEO_REFERENCIACION = process.env.GEO_REFERENCIACION;

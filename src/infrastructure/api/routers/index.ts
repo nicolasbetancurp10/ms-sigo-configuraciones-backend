@@ -3,6 +3,7 @@ import { equipoSugeridoRoutter } from './EquipoSugeridoRoutter';
 import { editEquipoFijo, equipoFijo, equipoMovil } from './Equipos';
 import { equiposEstadoRoutter } from './EquiposEstado';
 import { equipoRonderoRoutter } from './EquipoRonderRoutter';
+import { aliadosRouter } from './AliadosRouter';
 
 export const initRoutes = async (application: FastifyInstance): Promise<void> => {
     application.get('/equipo-sugerido/inicio/:inicio/fin/:fin/terminal/:terminal', equipoSugeridoRoutter);
@@ -11,4 +12,5 @@ export const initRoutes = async (application: FastifyInstance): Promise<void> =>
     application.post('/equipoMovil', equipoMovil);
     application.post('/equipoRondero', equipoRonderoRoutter);
     application.put('/cambiar-estado', equiposEstadoRoutter);
+    application.get('/aliados', aliadosRouter);
 };
