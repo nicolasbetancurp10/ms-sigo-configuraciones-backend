@@ -18,7 +18,6 @@ export class AliadosAppService {
         aliado.forEach((element) => {
             delete element.nombre_terminal;
             delete element.fecha_creacion;
-            delete element.codigo_terminal;
         });
         const aliadoRemodel = aliado.map((element) => {
             return {
@@ -26,6 +25,7 @@ export class AliadosAppService {
                 nombre: element.nombre,
                 aliado: `${element.id_aliado}-${element.nombre}`,
                 estado: element.estado,
+                terminal: element.codigo_terminal,
             };
         });
         return Result.ok(aliadoRemodel);

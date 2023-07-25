@@ -6,7 +6,7 @@ export interface APIConsultaAliadosResponse {
 
 export interface Registros {
     nombre: string;
-    codigo_terminal?: number;
+    codigo_terminal: number;
     nombre_terminal?: string;
     fecha_creacion?: string;
     estado: boolean;

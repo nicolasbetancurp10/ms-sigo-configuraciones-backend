@@ -3,4 +3,5 @@ export interface IAliadosDataOut {
     nombre: string;
     aliado: string;
     estado: boolean;
+    terminal: number;
 }
