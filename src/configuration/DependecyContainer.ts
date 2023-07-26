@@ -1,6 +1,6 @@
 import { Container } from 'inversify';
 import { IDatabase, IMain } from 'pg-promise';
-import { AliadosAppService, EquipoService } from '@application/services';
+import { AliadosAppService, EquipoService, SegmentosAppService } from '@application/services';
 import { cm, EquiposDAO } from '@infrastructure/repositories';
 import { EquipoRepository } from '@domain/repository';
 import { TYPES } from '@configuration';
@@ -8,6 +8,7 @@ import { EquiposApiClient } from '@infrastructure/api-Equipos/equipos-parametriz
 import { GeoApiClient } from '@infrastructure/api-geo/equipos-parametrizacion';
 import { EquiposConsultaApiClient } from '@infrastructure/api-client';
 import { AliadosApiClient } from '@infrastructure/api-client/aliados';
+import { SegmentosApiClient } from '@infrastructure/api-client/segmentos';
 
 export const DEPENDENCY_CONTAINER = new Container();
 
@@ -20,4 +21,6 @@ export const createDependencyContainer = (): void => {
     DEPENDENCY_CONTAINER.bind(GeoApiClient).toSelf().inSingletonScope();
     DEPENDENCY_CONTAINER.bind(EquiposConsultaApiClient).toSelf().inSingletonScope();
     DEPENDENCY_CONTAINER.bind(AliadosApiClient).toSelf().inSingletonScope();
+    DEPENDENCY_CONTAINER.bind(SegmentosAppService).toSelf().inSingletonScope();
+    DEPENDENCY_CONTAINER.bind(SegmentosApiClient).toSelf().inSingletonScope();
 };

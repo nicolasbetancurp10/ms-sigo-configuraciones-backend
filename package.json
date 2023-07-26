@@ -41,7 +41,9 @@
         "joi": "17.6.0",
         "module-alias": "2.2.2",
         "pg-promise": "^10.11.1",
-        "reflect-metadata": "0.1.13"
+        "reflect-metadata": "0.1.13",
+        "tsc": "^2.0.4",
+        "yarn": "^1.22.19"
     },
     "devDependencies": {
         "@commitlint/cli": "16.2.4",
