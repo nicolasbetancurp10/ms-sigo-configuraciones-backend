@@ -42,7 +42,6 @@
         "module-alias": "2.2.2",
         "pg-promise": "^10.11.1",
         "reflect-metadata": "0.1.13",
-        "tsc": "^2.0.4",
         "yarn": "^1.22.19"
     },
     "devDependencies": {
