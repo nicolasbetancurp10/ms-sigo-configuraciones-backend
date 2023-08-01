@@ -60,4 +60,6 @@ export const iEquiposFijosSchema = Joi.object<iEquiposFijos>({
     visualizacion_widget: Joi.boolean().required().messages(messages('visualizacion_widget')),
     dane_departamento: Joi.string().required().messages(messages('dane_departamento')),
     origen: Joi.string().required().messages(messages('origen')),
+    aliado: Joi.boolean().optional().messages(messages('aliado')),
+    id_segmento: Joi.string().optional().messages(messages('id_segmento')),
 });

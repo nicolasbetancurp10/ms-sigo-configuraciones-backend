@@ -17,6 +17,7 @@ import { EquipoEditEntity, EquipoFijoEntity, EquipoRonderoEntity } from '@domain
 import { EquipoMovilEntity } from '@domain/entities/EquipoMovilEntity';
 import { EquiposConsultaApiClient } from '@infrastructure/api-client';
 import { errorsResponse } from '@application/data/out/IEquiposMoviles';
+import { AliadosApiClient } from '@infrastructure/api-client/aliados';
 
 @injectable()
 export class EquipoService {
@@ -24,6 +25,7 @@ export class EquipoService {
     private geo = DEPENDENCY_CONTAINER.get(GeoApiClient);
     private equiposApi = DEPENDENCY_CONTAINER.get(EquiposApiClient);
     private consultaEquiposApiClient = DEPENDENCY_CONTAINER.get(EquiposConsultaApiClient);
+    private aliadoApiClient = DEPENDENCY_CONTAINER.get(AliadosApiClient);
 
     async codigoEquipoSuggested(data: IEquipoSugerido): Promise<Response<number | null | string[]>> {
         const errores = await this.dataErrors(data);
@@ -62,6 +64,10 @@ export class EquipoService {
         const equiposResponse = await this.equiposApi.createEquipo(equipos);
         if (!equiposResponse) return Result.notOk('No se pudo crear el equipo');
         if (equiposResponse.isError) return Result.notOk(equiposResponse.data);
+        if (data.aliado) {
+            if (!data.id_segmento) return Result.notOk('El id_segmento es obligatorio cuando es droop aliado');
+            await this.aliadoApiClient.relateAliado(data);
+        }
         return Result.ok(equiposResponse.data);
     }
 

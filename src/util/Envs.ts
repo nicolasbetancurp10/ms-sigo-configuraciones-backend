@@ -15,3 +15,5 @@ export const URL_ALIADOS_CONSULTA = process.env.URL_ALIADOS_CONSULTA;
 export const GEO_REFERENCIACION = process.env.GEO_REFERENCIACION;
 
 export const URL_SEGMENTOS_CONSULTA = process.env.URL_SEGMENTOS_CONSULTA;
+
+export const URL_ALIADOS_ASOCIAR = process.env.URL_ALIADOS_ASOCIAR;

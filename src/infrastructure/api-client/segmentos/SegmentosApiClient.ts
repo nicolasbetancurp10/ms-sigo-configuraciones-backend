@@ -8,11 +8,13 @@ import { APIConsultaSegmentosResponse, Registros } from './interfaces/APIConsult
 export class SegmentosApiClient {
     async getSegmentos(id_aliado: string): Promise<Registros[] | []> {
         try {
+            console.log(`${URL_SEGMENTOS_CONSULTA}${id_aliado}`)
             const response = await got.get<APIConsultaSegmentosResponse>({
                 url: `${URL_SEGMENTOS_CONSULTA}${id_aliado}`,
                 responseType: 'json',
                 resolveBodyOnly: true,
             });
+            console.log(URL_SEGMENTOS_CONSULTA);
             return response.data;
         } catch (e) {
             throw new Error(`Error en el consumo a Api de segmentos consulta ${e}`);
