@@ -1,6 +1,7 @@
 import { injectable } from 'inversify';
 import { Result, Response } from '@domain/response';
 import {
+    EquipoRondero,
     IEditEquipos,
     IEquipoMovil,
     IEquipoSugerido,
@@ -18,6 +19,7 @@ import { EquipoMovilEntity } from '@domain/entities/EquipoMovilEntity';
 import { EquiposConsultaApiClient } from '@infrastructure/api-client';
 import { errorsResponse } from '@application/data/out/IEquiposMoviles';
 import { AliadosApiClient } from '@infrastructure/api-client/aliados';
+import { EquiposRonderosEntity } from '@domain/entities/EquiposRonderosEntity';
 
 @injectable()
 export class EquipoService {
@@ -46,27 +48,23 @@ export class EquipoService {
         return errores;
     }
     async createEquipoFijo(data: iEquiposFijos): Promise<Response<string | null | errorsResponse[] | errorsResponse>> {
-        const geo = await this.geo.getGeo(data.direccion, data.codigo_dane);
-        if (!geo) return Result.notOk([{ field: 'direccion', cause: 'No se pudo obtener la georeferenciación' }]);
-        if (
-            (geo.response.latitud === '0' && geo.response.longitud === '0') ||
-            (!geo.response.latitud && !geo.response.longitud)
-        )
-            return Result.notOk([{ field: 'direccion', cause: 'No se pudo georeferenciar la dirección' }]);
+        //const geo = await this.geo.getGeo(data.direccion, data.codigo_dane);
+        // if (!geo) return Result.notOk([{ field: 'direccion', cause: 'No se pudo obtener la georeferenciación' }]);
+        // if (
+        //     (geo.response.latitud === '0' && geo.response.longitud === '0') ||
+        //     (!geo.response.latitud && !geo.response.longitud)
+        // )
+        //     return Result.notOk([{ field: 'direccion', cause: 'No se pudo georeferenciar la dirección' }]);
 
-        const equipos = EquipoFijoEntity.create(
-            data,
-            +geo.response.latitud,
-            +geo.response.longitud,
-            geo.response.subzona,
-        );
-        console.log(equipos);
+        const equipos = EquipoFijoEntity.create(data, 0, 0, '0');
+        console.log(data);
         const equiposResponse = await this.equiposApi.createEquipo(equipos);
         if (!equiposResponse) return Result.notOk('No se pudo crear el equipo');
         if (equiposResponse.isError) return Result.notOk(equiposResponse.data);
         if (data.aliado) {
             if (!data.id_segmento) return Result.notOk('El id_segmento es obligatorio cuando es droop aliado');
-            await this.aliadoApiClient.relateAliado(data);
+            const response = await this.aliadoApiClient.relateAliado(data);
+            if (response.isError) Result.notOk(response);
         }
         return Result.ok(equiposResponse.data);
     }
@@ -101,6 +99,14 @@ export class EquipoService {
         if (!equiposResponse) return Result.notOk('No se pudo crear el equipo');
         if (equiposResponse.isError) return Result.notOk(equiposResponse.data);
         return Result.ok(equiposResponse.data);
+    }
+
+    async editEquipoRondero(data: EquipoRondero): Promise<Response<string | null | errorsResponse[]>> {
+        EquiposRonderosEntity.create(data);
+        // const equiposResponse = await this.equiposApi.modifyEquipo(entity);
+        // if (!equiposResponse) return Result.notOk('No se pudo crear el equipo');
+        // if (equiposResponse.isError) return Result.notOk(equiposResponse.data);
+        return Result.ok('ok');
     }
 
     async createEquipoRondero(

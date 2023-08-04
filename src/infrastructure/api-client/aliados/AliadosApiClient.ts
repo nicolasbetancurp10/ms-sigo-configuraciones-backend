@@ -28,14 +28,13 @@ export class AliadosApiClient {
                 resolveBodyOnly: true,
                 json: {
                     id_segmentos: data.id_segmento,
-                    codigo_equipo: data.codigo_dane,
+                    codigo_equipo: data.codigo_droop,
                     nombre_equipo: data.nombre,
                     codigo_terminal: data.terminal,
                     usuario: data.usuario_equipo,
                     tipo_equipo: 'fijo',
                 },
             });
-            console.log(response);
             return response;
         } catch (e) {
             throw new Error(`Error en el consumo a Api de asociar equipo aliado ${e}`);

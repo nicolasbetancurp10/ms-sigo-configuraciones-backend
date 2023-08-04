@@ -6,3 +6,4 @@ export * from './IEquiposRonderos';
 export * from './IEditEquiposFijos';
 export * from './IAliados';
 export * from './ISegmentos';
+export * from './IEquipoRonderos';
