@@ -57,14 +57,13 @@ export class EquipoService {
         //     return Result.notOk([{ field: 'direccion', cause: 'No se pudo georeferenciar la dirección' }]);
 
         const equipos = EquipoFijoEntity.create(data, 0, 0, '0');
-        console.log(data);
         const equiposResponse = await this.equiposApi.createEquipo(equipos);
         if (!equiposResponse) return Result.notOk('No se pudo crear el equipo');
         if (equiposResponse.isError) return Result.notOk(equiposResponse.data);
         if (data.aliado) {
             if (!data.id_segmento) return Result.notOk('El id_segmento es obligatorio cuando es droop aliado');
             const response = await this.aliadoApiClient.relateAliado(data);
-            if (response.isError) Result.notOk(response);
+            if (response.isError === true) return Result.notOk(response);
         }
         return Result.ok(equiposResponse.data);
     }

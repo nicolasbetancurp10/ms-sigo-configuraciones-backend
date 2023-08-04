@@ -11,7 +11,6 @@ import { IEquiposRelacionDataIn } from './interfaces/IAsociarEquipoRequest';
 export class EquiposApiClient {
     async createEquipo(data: EquipoFijoEntity | EquipoMovilEntity): Promise<EquiposResponse | null> {
         try {
-            console.log('data>', data);
             const response = await got.post<EquiposResponse>({
                 url: `${URL_EQUIPOS}equipo`,
                 responseType: 'json',
@@ -20,7 +19,6 @@ export class EquiposApiClient {
             });
             return response;
         } catch (e) {
-            console.log('error', e);
             console.error(`No se pudo obtener conectar al servicio de equipos`, e);
             return null;
         }
