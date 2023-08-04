@@ -63,7 +63,7 @@ export class EquipoService {
         if (data.aliado) {
             if (!data.id_segmento) return Result.notOk('El id_segmento es obligatorio cuando es droop aliado');
             const response = await this.aliadoApiClient.relateAliado(data);
-            if (response.isError === true) return Result.notOk(response);
+            if (response.isError === true) return Result.notOkAliado(response);
         }
         return Result.ok(equiposResponse.data);
     }

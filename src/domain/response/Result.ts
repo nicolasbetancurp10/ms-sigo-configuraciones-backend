@@ -3,6 +3,7 @@ import { Exception } from '@domain/exceptions';
 export interface Response<T> {
     isError: boolean;
     data: T;
+    asociacion_aliado?: boolean;
     timestamp: Date;
 }
 
@@ -19,6 +20,15 @@ export class Result {
         return {
             isError: true,
             data: data || null,
+            timestamp: new Date(),
+        };
+    }
+
+    static notOkAliado<T>(data: T): Response<T | null> {
+        return {
+            isError: true,
+            data: data || null,
+            asociacion_aliado: true,
             timestamp: new Date(),
         };
     }
