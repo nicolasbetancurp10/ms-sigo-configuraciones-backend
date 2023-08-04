@@ -55,17 +55,24 @@ export class EquipoService {
         //     (!geo.response.latitud && !geo.response.longitud)
         // )
         //     return Result.notOk([{ field: 'direccion', cause: 'No se pudo georeferenciar la dirección' }]);
-
-        const equipos = EquipoFijoEntity.create(data, 0, 0, '0');
-        const equiposResponse = await this.equiposApi.createEquipo(equipos);
-        if (!equiposResponse) return Result.notOk('No se pudo crear el equipo');
-        if (equiposResponse.isError) return Result.notOk(equiposResponse.data);
+        if (!data.reintento) {
+            const equipos = EquipoFijoEntity.create(data, 0, 0, '0');
+            const equiposResponse = await this.equiposApi.createEquipo(equipos);
+            if (!equiposResponse) return Result.notOk('No se pudo crear el equipo');
+            if (equiposResponse.isError) return Result.notOk(equiposResponse.data);
+            if (data.aliado) {
+                if (!data.id_segmento) return Result.notOk('El id_segmento es obligatorio cuando es droop aliado');
+                const response = await this.aliadoApiClient.relateAliado(data);
+                if (response.isError === true) return Result.notOkAliado(response);
+            }
+            return Result.ok(equiposResponse.data);
+        }
         if (data.aliado) {
             if (!data.id_segmento) return Result.notOk('El id_segmento es obligatorio cuando es droop aliado');
             const response = await this.aliadoApiClient.relateAliado(data);
             if (response.isError === true) return Result.notOkAliado(response);
         }
-        return Result.ok(equiposResponse.data);
+        return Result.ok('Equipo asociado con exito');
     }
 
     async editEquipoFijo(data: IEditEquipos): Promise<Response<string | null | errorsResponse[] | errorsResponse>> {
