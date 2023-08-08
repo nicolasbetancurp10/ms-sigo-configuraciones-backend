@@ -21,19 +21,22 @@ export class AliadosApiClient {
     }
 
     async relateAliado(data: iEquiposFijos): Promise<any> {
+        const body = {
+            id_segmentos: data.id_segmento,
+            codigo_equipo: data.codigo_droop,
+            nombre_equipo: data.nombre,
+            codigo_terminal: data.terminal,
+            usuario: data.usuario_equipo,
+            tipo_equipo: 'fijo',
+        };
+        console.log('Envio', body);
+        console.log('url', URL_ALIADOS_ASOCIAR);
         try {
             const response = await got.post({
                 url: `${URL_ALIADOS_ASOCIAR}`,
                 responseType: 'json',
                 resolveBodyOnly: true,
-                json: {
-                    id_segmentos: data.id_segmento,
-                    codigo_equipo: data.codigo_droop,
-                    nombre_equipo: data.nombre,
-                    codigo_terminal: data.terminal,
-                    usuario: data.usuario_equipo,
-                    tipo_equipo: 'fijo',
-                },
+                json: body,
             });
             return response;
         } catch (e) {

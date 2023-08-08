@@ -19,40 +19,40 @@ export class EquipoFijoEntity {
     constructor(data: iEquiposFijos, latitud: number, longitud: number, subzona: string) {
         this.codigo_equipo = data.codigo_droop;
         this.terminal = data.terminal;
-        this.id_categoria = data.categoria;
+        this.id_categoria = data.aliado ? 1 : data.categoria;
         this.nombre = data.nombre;
         this.activo = data.activo;
         this.tiene_atributos_adicionales = true;
         this.tiene_horario_detallado = true;
         this.atributos_adicionales = this.atributosAdicionales(data, latitud, longitud, subzona);
         this.horario_detallado = data.horario_detallado;
-        this.atributos_operativos = this.atributosOperativos();
+        this.atributos_operativos = this.atributosOperativos(data.aliado);
         this.usuario = data.usuario_equipo;
         this.origen = data.origen;
         this.id_transaccion = 1;
     }
 
-    atributosOperativos(): AtributosOperativos[] {
+    atributosOperativos(aliado: boolean | undefined): AtributosOperativos[] {
         const atributos_operativos: AtributosOperativos[] = [];
         atributos_operativos.push(
             {
-                id_atributo: '1-1',
-                nombre_atributo: 'interno',
+                id_atributo: aliado ? '1-2' : '1-1',
+                nombre_atributo: aliado ? 'externo' : 'interno',
                 tipo_atributo: 'vinculo',
             },
             {
                 id_atributo: '2-1',
-                nombre_atributo: 'movil',
+                nombre_atributo: 'fijo',
                 tipo_atributo: 'modalidad',
             },
             {
                 id_atributo: '3-1',
                 nombre_atributo: 'agrupada',
-                tipo_atributo: 'estrubtura',
+                tipo_atributo: 'estructura',
             },
             {
-                id_atributo: '4-1',
-                nombre_atributo: 'nomina',
+                id_atributo: aliado ? '4-2' : '4-1',
+                nombre_atributo: aliado ? 'acuerdo' : 'nomina',
                 tipo_atributo: 'liquidacion',
             },
             {
