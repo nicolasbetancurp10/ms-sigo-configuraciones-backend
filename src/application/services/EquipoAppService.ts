@@ -55,7 +55,7 @@ export class EquipoService {
         //     (!geo.response.latitud && !geo.response.longitud)
         // )
         //     return Result.notOk([{ field: 'direccion', cause: 'No se pudo georeferenciar la dirección' }]);
-        if (!data.reintento) {
+        if (!data.retry) {
             const equipos = EquipoFijoEntity.create(data, 0, 0, '0');
             const equiposResponse = await this.equiposApi.createEquipo(equipos);
             if (!equiposResponse) return Result.notOk('No se pudo crear el equipo');
