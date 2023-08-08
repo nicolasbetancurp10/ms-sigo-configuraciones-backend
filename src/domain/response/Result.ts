@@ -3,7 +3,7 @@ import { Exception } from '@domain/exceptions';
 export interface Response<T> {
     isError: boolean;
     data: T;
-    asociacion_aliado?: boolean;
+    retry?: boolean;
     timestamp: Date;
 }
 
@@ -28,7 +28,7 @@ export class Result {
         return {
             isError: true,
             data: data || null,
-            asociacion_aliado: true,
+            retry: true,
             timestamp: new Date(),
         };
     }
