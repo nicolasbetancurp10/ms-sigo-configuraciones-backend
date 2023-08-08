@@ -29,8 +29,6 @@ export class AliadosApiClient {
             usuario: data.usuario_equipo,
             tipo_equipo: 'fijo',
         };
-        console.log('Envio', body);
-        console.log('url', URL_ALIADOS_ASOCIAR);
         try {
             const response = await got.post({
                 url: `${URL_ALIADOS_ASOCIAR}`,

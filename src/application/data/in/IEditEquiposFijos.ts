@@ -2,13 +2,14 @@ import { HorarioDetallado } from './iEquiposFijos';
 
 export interface IEditEquipos extends IAtributosAdicionales {
     terminal: number;
-    codigo_equipo: string;
-    usuario: string;
+    codigo_droop: string;
+    usuario_equipo: string;
     horario_detallado?: HorarioDetallado;
 }
 
 export interface IAtributosAdicionales {
-    visibilidad_widget?: boolean;
+    visualizacion_widget?: boolean;
+    categoria?: number;
     direccion?: string;
     correo?: string;
     telefono?: number;

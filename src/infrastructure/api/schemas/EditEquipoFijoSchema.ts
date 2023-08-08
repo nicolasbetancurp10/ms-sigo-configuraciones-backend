@@ -39,12 +39,13 @@ const HorarioDetalladoSchema = {
 
 export const editEquiposFijosSchema = Joi.object<IEditEquipos>({
     terminal: Joi.number().required().messages(messages('terminal')),
-    codigo_equipo: Joi.string().required().messages(messages('codigo_equipo')),
-    usuario: Joi.string().required().messages(messages('usuario')),
+    codigo_droop: Joi.string().required().messages(messages('codigo_equipo')),
+    categoria: Joi.number().required().messages(messages('categoria')),
+    usuario_equipo: Joi.string().required().messages(messages('usuario_equipo')),
     horario_detallado: Joi.object({ ...HorarioDetalladoSchema })
         .optional()
         .messages(messages('horario_detallado')),
-    visibilidad_widget: Joi.boolean().optional().messages(messages('visibilidad_widget')),
+    visualizacion_widget: Joi.boolean().optional().messages(messages('visibilidad_widget')),
     direccion: Joi.string().optional().messages(messages('direccion')),
     correo: Joi.string().email().optional().messages(messages('correo')),
     telefono: Joi.number().optional().messages(messages('telefono')),
@@ -57,7 +58,6 @@ export const editEquiposFijosSchema = Joi.object<IEditEquipos>({
     codigo_dane: Joi.string().optional().messages(messages('codigo_dane')),
     fijo_principal: Joi.boolean().optional().messages(messages('fijo_principal')),
     departamento: Joi.string().optional().messages(messages('departamento')),
-    codigo_droop: Joi.string().optional().messages(messages('codigo_droop')),
     dane_departamento: Joi.string().optional().messages(messages('dane_departamento')),
     subzona: Joi.string().optional().messages(messages('subzona')),
     nombre: Joi.string().optional().messages(messages('nombre')),

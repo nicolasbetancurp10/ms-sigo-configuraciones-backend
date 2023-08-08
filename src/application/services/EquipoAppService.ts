@@ -12,7 +12,7 @@ import {
 import { DEPENDENCY_CONTAINER, TYPES } from '@configuration';
 import { EquipoRepository } from '@domain/repository';
 import { filterRange, findFirstCodigoEquipo } from '@domain/services';
-import { GeoApiClient } from '@infrastructure/api-geo/equipos-parametrizacion';
+//import { GeoApiClient } from '@infrastructure/api-geo/equipos-parametrizacion';
 import { EquiposApiClient } from '@infrastructure/api-Equipos/equipos-parametrizacion';
 import { EquipoEditEntity, EquipoFijoEntity, EquipoRonderoEntity } from '@domain/entities';
 import { EquipoMovilEntity } from '@domain/entities/EquipoMovilEntity';
@@ -24,7 +24,7 @@ import { EquiposRonderosEntity } from '@domain/entities/EquiposRonderosEntity';
 @injectable()
 export class EquipoService {
     private equipoRepository = DEPENDENCY_CONTAINER.get<EquipoRepository>(TYPES.EquiposRepository);
-    private geo = DEPENDENCY_CONTAINER.get(GeoApiClient);
+    //private geo = DEPENDENCY_CONTAINER.get(GeoApiClient);
     private equiposApi = DEPENDENCY_CONTAINER.get(EquiposApiClient);
     private consultaEquiposApiClient = DEPENDENCY_CONTAINER.get(EquiposConsultaApiClient);
     private aliadoApiClient = DEPENDENCY_CONTAINER.get(AliadosApiClient);
@@ -76,20 +76,20 @@ export class EquipoService {
     }
 
     async editEquipoFijo(data: IEditEquipos): Promise<Response<string | null | errorsResponse[] | errorsResponse>> {
-        if (data.direccion) {
-            if (!data.codigo_dane)
-                return Result.notOk([{ field: 'codigo_dane', cause: 'El codigo_dane es requerido' }]);
-            const geo = await this.geo.getGeo(data.direccion, data.codigo_dane);
-            if (!geo) return Result.notOk([{ field: 'direccion', cause: 'No se pudo obtener la georeferenciación' }]);
-            if (
-                (geo.response.latitud === '0' && geo.response.longitud === '0') ||
-                (!geo.response.latitud && !geo.response.longitud)
-            )
-                return Result.notOk([{ field: 'direccion', cause: 'No se pudo georeferenciar la dirección' }]);
-            data.latitud = +geo.response.latitud;
-            data.longitud = +geo.response.longitud;
-            data.subzona = geo.response.subzona;
-        }
+        // if (data.direccion) {
+        //     if (!data.codigo_dane)
+        //         return Result.notOk([{ field: 'codigo_dane', cause: 'El codigo_dane es requerido' }]);
+        //     const geo = await this.geo.getGeo(data.direccion, data.codigo_dane);
+        //     if (!geo) return Result.notOk([{ field: 'direccion', cause: 'No se pudo obtener la georeferenciación' }]);
+        //     if (
+        //         (geo.response.latitud === '0' && geo.response.longitud === '0') ||
+        //         (!geo.response.latitud && !geo.response.longitud)
+        //     )
+        //         return Result.notOk([{ field: 'direccion', cause: 'No se pudo georeferenciar la dirección' }]);
+        //     data.latitud = +geo.response.latitud;
+        //     data.longitud = +geo.response.longitud;
+        //     data.subzona = geo.response.subzona;
+        // }
         const equipos = EquipoEditEntity.create(data);
         !equipos.horario_detallado ? delete equipos.horario_detallado : equipos.horario_detallado;
         if (equipos.atributos && equipos.atributos.length < 1) delete equipos.atributos;

@@ -10,8 +10,8 @@ export class EquipoEditEntity {
 
     constructor(data: IEditEquipos) {
         this.terminal = data.terminal;
-        this.codigo_equipo = data.codigo_equipo;
-        this.usuario = data.usuario;
+        this.codigo_equipo = data.codigo_droop;
+        this.usuario = data.usuario_equipo;
         this.horario_detallado = data.horario_detallado ? data.horario_detallado : null;
         this.atributos = data ? this.atributosAdicionales(data) : null;
     }
@@ -130,11 +130,11 @@ export class EquipoEditEntity {
                 valor: String(atributos.telefono),
                 tipo_validacion: 'telefono',
             });
-        if (atributos.visibilidad_widget === false || atributos.visibilidad_widget === true)
+        if (atributos.visualizacion_widget === false || atributos.visualizacion_widget === true)
             atributos_adicionales.push({
                 id_atributo: 14,
                 nombre_campo: 'visibilidad_widget',
-                valor: String(atributos.visibilidad_widget),
+                valor: String(atributos.visualizacion_widget),
                 tipo_validacion: 'buleano',
             });
         atributos_adicionales.length === 0 ? null : atributos_adicionales;
