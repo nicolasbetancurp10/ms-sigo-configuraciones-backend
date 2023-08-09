@@ -117,7 +117,7 @@ export class EquipoService {
             const equiposResponse = await this.equiposApi.modifyEquipoRonderoAsociacion(ronderoEntity);
             if (equiposResponse.isError === true) return Result.notOk(equiposResponse.data);
         }
-        return Result.ok('ok');
+        return Result.ok('Equipo modificado con exito');
     }
 
     async createEquipoRondero(
