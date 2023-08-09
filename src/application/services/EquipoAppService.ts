@@ -108,10 +108,15 @@ export class EquipoService {
     }
 
     async editEquipoRondero(data: EquipoRondero): Promise<Response<string | null | errorsResponse[]>> {
-        EquiposRonderosEntity.create(data);
-        // const equiposResponse = await this.equiposApi.modifyEquipo(entity);
-        // if (!equiposResponse) return Result.notOk('No se pudo crear el equipo');
-        // if (equiposResponse.isError) return Result.notOk(equiposResponse.data);
+        const ronderoEntity = EquiposRonderosEntity.create(data);
+        if (data.atributos) {
+            const equiposResponse = await this.equiposApi.modifyEquipoRondero(ronderoEntity);
+            if (equiposResponse.isError === true) return Result.notOk(equiposResponse.data);
+        }
+        if (data.id_asociado) {
+            const equiposResponse = await this.equiposApi.modifyEquipoRonderoAsociacion(ronderoEntity);
+            if (equiposResponse.isError === true) return Result.notOk(equiposResponse.data);
+        }
         return Result.ok('ok');
     }
 

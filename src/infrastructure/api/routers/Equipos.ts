@@ -4,6 +4,7 @@ import { FastifyRequest, FastifyReply } from 'fastify';
 import { validateData } from '../util';
 import { EquipoRondero, IEditEquipos, IEquipoMovil, iEquiposFijos } from '@application/data/in';
 import { editEquiposFijosSchema, equipoMovilSchema, iEquiposFijosSchema } from '../schemas';
+import { ronderoModificarSchema } from '../schemas/IEquipoRonderoSchema';
 
 export const equipoFijo = async (req: FastifyRequest, reply: FastifyReply): Promise<FastifyReply | void> => {
     const equipoService = DEPENDENCY_CONTAINER.get(EquipoService);
@@ -28,7 +29,7 @@ export const equipoMovil = async (req: FastifyRequest, reply: FastifyReply): Pro
 
 export const equipoRondero = async (req: FastifyRequest, reply: FastifyReply): Promise<FastifyReply | void> => {
     const equipoService = DEPENDENCY_CONTAINER.get(EquipoService);
-    const data = validateData<EquipoRondero>(equipoMovilSchema, req.body);
+    const data = validateData<EquipoRondero>(ronderoModificarSchema, req.body);
     const response = await equipoService.editEquipoRondero(data);
     return reply.send({ ...response, id: req.id });
 };

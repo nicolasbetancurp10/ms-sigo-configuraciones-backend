@@ -6,6 +6,7 @@ import { URL_EQUIPOS } from '@util';
 import { EquipoEditEntity, EquipoFijoEntity } from '@domain/entities';
 import { EquipoMovilEntity } from '@domain/entities/EquipoMovilEntity';
 import { IEquiposRelacionDataIn } from './interfaces/IAsociarEquipoRequest';
+import { EquiposRonderosEntity } from '@domain/entities/EquiposRonderosEntity';
 
 @injectable()
 export class EquiposApiClient {
@@ -50,6 +51,45 @@ export class EquiposApiClient {
             return response.data;
         } catch (e) {
             console.error(`No se pudo obtener conectar al servicio de modificar`, e);
+            return null;
+        }
+    }
+
+    async modifyEquipoRondero(data: EquiposRonderosEntity): Promise<string | null | any> {
+        try {
+            const response = await got.put<any>({
+                url: `${URL_EQUIPOS}equipo`,
+                responseType: 'json',
+                resolveBodyOnly: true,
+                json: {
+                    codigo_equipo: data.codigo_equipo,
+                    terminal: data.terminal,
+                    atributos: data.atributos,
+                },
+            });
+            return response;
+        } catch (e) {
+            console.error(`No se pudo obtener conectar al servicio de modificar`, e);
+            return null;
+        }
+    }
+
+    async modifyEquipoRonderoAsociacion(data: EquiposRonderosEntity): Promise<string | null | any> {
+        try {
+            const response = await got.put<any>({
+                url: `${URL_EQUIPOS}relacion`,
+                responseType: 'json',
+                resolveBodyOnly: true,
+                json: {
+                    codigo_equipo: data.codigo_equipo,
+                    terminal: data.terminal,
+                    codigo_asociado: data.id_asociado,
+                    usuario: data.usuario,
+                },
+            });
+            return response;
+        } catch (e) {
+            console.error(`No se pudo obtener conectar al servicio de modificar asociacion`, e);
             return null;
         }
     }

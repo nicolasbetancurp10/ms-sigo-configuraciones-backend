@@ -9,3 +9,9 @@ export interface AsociarYModificarResponse {
     isError: boolean;
     data: string;
 }
+
+export interface EquiposResponseTime {
+    isError: boolean;
+    data: errorsResponse[] | string;
+    timestamp: string;
+}

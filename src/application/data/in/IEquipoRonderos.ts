@@ -2,7 +2,8 @@ export interface EquipoRondero {
     codigo_equipo: string;
     terminal: number;
     usuario: string;
-    atributos: Atributo[];
+    atributos?: Atributo[];
+    id_asociado?: string;
 }
 
 export interface Atributo {
