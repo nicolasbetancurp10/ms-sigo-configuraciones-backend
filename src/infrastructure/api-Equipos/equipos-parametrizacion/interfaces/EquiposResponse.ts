@@ -15,3 +15,11 @@ export interface EquiposResponseTime {
     data: errorsResponse[] | string;
     timestamp: string;
 }
+
+export interface ResponseDataActivate {
+    isError: boolean;
+    data: {
+        exitosos: string;
+    };
+    timestamp: string;
+}

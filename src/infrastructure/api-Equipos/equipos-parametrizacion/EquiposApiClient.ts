@@ -1,7 +1,7 @@
 import 'reflect-metadata';
 import { injectable } from 'inversify';
 import got from 'got';
-import { AsociarYModificarResponse, EquiposResponse } from './interfaces/EquiposResponse';
+import { AsociarYModificarResponse, EquiposResponse, ResponseDataActivate } from './interfaces/EquiposResponse';
 import { URL_EQUIPOS } from '@util';
 import { EquipoEditEntity, EquipoFijoEntity } from '@domain/entities';
 import { EquipoMovilEntity } from '@domain/entities/EquipoMovilEntity';
@@ -74,6 +74,27 @@ export class EquiposApiClient {
         }
     }
 
+    async changeStateEquipo(terminal: number, codigos_equipos: string[], activo: boolean): Promise<boolean | null> {
+        const body = {
+            terminal,
+            codigos_equipos,
+            activo,
+        };
+        console.log(body)
+        try {
+            const response = await got.put<ResponseDataActivate>({
+                url: `${URL_EQUIPOS}equipo/activo`,
+                responseType: 'json',
+                resolveBodyOnly: true,
+                json: body,
+            });
+            console.log(response)
+            return response.isError;
+        } catch (e) {
+            console.error(`No se pudo obtener conectar al servicio de modificar`, e);
+            return null;
+        }
+    }
     async modifyEquipoRonderoAsociacion(data: EquiposRonderosEntity): Promise<string | null | any> {
         try {
             const response = await got.put<any>({

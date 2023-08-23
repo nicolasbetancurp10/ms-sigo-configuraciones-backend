@@ -52,7 +52,6 @@ export class EquiposDAO implements EquipoRepository {
         try {
             const query = `SELECT codigo_asociacion from asociaciones`;
             const response = await this.db.query(query);
-            console.log('response', response);
             return response.map((e: any) => e.codigo_asociacion);
         } catch ({ code, name, message, stack }) {
             console.error(`Error en getAsociado, ${message}`);
