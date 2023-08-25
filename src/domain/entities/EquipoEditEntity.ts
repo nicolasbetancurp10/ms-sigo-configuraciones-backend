@@ -121,7 +121,7 @@ export class EquipoEditEntity {
                 id_atributo: 200,
                 nombre_campo: 'nombre',
                 valor: atributos.nombre,
-                tipo_validacion: 'alfanumericotildes',
+                tipo_validacion: 'nombre',
             });
         if (atributos.telefono)
             atributos_adicionales.push({
