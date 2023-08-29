@@ -116,10 +116,12 @@ export class EquipoService {
         const ronderoEntity = EquiposRonderosEntity.create(data);
         if (data.atributos) {
             const equiposResponse = await this.equiposApi.modifyEquipoRondero(ronderoEntity);
+            if (!equiposResponse) return Result.notOk('Error en la actulizacion de rondero por servicio caido ');
             if (equiposResponse.isError === true) return Result.notOk(equiposResponse.data);
         }
         if (data.id_asociado) {
             const equiposResponse = await this.equiposApi.modifyEquipoRonderoAsociacion(ronderoEntity);
+            if (!equiposResponse) return Result.notOk('Error en la actulizacion de rondero por servicio caido ');
             if (equiposResponse.isError === true) return Result.notOk(equiposResponse.data);
         }
         return Result.ok('Equipo modificado con exito');
