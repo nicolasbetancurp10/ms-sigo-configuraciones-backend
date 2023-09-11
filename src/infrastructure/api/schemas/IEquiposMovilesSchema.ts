@@ -10,7 +10,6 @@ export const equipoMovilSchema = Joi.object<IEquipoMovil>({
     terminal: Joi.number().required().messages(messages('terminal')),
     id_atributos: Joi.array().items(Joi.string()).required().messages(messages('id_atributos')),
     activo: Joi.boolean().required().messages(messages('activo')),
-    exige_movil: Joi.boolean().required().messages(messages('exige_movil')),
     origen: Joi.string().required().messages(messages('origen')),
     aliado: Joi.boolean().optional().messages(messages('aliado')),
     retry: Joi.boolean().optional().messages(messages('retry')),

@@ -6,7 +6,6 @@ export interface IEquipoMovil {
     terminal: number;
     id_atributos: string[];
     activo: boolean;
-    exige_movil: boolean;
     origen: string;
     aliado?: boolean;
     retry?: boolean;
