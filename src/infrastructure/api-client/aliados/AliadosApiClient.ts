@@ -4,6 +4,7 @@ import { URL_ALIADOS_ASOCIAR, URL_ALIADOS_CONSULTA } from '@util';
 import got from 'got';
 import { APIConsultaAliadosResponse, Registros } from './interfaces/APIConsultaEquiposResponse';
 import { iEquiposFijos } from '@application/data/in';
+import { IEquipoMovilRemodel } from '@infrastructure/api-Equipos/equipos-parametrizacion';
 
 @injectable()
 export class AliadosApiClient {
@@ -20,16 +21,15 @@ export class AliadosApiClient {
         }
     }
 
-    async relateAliado(data: iEquiposFijos): Promise<any> {
+    async relateAliado(data: iEquiposFijos | IEquipoMovilRemodel, movil: boolean): Promise<any> {
         const body = {
             id_segmentos: data.id_segmento,
             codigo_equipo: data.codigo_droop,
             nombre_equipo: data.nombre,
             codigo_terminal: data.terminal,
             usuario: data.usuario_equipo,
-            tipo_equipo: 'fijo',
+            tipo_equipo: movil ? 'movil' : 'fijo',
         };
-        console.log('Body asociar', body, URL_ALIADOS_ASOCIAR);
         try {
             const response = await got.post({
                 url: `${URL_ALIADOS_ASOCIAR}`,

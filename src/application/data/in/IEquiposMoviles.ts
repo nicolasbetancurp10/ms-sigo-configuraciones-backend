@@ -8,4 +8,7 @@ export interface IEquipoMovil {
     activo: boolean;
     exige_movil: boolean;
     origen: string;
+    aliado?: boolean;
+    retry?: boolean;
+    id_segmento?: string;
 }

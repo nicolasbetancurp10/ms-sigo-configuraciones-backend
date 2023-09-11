@@ -23,3 +23,11 @@ export interface ResponseDataActivate {
     };
     timestamp: string;
 }
+
+export interface IEquipoMovilRemodel {
+    id_segmento?: string;
+    codigo_droop: string;
+    nombre: string;
+    terminal: number;
+    usuario_equipo: string;
+}

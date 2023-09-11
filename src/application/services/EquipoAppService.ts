@@ -20,6 +20,7 @@ import { EquiposConsultaApiClient } from '@infrastructure/api-client';
 import { errorsResponse } from '@application/data/out/IEquiposMoviles';
 import { AliadosApiClient } from '@infrastructure/api-client/aliados';
 import { EquiposRonderosEntity } from '@domain/entities/EquiposRonderosEntity';
+import { remodel } from '@application/util/remodelEquipomovil';
 
 @injectable()
 export class EquipoService {
@@ -67,14 +68,14 @@ export class EquipoService {
             if (equiposResponse.isError) return Result.notOk(equiposResponse.data);
             if (data.aliado) {
                 if (!data.id_segmento) return Result.notOk('El id_segmento es obligatorio cuando es droop aliado');
-                const response = await this.aliadoApiClient.relateAliado(data);
+                const response = await this.aliadoApiClient.relateAliado(data, false);
                 if (response.isError === true) return Result.notOkAliado(response);
             }
             return Result.ok(equiposResponse.data);
         }
         if (data.aliado) {
             if (!data.id_segmento) return Result.notOk('El id_segmento es obligatorio cuando es droop aliado');
-            const response = await this.aliadoApiClient.relateAliado(data);
+            const response = await this.aliadoApiClient.relateAliado(data, false);
             if (response.isError === true) return Result.notOkAliado(response);
         }
         return Result.ok('Equipo asociado con exito');
@@ -105,11 +106,24 @@ export class EquipoService {
     }
 
     async createEquipoMovil(data: IEquipoMovil): Promise<Response<string | null | errorsResponse[]>> {
-        const entity = EquipoMovilEntity.create(data);
-        const equiposResponse = await this.equiposApi.createEquipo(entity);
-        if (!equiposResponse) return Result.notOk('No se pudo crear el equipo');
-        if (equiposResponse.isError) return Result.notOk(equiposResponse.data);
-        return Result.ok(equiposResponse.data);
+        if (!data.retry) {
+            const entity = EquipoMovilEntity.create(data);
+            const equiposResponse = await this.equiposApi.createEquipo(entity);
+            if (!equiposResponse) return Result.notOk('No se pudo crear el equipo');
+            if (equiposResponse.isError) return Result.notOk(equiposResponse.data);
+            if (data.aliado) {
+                if (!data.id_segmento) return Result.notOk('El id_segmento es obligatorio cuando es movil aliado');
+                const response = await this.aliadoApiClient.relateAliado(remodel(data), true);
+                if (response.isError === true) return Result.notOkAliado(response);
+                return Result.ok(equiposResponse.data);
+            }
+        }
+        if (data.retry) {
+            if (!data.id_segmento) return Result.notOk('El id_segmento es obligatorio cuando es movil aliado');
+            const response = await this.aliadoApiClient.relateAliado(remodel(data), true);
+            if (response.isError === true) return Result.notOkAliado(response);
+        }
+        return Result.ok('Equipo asociado con existo');
     }
 
     async editEquipoRondero(data: EquipoRondero): Promise<Response<string | null | errorsResponse[]>> {
