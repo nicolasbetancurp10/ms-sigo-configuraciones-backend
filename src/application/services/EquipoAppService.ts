@@ -122,8 +122,9 @@ export class EquipoService {
             if (!data.id_segmento) return Result.notOk('El id_segmento es obligatorio cuando es movil aliado');
             const response = await this.aliadoApiClient.relateAliado(remodel(data), true);
             if (response.isError === true) return Result.notOkAliado(response);
+            return Result.ok('Equipo asociado con exito');
         }
-        return Result.ok('Equipo asociado con existo');
+        return Result.ok('Equipo creado con exito');
     }
 
     async editEquipoRondero(data: EquipoRondero): Promise<Response<string | null | errorsResponse[]>> {

@@ -18,6 +18,7 @@ export class EquiposApiClient {
                 resolveBodyOnly: true,
                 json: data,
             });
+            console.log(response)
             return response;
         } catch (e) {
             console.error(`No se pudo obtener conectar al servicio de equipos`, e);
