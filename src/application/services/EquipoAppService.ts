@@ -106,23 +106,43 @@ export class EquipoService {
     }
 
     async createEquipoMovil(data: IEquipoMovil): Promise<Response<string | null | errorsResponse[]>> {
+        console.log('Entro a movil crear');
         if (!data.retry) {
+            console.log('Entro a movil crear x2');
+
             const entity = EquipoMovilEntity.create(data);
             const equiposResponse = await this.equiposApi.createEquipo(entity);
             if (!equiposResponse) return Result.notOk('No se pudo crear el equipo');
             if (equiposResponse.isError) return Result.notOk(equiposResponse.data);
             if (data.aliado) {
-                if (!data.id_segmento) return Result.notOk('El id_segmento es obligatorio cuando es movil aliado');
-                const response = await this.aliadoApiClient.relateAliado(remodel(data), true);
-                if (response.isError === true) return Result.notOkAliado(response);
-                return Result.ok(equiposResponse.data);
+                console.log('Entro a movil crear x3');
+
+                try {
+                    if (!data.id_segmento) return Result.notOk('El id_segmento es obligatorio cuando es movil aliado');
+                    const response = await this.aliadoApiClient.relateAliado(remodel(data), true);
+                    console.log('Entro a movil crear x4 ');
+
+                    if (response.isError === true) {
+                        console.error(response);
+                        return Result.notOk('Error en la asociacion del equipo, solicitar soporte');
+                    }
+                } catch (error) {
+                    return Result.notOkAliado('Error en la asociacion del equipo, reintentar');
+                }
             }
         }
         if (data.retry) {
-            if (!data.id_segmento) return Result.notOk('El id_segmento es obligatorio cuando es movil aliado');
-            const response = await this.aliadoApiClient.relateAliado(remodel(data), true);
-            if (response.isError === true) return Result.notOkAliado(response);
-            return Result.ok('Equipo asociado con exito');
+            try {
+                if (!data.id_segmento) return Result.notOk('El id_segmento es obligatorio cuando es movil aliado');
+                const response = await this.aliadoApiClient.relateAliado(remodel(data), true);
+                if (response.isError === true) {
+                    console.error(response);
+                    return Result.notOk('Error en la asociacion del equipo, solicitar soporte');
+                }
+                return Result.ok('Equipo asociado con exito');
+            } catch (error) {
+                return Result.notOkAliado('Error en la asociacion del equipo, reintentar');
+            }
         }
         return Result.ok('Equipo creado con exito');
     }
