@@ -23,4 +23,6 @@ export const movilModificarSchema = Joi.object<EquipoMovilAliado>({
     usuario: Joi.string().required().messages(messages('usuario')),
     atributos: Joi.array().items(atributoSchema).optional().messages(messages('atributos')),
     id_segmento: Joi.string().optional().messages(messages('id_segmento')),
+    id_segmento_antes: Joi.string().optional().messages(messages('id_segmento_antes')),
+    retry: Joi.boolean().optional().messages(messages('retry')),
 });

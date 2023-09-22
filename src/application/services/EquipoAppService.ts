@@ -157,6 +157,16 @@ export class EquipoService {
     }
 
     async editEquipoAliadoMovil(data: EquipoMovilAliado): Promise<Response<string | null | errorsResponse[]>> {
+        if (data.retry) {
+            if (data.id_segmento) {
+                const equiposResponse = await this.equiposApi.modifyEquipoRonderoAsociacion(data);
+                if (!equiposResponse)
+                    return Result.notOkAliado('Error en la modificación de asociación del equipo, reintentar');
+                if (equiposResponse.isError === true)
+                    return Result.notOk('Error en la modificación de asociación del equipo, solicitar soporte');
+                return Result.ok('Equipo asociaco con exito');
+            }
+        }
         const ronderoEntity = EquiposRonderosEntity.create(data);
         if (data.atributos) {
             const equiposResponse = await this.equiposApi.modifyEquipoRondero(ronderoEntity);
@@ -164,10 +174,13 @@ export class EquipoService {
             if (equiposResponse.isError === true) return Result.notOk(equiposResponse.data);
         }
         if (data.id_segmento) {
-            const equiposResponse = await this.equiposApi.modifyEquipoRonderoAsociacion(ronderoEntity);
-            if (!equiposResponse) return Result.notOk('Error en la actulizacion de rondero por servicio caido ');
-            if (equiposResponse.isError === true) return Result.notOk(equiposResponse.data);
+            const equiposResponse = await this.equiposApi.modifyEquipoRonderoAsociacion(data);
+            if (!equiposResponse)
+                return Result.notOkAliado('Error en la modificación de asociación del equipo, reintentar');
+            if (equiposResponse.isError === true)
+                return Result.notOk('Error en la modificación de asociación del equipo, solicitar soporte');
         }
+
         return Result.ok('Equipo modificado con exito');
     }
 

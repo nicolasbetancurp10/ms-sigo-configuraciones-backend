@@ -2,11 +2,12 @@ import 'reflect-metadata';
 import { injectable } from 'inversify';
 import got from 'got';
 import { AsociarYModificarResponse, EquiposResponse, ResponseDataActivate } from './interfaces/EquiposResponse';
-import { URL_EQUIPOS } from '@util';
+import { URL_ALIADOS_ASOCIACION_CAMBIO, URL_EQUIPOS } from '@util';
 import { EquipoEditEntity, EquipoFijoEntity } from '@domain/entities';
 import { EquipoMovilEntity } from '@domain/entities/EquipoMovilEntity';
 import { IEquiposRelacionDataIn } from './interfaces/IAsociarEquipoRequest';
 import { EquiposRonderosEntity } from '@domain/entities/EquiposRonderosEntity';
+import { EquipoMovilAliado } from '@application/data/in';
 
 @injectable()
 export class EquiposApiClient {
@@ -18,7 +19,7 @@ export class EquiposApiClient {
                 resolveBodyOnly: true,
                 json: data,
             });
-            console.log(response)
+            console.log(response);
             return response;
         } catch (e) {
             console.error(`No se pudo obtener conectar al servicio de equipos`, e);
@@ -81,7 +82,7 @@ export class EquiposApiClient {
             codigos_equipos,
             activo,
         };
-        console.log(body)
+        console.log(body);
         try {
             const response = await got.put<ResponseDataActivate>({
                 url: `${URL_EQUIPOS}equipo/activo`,
@@ -89,29 +90,28 @@ export class EquiposApiClient {
                 resolveBodyOnly: true,
                 json: body,
             });
-            console.log(response)
+            console.log(response);
             return response.isError;
         } catch (e) {
             console.error(`No se pudo obtener conectar al servicio de modificar`, e);
             return null;
         }
     }
-    async modifyEquipoRonderoAsociacion(data: EquiposRonderosEntity): Promise<string | null | any> {
+    async modifyEquipoRonderoAsociacion(data: EquipoMovilAliado): Promise<string | null | any> {
         try {
             const response = await got.put<any>({
-                url: `${URL_EQUIPOS}relacion`,
+                url: `${URL_ALIADOS_ASOCIACION_CAMBIO}`,
                 responseType: 'json',
                 resolveBodyOnly: true,
                 json: {
-                    codigo_equipo: data.codigo_equipo,
-                    terminal: data.terminal,
-                    codigo_asociado: data.id_asociado,
-                    usuario: data.usuario,
+                    id_segmentos_asociado: data.id_segmento_antes,
+                    id_segmentos_asociar: data.id_segmento,
+                    id_equipo: data.codigo_equipo,
                 },
             });
             return response;
         } catch (e) {
-            console.error(`No se pudo obtener conectar al servicio de modificar asociacion`, e);
+            console.error(`No se pudo obtener conectar al servicio de modificar asociacion aliado`, e);
             return null;
         }
     }

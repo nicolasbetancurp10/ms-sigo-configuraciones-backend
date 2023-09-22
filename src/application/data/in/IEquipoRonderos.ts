@@ -19,4 +19,6 @@ export interface EquipoMovilAliado {
     usuario: string;
     atributos?: Atributo[];
     id_segmento?: string;
+    id_segmento_antes?: string;
+    retry?: boolean;
 }
