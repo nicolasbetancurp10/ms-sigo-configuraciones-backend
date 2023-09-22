@@ -1,6 +1,7 @@
 import { injectable } from 'inversify';
 import { Result, Response } from '@domain/response';
 import {
+    EquipoMovilAliado,
     EquipoRondero,
     IEditEquipos,
     IEquipoMovil,
@@ -106,22 +107,15 @@ export class EquipoService {
     }
 
     async createEquipoMovil(data: IEquipoMovil): Promise<Response<string | null | errorsResponse[]>> {
-        console.log('Entro a movil crear');
         if (!data.retry) {
-            console.log('Entro a movil crear x2');
-
             const entity = EquipoMovilEntity.create(data);
             const equiposResponse = await this.equiposApi.createEquipo(entity);
             if (!equiposResponse) return Result.notOk('No se pudo crear el equipo');
             if (equiposResponse.isError) return Result.notOk(equiposResponse.data);
             if (data.aliado) {
-                console.log('Entro a movil crear x3');
-
                 try {
                     if (!data.id_segmento) return Result.notOk('El id_segmento es obligatorio cuando es movil aliado');
                     const response = await this.aliadoApiClient.relateAliado(remodel(data), true);
-                    console.log('Entro a movil crear x4 ');
-
                     if (response.isError === true) {
                         console.error(response);
                         return Result.notOk('Error en la asociacion del equipo, solicitar soporte');
@@ -155,6 +149,21 @@ export class EquipoService {
             if (equiposResponse.isError === true) return Result.notOk(equiposResponse.data);
         }
         if (data.id_asociado) {
+            const equiposResponse = await this.equiposApi.modifyEquipoRonderoAsociacion(ronderoEntity);
+            if (!equiposResponse) return Result.notOk('Error en la actulizacion de rondero por servicio caido ');
+            if (equiposResponse.isError === true) return Result.notOk(equiposResponse.data);
+        }
+        return Result.ok('Equipo modificado con exito');
+    }
+
+    async editEquipoAliadoMovil(data: EquipoMovilAliado): Promise<Response<string | null | errorsResponse[]>> {
+        const ronderoEntity = EquiposRonderosEntity.create(data);
+        if (data.atributos) {
+            const equiposResponse = await this.equiposApi.modifyEquipoRondero(ronderoEntity);
+            if (!equiposResponse) return Result.notOk('Error en la actulizacion de rondero por servicio caido ');
+            if (equiposResponse.isError === true) return Result.notOk(equiposResponse.data);
+        }
+        if (data.id_segmento) {
             const equiposResponse = await this.equiposApi.modifyEquipoRonderoAsociacion(ronderoEntity);
             if (!equiposResponse) return Result.notOk('Error en la actulizacion de rondero por servicio caido ');
             if (equiposResponse.isError === true) return Result.notOk(equiposResponse.data);

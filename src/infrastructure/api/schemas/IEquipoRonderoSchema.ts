@@ -1,6 +1,6 @@
 import Joi from 'joi';
 import { messages } from './util';
-import { EquipoRondero } from '@application/data/in';
+import { EquipoMovilAliado, EquipoRondero } from '@application/data/in';
 
 export const atributoSchema = Joi.object({
     id_atributo: Joi.number().required().messages(messages('id_atributo')),
@@ -15,4 +15,12 @@ export const ronderoModificarSchema = Joi.object<EquipoRondero>({
     usuario: Joi.string().required().messages(messages('usuario')),
     atributos: Joi.array().items(atributoSchema).messages(messages('atributos')),
     id_asociado: Joi.string().messages(messages('id_asociado')),
+});
+
+export const movilModificarSchema = Joi.object<EquipoMovilAliado>({
+    codigo_equipo: Joi.string().required().messages(messages('codigo_equipo')),
+    terminal: Joi.number().required().messages(messages('terminal')),
+    usuario: Joi.string().required().messages(messages('usuario')),
+    atributos: Joi.array().items(atributoSchema).optional().messages(messages('atributos')),
+    id_segmento: Joi.string().optional().messages(messages('id_segmento')),
 });
