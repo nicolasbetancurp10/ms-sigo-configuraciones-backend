@@ -111,18 +111,25 @@ export class EquipoService {
         if (!responseUpdate) return Result.notOk('El servicio de modificar se encuentra caído');
 
         if(data.segmento_actual && data.nuevo_segmento){
-            this.editAsociacion(data.codigo_droop, data.segmento_actual, data.nuevo_segmento);
+            this.editAsociacion(data.codigo_droop, data.segmento_actual, data.nuevo_segmento, data.retry);
         }
 
         if (responseUpdate?.includes('éxito')) return Result.ok(responseUpdate);
         return Result.notOk(responseUpdate);
     }
 
-    async editAsociacion(codigo_equipo: string, segmento_actual: number, nuevo_segmento: number): Promise<any>{
+    async editAsociacion(codigo_equipo: string, segmento_actual: number, nuevo_segmento: number, retry?: boolean): Promise<any>{
         const reasociacion = await this.aliadoApiClient.editAsociacion(codigo_equipo, segmento_actual, nuevo_segmento);
-        console.log(reasociacion);
-        if(reasociacion.isError)
-        if (!reasociacion) return Result.notOkAliado('El servicio para la modificación de la asociación se encuentra caído.')
+        console.log('reasociacion: ', reasociacion);
+        if(reasociacion.isError){
+            return Result.notOk('Error en la modificación de asociación del equipo, solicitar soporte.')
+        }
+        if (!reasociacion){
+            if(retry){
+                return Result.notOkAliado('Error en la modificación de asociación del equipo, reintentar');
+            }
+            return Result.notOkAliado('El servicio para la modificación de la asociación se encuentra caído.');
+        }
         return Result.ok('Asociación creada con éxito.')
     }
 
