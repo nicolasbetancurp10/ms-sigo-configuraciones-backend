@@ -42,4 +42,12 @@ export class AliadosApiClient {
             throw new Error(`Error en el consumo a Api de asociar equipo aliado ${e}`);
         }
     }
+
+    async editSegmento(id_equipo: string, id_segmento: string){
+        const body = {
+            id_segmentos_asociado : 34,
+            "id_segmentos_asociar" : 26,
+            "id_equipo" : "DV008"
+        }
+    }
 }
