@@ -2,9 +2,9 @@ import { EquipoService } from '@application/services';
 import { DEPENDENCY_CONTAINER } from '@configuration';
 import { FastifyRequest, FastifyReply } from 'fastify';
 import { validateData } from '../util';
-import { EquipoRondero, IEditEquipos, IEquipoMovil, iEquiposFijos } from '@application/data/in';
+import { EquipoMovilAliado, EquipoRondero, IEditEquipos, IEquipoMovil, iEquiposFijos } from '@application/data/in';
 import { editEquiposFijosSchema, equipoMovilSchema, iEquiposFijosSchema } from '../schemas';
-import { ronderoModificarSchema } from '../schemas/IEquipoRonderoSchema';
+import { movilModificarSchema, ronderoModificarSchema } from '../schemas/IEquipoRonderoSchema';
 
 export const equipoFijo = async (req: FastifyRequest, reply: FastifyReply): Promise<FastifyReply | void> => {
     const equipoService = DEPENDENCY_CONTAINER.get(EquipoService);
@@ -31,5 +31,12 @@ export const equipoRondero = async (req: FastifyRequest, reply: FastifyReply): P
     const equipoService = DEPENDENCY_CONTAINER.get(EquipoService);
     const data = validateData<EquipoRondero>(ronderoModificarSchema, req.body);
     const response = await equipoService.editEquipoRondero(data);
+    return reply.send({ ...response, id: req.id });
+};
+
+export const equipoMovilAliado = async (req: FastifyRequest, reply: FastifyReply): Promise<FastifyReply | void> => {
+    const equipoService = DEPENDENCY_CONTAINER.get(EquipoService);
+    const data = validateData<EquipoMovilAliado>(movilModificarSchema, req.body);
+    const response = await equipoService.editEquipoAliadoMovil(data);
     return reply.send({ ...response, id: req.id });
 };

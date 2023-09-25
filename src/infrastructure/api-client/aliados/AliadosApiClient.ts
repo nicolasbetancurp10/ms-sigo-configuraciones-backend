@@ -1,6 +1,6 @@
 import 'reflect-metadata';
 import { injectable } from 'inversify';
-import { URL_ALIADOS_ASOCIAR, URL_ALIADOS_CONSULTA } from '@util';
+import { URL_ALIADOS_ASOCIAR, URL_ALIADOS_CONSULTA, URL_ALIADOS_ASOCIACION_CAMBIO } from '@util';
 import got from 'got';
 import { APIConsultaAliadosResponse, Registros } from './interfaces/APIConsultaEquiposResponse';
 import { iEquiposFijos } from '@application/data/in';
@@ -30,6 +30,7 @@ export class AliadosApiClient {
             usuario: data.usuario_equipo,
             tipo_equipo: movil ? 'movil' : 'fijo',
         };
+        console.log(URL_ALIADOS_ASOCIAR, body);
         try {
             const response = await got.post({
                 url: `${URL_ALIADOS_ASOCIAR}`,
@@ -43,11 +44,22 @@ export class AliadosApiClient {
         }
     }
 
-    async editSegmento(id_equipo: string, id_segmento: string){
+    async editAsociacion(id_equipo: string, segmento_actual: number, nuevo_segmento: number): Promise<any>{
         const body = {
-            id_segmentos_asociado : 34,
-            "id_segmentos_asociar" : 26,
-            "id_equipo" : "DV008"
+            id_segmentos_asociado : segmento_actual,
+            id_segmentos_asociar : nuevo_segmento,
+            id_equipo : id_equipo
+        }
+        try{
+            const response = await got.put({
+                url: `${URL_ALIADOS_ASOCIACION_CAMBIO}`,
+                responseType: 'json',
+                resolveBodyOnly: true,
+                json: body
+            });
+            return response;
+        } catch(e) {
+            throw new Error(`Error en el consumo a API para el cambio de asociación de equipo ${e}`);
         }
     }
 }

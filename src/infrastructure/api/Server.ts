@@ -12,7 +12,7 @@ class Server {
             application.swagger();
             createDependencyContainer();
             application.swagger();
-            //console.log(application.printRoutes());
+            console.log(application.printRoutes());
             console.log(`Application running on ${server}`);
         } catch (error) {
             console.error(error);

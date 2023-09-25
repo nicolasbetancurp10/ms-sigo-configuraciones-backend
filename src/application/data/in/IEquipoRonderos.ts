@@ -12,3 +12,13 @@ export interface Atributo {
     valor: string;
     tipo_validacion: string;
 }
+
+export interface EquipoMovilAliado {
+    codigo_equipo: string;
+    terminal: number;
+    usuario: string;
+    atributos?: Atributo[];
+    id_segmento?: string;
+    id_segmento_antes?: string;
+    retry?: boolean;
+}

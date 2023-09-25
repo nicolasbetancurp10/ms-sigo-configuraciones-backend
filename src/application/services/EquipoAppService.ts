@@ -1,6 +1,7 @@
 import { injectable } from 'inversify';
 import { Result, Response } from '@domain/response';
 import {
+    EquipoMovilAliado,
     EquipoRondero,
     IEditEquipos,
     IEquipoMovil,
@@ -82,8 +83,14 @@ export class EquipoService {
     }
 
     async editEquipoFijo(data: IEditEquipos): Promise<Response<string | null | errorsResponse[] | errorsResponse>> {
-        if (data.direccion) {
-            if (!data.codigo_dane)
+        if(data.retry){
+            if(data.nuevo_segmento && data.segmento_actual){
+                return this.editAsociacion(data.codigo_droop, data.segmento_actual, data.nuevo_segmento);
+            }
+        }
+
+            if (data.direccion) {
+                if (!data.codigo_dane)
                 return Result.notOk([{ field: 'codigo_dane', cause: 'El codigo_dane es requerido' }]);
             const geo = await this.geo.getGeo(data.direccion, data.codigo_dane);
             if (!geo) return Result.notOk([{ field: 'direccion', cause: 'dirección no georreferenciada' }]);
@@ -92,36 +99,43 @@ export class EquipoService {
                 (!geo.response.latitud && !geo.response.longitud)
             )
                 return Result.notOk([{ field: 'direccion', cause: 'dirección no georreferenciada' }]);
-            data.latitud = +geo.response.latitud;
+                data.latitud = +geo.response.latitud;
             data.longitud = +geo.response.longitud;
             data.subzona = geo.response.subzona;
         }
+
         const equipos = EquipoEditEntity.create(data);
         !equipos.horario_detallado ? delete equipos.horario_detallado : equipos.horario_detallado;
         if (equipos.atributos && equipos.atributos.length < 1) delete equipos.atributos;
         const responseUpdate = await this.equiposApi.modifyEquipo(equipos);
         if (!responseUpdate) return Result.notOk('El servicio de modificar se encuentra caído');
+
+        if(data.segmento_actual && data.nuevo_segmento){
+            this.editAsociacion(data.codigo_droop, data.segmento_actual, data.nuevo_segmento);
+        }
+
         if (responseUpdate?.includes('éxito')) return Result.ok(responseUpdate);
         return Result.notOk(responseUpdate);
     }
 
-    async createEquipoMovil(data: IEquipoMovil): Promise<Response<string | null | errorsResponse[]>> {
-        console.log('Entro a movil crear');
-        if (!data.retry) {
-            console.log('Entro a movil crear x2');
+    async editAsociacion(codigo_equipo: string, segmento_actual: number, nuevo_segmento: number): Promise<any>{
+        const reasociacion = await this.aliadoApiClient.editAsociacion(codigo_equipo, segmento_actual, nuevo_segmento);
+        console.log(reasociacion);
+        if(reasociacion.isError)
+        if (!reasociacion) return Result.notOkAliado('El servicio para la modificación de la asociación se encuentra caído.')
+        return Result.ok('Asociación creada con éxito.')
+    }
 
+    async createEquipoMovil(data: IEquipoMovil): Promise<Response<string | null | errorsResponse[]>> {
+        if (!data.retry) {
             const entity = EquipoMovilEntity.create(data);
             const equiposResponse = await this.equiposApi.createEquipo(entity);
             if (!equiposResponse) return Result.notOk('No se pudo crear el equipo');
             if (equiposResponse.isError) return Result.notOk(equiposResponse.data);
             if (data.aliado) {
-                console.log('Entro a movil crear x3');
-
                 try {
                     if (!data.id_segmento) return Result.notOk('El id_segmento es obligatorio cuando es movil aliado');
                     const response = await this.aliadoApiClient.relateAliado(remodel(data), true);
-                    console.log('Entro a movil crear x4 ');
-
                     if (response.isError === true) {
                         console.error(response);
                         return Result.notOk('Error en la asociacion del equipo, solicitar soporte');
@@ -159,6 +173,34 @@ export class EquipoService {
             if (!equiposResponse) return Result.notOk('Error en la actulizacion de rondero por servicio caido ');
             if (equiposResponse.isError === true) return Result.notOk(equiposResponse.data);
         }
+        return Result.ok('Equipo modificado con exito');
+    }
+
+    async editEquipoAliadoMovil(data: EquipoMovilAliado): Promise<Response<string | null | errorsResponse[]>> {
+        if (data.retry) {
+            if (data.id_segmento) {
+                const equiposResponse = await this.equiposApi.modifyEquipoRonderoAsociacion(data);
+                if (!equiposResponse)
+                    return Result.notOkAliado('Error en la modificación de asociación del equipo, reintentar');
+                if (equiposResponse.isError === true)
+                    return Result.notOk('Error en la modificación de asociación del equipo, solicitar soporte');
+                return Result.ok('Equipo asociaco con exito');
+            }
+        }
+        const ronderoEntity = EquiposRonderosEntity.create(data);
+        if (data.atributos) {
+            const equiposResponse = await this.equiposApi.modifyEquipoRondero(ronderoEntity);
+            if (!equiposResponse) return Result.notOk('Error en la actulizacion de rondero por servicio caido ');
+            if (equiposResponse.isError === true) return Result.notOk(equiposResponse.data);
+        }
+        if (data.id_segmento) {
+            const equiposResponse = await this.equiposApi.modifyEquipoRonderoAsociacion(data);
+            if (!equiposResponse)
+                return Result.notOkAliado('Error en la modificación de asociación del equipo, reintentar');
+            if (equiposResponse.isError === true)
+                return Result.notOk('Error en la modificación de asociación del equipo, solicitar soporte');
+        }
+
         return Result.ok('Equipo modificado con exito');
     }
 

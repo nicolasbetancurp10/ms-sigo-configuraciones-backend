@@ -26,5 +26,7 @@ export interface IAtributosAdicionales {
     dane_departamento?: string;
     subzona?: string;
     nombre?: string;
-    segmento?: string;
+    segmento_actual?: number;
+    nuevo_segmento?: number;
+    retry?: boolean;
 }
