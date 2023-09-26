@@ -83,14 +83,14 @@ export class EquipoService {
     }
 
     async editEquipoFijo(data: IEditEquipos): Promise<Response<string | null | errorsResponse[] | errorsResponse>> {
-        if(data.retry){
-            if(data.nuevo_segmento && data.segmento_actual){
+        if (data.retry) {
+            if (data.nuevo_segmento && data.segmento_actual) {
                 return this.editAsociacion(data.codigo_droop, data.segmento_actual, data.nuevo_segmento);
             }
         }
 
-            if (data.direccion) {
-                if (!data.codigo_dane)
+        if (data.direccion) {
+            if (!data.codigo_dane)
                 return Result.notOk([{ field: 'codigo_dane', cause: 'El codigo_dane es requerido' }]);
             const geo = await this.geo.getGeo(data.direccion, data.codigo_dane);
             if (!geo) return Result.notOk([{ field: 'direccion', cause: 'dirección no georreferenciada' }]);
@@ -99,7 +99,7 @@ export class EquipoService {
                 (!geo.response.latitud && !geo.response.longitud)
             )
                 return Result.notOk([{ field: 'direccion', cause: 'dirección no georreferenciada' }]);
-                data.latitud = +geo.response.latitud;
+            data.latitud = +geo.response.latitud;
             data.longitud = +geo.response.longitud;
             data.subzona = geo.response.subzona;
         }
@@ -110,7 +110,7 @@ export class EquipoService {
         const responseUpdate = await this.equiposApi.modifyEquipo(equipos);
         if (!responseUpdate) return Result.notOk('El servicio de modificar se encuentra caído');
 
-        if(data.segmento_actual && data.nuevo_segmento){
+        if (data.segmento_actual && data.nuevo_segmento) {
             this.editAsociacion(data.codigo_droop, data.segmento_actual, data.nuevo_segmento, data.retry);
         }
 
@@ -118,19 +118,24 @@ export class EquipoService {
         return Result.notOk(responseUpdate);
     }
 
-    async editAsociacion(codigo_equipo: string, segmento_actual: number, nuevo_segmento: number, retry?: boolean): Promise<any>{
+    async editAsociacion(
+        codigo_equipo: string,
+        segmento_actual: number,
+        nuevo_segmento: number,
+        retry?: boolean,
+    ): Promise<any> {
         const reasociacion = await this.aliadoApiClient.editAsociacion(codigo_equipo, segmento_actual, nuevo_segmento);
         console.log('reasociacion: ', reasociacion);
-        if(reasociacion.isError){
-            return Result.notOk('Error en la modificación de asociación del equipo, solicitar soporte.')
+        if (reasociacion.isError) {
+            return Result.notOk('Error en la modificación de asociación del equipo, solicitar soporte.');
         }
-        if (!reasociacion){
-            if(retry){
+        if (!reasociacion) {
+            if (retry) {
                 return Result.notOkAliado('Error en la modificación de asociación del equipo, reintentar');
             }
             return Result.notOkAliado('El servicio para la modificación de la asociación se encuentra caído.');
         }
-        return Result.ok('Asociación creada con éxito.')
+        return Result.ok('Asociación creada con éxito.');
     }
 
     async createEquipoMovil(data: IEquipoMovil): Promise<Response<string | null | errorsResponse[]>> {
@@ -186,7 +191,11 @@ export class EquipoService {
     async editEquipoAliadoMovil(data: EquipoMovilAliado): Promise<Response<string | null | errorsResponse[]>> {
         if (data.retry) {
             if (data.id_segmento && data.id_segmento_antes) {
-                const equiposResponse = await this.editAsociacion(data.codigo_equipo, data.id_segmento_antes, data.id_segmento);
+                const equiposResponse = await this.editAsociacion(
+                    data.codigo_equipo,
+                    data.id_segmento_antes,
+                    data.id_segmento,
+                );
                 if (!equiposResponse)
                     return Result.notOkAliado('Error en la modificación de asociación del equipo, reintentar');
                 if (equiposResponse.isError === true)
@@ -201,7 +210,11 @@ export class EquipoService {
             if (equiposResponse.isError === true) return Result.notOk(equiposResponse.data);
         }
         if (data.id_segmento && data.id_segmento_antes) {
-            const equiposResponse = await this.editAsociacion(data.codigo_equipo, data.id_segmento_antes, data.id_segmento);
+            const equiposResponse = await this.editAsociacion(
+                data.codigo_equipo,
+                data.id_segmento_antes,
+                data.id_segmento,
+            );
             if (!equiposResponse)
                 return Result.notOkAliado('Error en la modificación de asociación del equipo, reintentar');
             if (equiposResponse.isError === true)
