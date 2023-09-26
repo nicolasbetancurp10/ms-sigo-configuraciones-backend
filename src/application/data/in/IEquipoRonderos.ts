@@ -18,7 +18,7 @@ export interface EquipoMovilAliado {
     terminal: number;
     usuario: string;
     atributos?: Atributo[];
-    id_segmento?: string;
-    id_segmento_antes?: string;
+    id_segmento?: number;
+    id_segmento_antes?: number;
     retry?: boolean;
 }
