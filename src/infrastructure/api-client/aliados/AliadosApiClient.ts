@@ -44,22 +44,24 @@ export class AliadosApiClient {
         }
     }
 
-    async editAsociacion(codigo_equipo: string, segmento_actual: number, nuevo_segmento: number): Promise<any>{
+    async editAsociacion(codigo_equipo: string, segmento_actual: number, nuevo_segmento: number): Promise<any> {
         const body = {
             id_equipo : codigo_equipo,
             id_segmentos_asociado : segmento_actual,
             id_segmentos_asociar : nuevo_segmento
         }
-
-        try{
+        console.log(`${URL_ALIADOS_ASOCIACION_CAMBIO}`)
+        console.log(body)
+        try {
             const response = await got.put({
                 url: `${URL_ALIADOS_ASOCIACION_CAMBIO}`,
                 responseType: 'json',
                 resolveBodyOnly: true,
-                json: body
+                json: body,
             });
+            console.log(response)
             return response;
-        } catch(e) {
+        } catch (e) {
             throw new Error(`Error en el consumo a API para el cambio de asociación de equipo ${e}`);
         }
     }

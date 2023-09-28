@@ -146,17 +146,27 @@ export class EquipoService {
         nuevo_segmento: number,
         retry?: boolean,
     ): Promise<any> {
-        const reasociacion = await this.aliadoApiClient.editAsociacion(codigo_equipo, segmento_actual, nuevo_segmento);
-        if (reasociacion.isError) {
-            return Result.notOk('Error en la modificación de asociación del equipo, solicitar soporte.');
-        }
-        if (!reasociacion) {
-            if (retry) {
-                return Result.notOkAliado('Error en la modificación de asociación del equipo, reintentar');
+        try {
+            console.log('Reasocaicon');
+            const reasociacion = await this.aliadoApiClient.editAsociacion(
+                codigo_equipo,
+                segmento_actual,
+                nuevo_segmento,
+            );
+            console.log('reasociacion222:');
+            if (reasociacion.isError) {
+                return Result.notOk('Error en la modificación de asociación del equipo, solicitar soporte.');
             }
-            return Result.notOkAliado('El servicio para la modificación de la asociación se encuentra caído.');
+            if (!reasociacion) {
+                if (retry) {
+                    return Result.notOkAliado('Error en la modificación de asociación del equipo, reintentar');
+                }
+                return Result.notOkAliado('El servicio para la modificación de la asociación se encuentra caído.');
+            }
+            return Result.ok('Asociación creada con éxito.');
+        } catch {
+            return Result.notOkAliado('Error en la modificación de asociación del equipo, reintentar');
         }
-        return Result.ok('Asociación creada con éxito.');
     }
 
     async createEquipoMovil(data: IEquipoMovil): Promise<Response<string | null | errorsResponse[]>> {
@@ -238,8 +248,7 @@ export class EquipoService {
             );
             if (!equiposResponse)
                 return Result.notOkAliado('Error en la modificación de asociación del equipo, reintentar');
-            if (equiposResponse.isError === true)
-                return Result.notOk('Error en la modificación de asociación del equipo, solicitar soporte');
+            if (equiposResponse.isError === true) return equiposResponse;
         }
 
         return Result.ok('Equipo modificado con exito');
