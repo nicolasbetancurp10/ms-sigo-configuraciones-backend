@@ -43,6 +43,7 @@ export class EquiposApiClient {
 
     async modifyEquipo(data: EquipoEditEntity): Promise<string | null> {
         try {
+            console.log(data.codigo_equipo, data.terminal, data.atributos);
             const response = await got.put<AsociarYModificarResponse>({
                 url: `${URL_EQUIPOS}equipo`,
                 responseType: 'json',

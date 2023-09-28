@@ -107,7 +107,6 @@ export class EquipoService {
         }
 
         if( data.visualizacion_widget ||
-            data.categoria ||
             data.direccion ||
             data.correo ||
             data.telefono ||
