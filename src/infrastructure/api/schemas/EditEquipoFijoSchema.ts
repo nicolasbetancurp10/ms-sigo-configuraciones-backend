@@ -39,7 +39,7 @@ const HorarioDetalladoSchema = {
 
 export const editEquiposFijosSchema = Joi.object<IEditEquipos>({
     terminal: Joi.number().required().messages(messages('terminal')),
-    codigo_droop: Joi.string().required().messages(messages('codigo_equipo')),
+    codigo_equipo: Joi.string().required().messages(messages('codigo_equipo')),
     categoria: Joi.number().optional().messages(messages('categoria')),
     usuario_equipo: Joi.string().required().messages(messages('usuario_equipo')),
     horario_detallado: Joi.object({ ...HorarioDetalladoSchema })

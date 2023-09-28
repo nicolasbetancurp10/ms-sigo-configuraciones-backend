@@ -83,9 +83,10 @@ export class EquipoService {
     }
 
     async editEquipoFijo(data: IEditEquipos): Promise<Response<string | null | errorsResponse[] | errorsResponse>> {
+        let responseUpdate = null;
         if (data.retry) {
             if (data.nuevo_segmento && data.segmento_actual) {
-                return this.editAsociacion(data.codigo_droop, data.segmento_actual, data.nuevo_segmento);
+                return this.editAsociacion(data.codigo_equipo, data.segmento_actual, data.nuevo_segmento);
             }
         }
 
@@ -104,14 +105,35 @@ export class EquipoService {
             data.subzona = geo.response.subzona;
         }
 
-        const equipos = EquipoEditEntity.create(data);
-        !equipos.horario_detallado ? delete equipos.horario_detallado : equipos.horario_detallado;
-        if (equipos.atributos && equipos.atributos.length < 1) delete equipos.atributos;
-        const responseUpdate = await this.equiposApi.modifyEquipo(equipos);
-        if (!responseUpdate) return Result.notOk('El servicio de modificar se encuentra caído');
+        if( data.visualizacion_widget ||
+            data.categoria ||
+            data.direccion ||
+            data.correo ||
+            data.telefono ||
+            data.alto ||
+            data.ancho ||
+            data.largo ||
+            data.latitud ||
+            data.longitud ||
+            data.ciudad ||
+            data.codigo_dane ||
+            data.fijo_principal ||
+            data.departamento ||
+            data.codigo_droop ||
+            data.dane_departamento ||
+            data.subzona ||
+            data.nombre
+        ){
+            const equipos = EquipoEditEntity.create(data);
+            !equipos.horario_detallado ? delete equipos.horario_detallado : equipos.horario_detallado;
+            if (equipos.atributos && equipos.atributos.length < 1) delete equipos.atributos;
+            responseUpdate = await this.equiposApi.modifyEquipo(equipos);
+            if (!responseUpdate) return Result.notOk('El servicio de modificar se encuentra caído');
+        }
+        
 
         if (data.segmento_actual && data.nuevo_segmento) {
-            this.editAsociacion(data.codigo_droop, data.segmento_actual, data.nuevo_segmento, data.retry);
+            this.editAsociacion(data.codigo_equipo, data.segmento_actual, data.nuevo_segmento, data.retry);
         }
 
         if (responseUpdate?.includes('éxito')) return Result.ok(responseUpdate);
@@ -125,7 +147,6 @@ export class EquipoService {
         retry?: boolean,
     ): Promise<any> {
         const reasociacion = await this.aliadoApiClient.editAsociacion(codigo_equipo, segmento_actual, nuevo_segmento);
-        console.log('reasociacion: ', reasociacion);
         if (reasociacion.isError) {
             return Result.notOk('Error en la modificación de asociación del equipo, solicitar soporte.');
         }

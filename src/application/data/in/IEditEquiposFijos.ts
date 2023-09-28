@@ -2,7 +2,7 @@ import { HorarioDetallado } from './iEquiposFijos';
 
 export interface IEditEquipos extends IAtributosAdicionales {
     terminal: number;
-    codigo_droop: string;
+    codigo_equipo: string;
     usuario_equipo: string;
     horario_detallado?: HorarioDetallado;
 }

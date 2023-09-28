@@ -9,8 +9,9 @@ export class EquipoEditEntity {
     atributos?: AtributosAdicionales[] | null;
 
     constructor(data: IEditEquipos) {
+        const codigo_equipo_array = data.codigo_equipo.split('-');
         this.terminal = data.terminal;
-        this.codigo_equipo = data.codigo_droop;
+        this.codigo_equipo = codigo_equipo_array[0];
         this.usuario = data.usuario_equipo;
         this.horario_detallado = data.horario_detallado ? data.horario_detallado : null;
         this.atributos = data ? this.atributosAdicionales(data) : null;
@@ -138,7 +139,9 @@ export class EquipoEditEntity {
                 tipo_validacion: 'buleano',
             });
         atributos_adicionales.length === 0 ? null : atributos_adicionales;
-        if (atributos_adicionales.length === 0) throw new Error('Debe enviar al menos un atributo para modificar');
+        if(!atributos.segmento_actual || !atributos.nuevo_segmento){
+            if (atributos_adicionales.length === 0) throw new Error('Debe enviar al menos un atributo para modificar');
+        }
         return atributos_adicionales;
     }
 
