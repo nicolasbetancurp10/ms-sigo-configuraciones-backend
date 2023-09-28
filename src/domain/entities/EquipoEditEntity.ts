@@ -9,9 +9,8 @@ export class EquipoEditEntity {
     atributos?: AtributosAdicionales[] | null;
 
     constructor(data: IEditEquipos) {
-        const codigo_equipo_array = data.codigo_equipo.split('-');
         this.terminal = data.terminal;
-        this.codigo_equipo = codigo_equipo_array[0];
+        this.codigo_equipo = data.codigo_equipo;
         this.usuario = data.usuario_equipo;
         this.horario_detallado = data.horario_detallado ? data.horario_detallado : null;
         this.atributos = data ? this.atributosAdicionales(data) : null;

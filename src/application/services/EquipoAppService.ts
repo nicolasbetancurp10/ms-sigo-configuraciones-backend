@@ -84,9 +84,10 @@ export class EquipoService {
 
     async editEquipoFijo(data: IEditEquipos): Promise<Response<string | null | errorsResponse[] | errorsResponse>> {
         let responseUpdate = null;
+        let responseUpdateAsociacion = null;
         if (data.retry) {
             if (data.nuevo_segmento && data.segmento_actual) {
-                return this.editAsociacion(data.codigo_equipo, data.segmento_actual, data.nuevo_segmento);
+                return this.editAsociacion(data.codigo_equipo, data.terminal, data.segmento_actual, data.nuevo_segmento);
             }
         }
 
@@ -133,27 +134,27 @@ export class EquipoService {
         
 
         if (data.segmento_actual && data.nuevo_segmento) {
-            this.editAsociacion(data.codigo_equipo, data.segmento_actual, data.nuevo_segmento, data.retry);
+            responseUpdateAsociacion = this.editAsociacion(data.codigo_equipo, data.terminal, data.segmento_actual, data.nuevo_segmento, data.retry);
         }
 
         if (responseUpdate?.includes('éxito')) return Result.ok(responseUpdate);
+        if(!responseUpdate && responseUpdateAsociacion) return Result.ok('Asociación modificada con éxito.');
         return Result.notOk(responseUpdate);
     }
 
     async editAsociacion(
         codigo_equipo: string,
+        terminal: number,
         segmento_actual: number,
         nuevo_segmento: number,
         retry?: boolean,
     ): Promise<any> {
         try {
-            console.log('Reasocaicon');
             const reasociacion = await this.aliadoApiClient.editAsociacion(
-                codigo_equipo,
+                `${codigo_equipo}-${terminal}`,
                 segmento_actual,
                 nuevo_segmento,
             );
-            console.log('reasociacion222:');
             if (reasociacion.isError) {
                 return Result.notOk('Error en la modificación de asociación del equipo, solicitar soporte.');
             }
@@ -224,6 +225,7 @@ export class EquipoService {
             if (data.id_segmento && data.id_segmento_antes) {
                 const equiposResponse = await this.editAsociacion(
                     data.codigo_equipo,
+                    data.terminal,
                     data.id_segmento_antes,
                     data.id_segmento,
                 );
@@ -243,6 +245,7 @@ export class EquipoService {
         if (data.id_segmento && data.id_segmento_antes) {
             const equiposResponse = await this.editAsociacion(
                 data.codigo_equipo,
+                data.terminal,
                 data.id_segmento_antes,
                 data.id_segmento,
             );

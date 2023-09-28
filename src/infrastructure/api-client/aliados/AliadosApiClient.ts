@@ -30,7 +30,6 @@ export class AliadosApiClient {
             usuario: data.usuario_equipo,
             tipo_equipo: movil ? 'movil' : 'fijo',
         };
-        console.log(URL_ALIADOS_ASOCIAR, body);
         try {
             const response = await got.post({
                 url: `${URL_ALIADOS_ASOCIAR}`,
@@ -50,8 +49,6 @@ export class AliadosApiClient {
             id_segmentos_asociado : segmento_actual,
             id_segmentos_asociar : nuevo_segmento
         }
-        console.log(`${URL_ALIADOS_ASOCIACION_CAMBIO}`)
-        console.log(body)
         try {
             const response = await got.put({
                 url: `${URL_ALIADOS_ASOCIACION_CAMBIO}`,
@@ -59,7 +56,6 @@ export class AliadosApiClient {
                 resolveBodyOnly: true,
                 json: body,
             });
-            console.log(response)
             return response;
         } catch (e) {
             throw new Error(`Error en el consumo a API para el cambio de asociación de equipo ${e}`);
