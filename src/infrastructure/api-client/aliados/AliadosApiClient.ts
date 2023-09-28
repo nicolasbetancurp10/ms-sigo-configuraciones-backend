@@ -51,7 +51,7 @@ export class AliadosApiClient {
         }
         try {
             const response = await got.put({
-                url: `${URL_ALIADOS_ASOCIACION_CAMBIO}./`,
+                url: `${URL_ALIADOS_ASOCIACION_CAMBIO}`,
                 responseType: 'json',
                 resolveBodyOnly: true,
                 json: body,

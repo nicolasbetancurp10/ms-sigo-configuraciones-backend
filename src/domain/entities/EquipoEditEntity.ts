@@ -13,7 +13,7 @@ export class EquipoEditEntity {
         this.codigo_equipo = data.codigo_equipo;
         this.usuario = data.usuario_equipo;
         this.horario_detallado = data.horario_detallado ? data.horario_detallado : null;
-        this.atributos = data ? this.atributosAdicionales(data, data.horario_detallado ? true : false) : []; // Agrego la verificación del horario y cambio null por []
+        this.atributos = data ? this.atributosAdicionales(data, data.horario_detallado ? true : false) : [];
     }
 
     atributosAdicionales(atributos: IAtributosAdicionales, horario_detallado: boolean): AtributosAdicionales[] {
@@ -138,7 +138,7 @@ export class EquipoEditEntity {
                 tipo_validacion: 'buleano',
             });
         atributos_adicionales.length === 0 ? [] : atributos_adicionales;
-        if (atributos_adicionales.length === 0 && !horario_detallado) throw new Error('Debe enviar al menos un atributo para modificar'); // Agregué la validación del horario para evitar que cuando no haya atributos adicionales pero sí se vaya a modificar el equipo con atributos []
+        if (atributos_adicionales.length === 0 && !horario_detallado) throw new Error('Debe enviar al menos un atributo para modificar');
         return atributos_adicionales;
     }
 

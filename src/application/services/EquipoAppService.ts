@@ -126,16 +126,13 @@ export class EquipoService {
             data.horario_detallado){
                 const equipos = EquipoEditEntity.create(data); 
                 !equipos.horario_detallado ? delete equipos.horario_detallado : equipos.horario_detallado;
-                console.log('Equipo a editar: ', equipos);
                 responseUpdate = await this.equiposApi.modifyEquipo(equipos);
-                console.log('responseUpdate: ',responseUpdate);
                 if (!responseUpdate) return Result.notOk('El servicio de modificar se encuentra caído');
             }
         
 
         if (data.segmento_actual && data.nuevo_segmento) {
             responseUpdateAsociacion = await this.editAsociacion(data.codigo_equipo, data.terminal, data.segmento_actual, data.nuevo_segmento, data.retry);
-            console.log('responseUpdateA: ',responseUpdateAsociacion);
             return responseUpdateAsociacion;
         }
 
@@ -157,6 +154,7 @@ export class EquipoService {
                 segmento_actual,
                 nuevo_segmento,
             );
+            console.log(reasociacion);
             if (reasociacion.isError) {
                 return Result.notOk('Error en la modificación de asociación del equipo, solicitar soporte.');
             }
@@ -166,7 +164,6 @@ export class EquipoService {
                 }
                 return Result.notOkAliado('El servicio para la modificación de la asociación se encuentra caído.');
             }
-            console.log('Retry: ', retry);
             if(retry) return Result.ok('Asociación modificada con éxito.');
             return Result.ok('Equipo modificado con éxito.')
         } catch {
@@ -353,7 +350,6 @@ export class EquipoService {
             });
             codigosEquiposToChange.push(idAsociado);
             const codigosEquipos = codigosEquiposToChange.map((codigo) => codigo.split('-')[0]);
-            console.log(codigosEquipos);
             const activate = await this.equiposApi.changeStateEquipo(data.terminal, codigosEquipos, data.activo);
             if (activate) return Result.notOk(`Error cambiando el estado de los equipos en parametrizacion`);
             return Result.ok(
