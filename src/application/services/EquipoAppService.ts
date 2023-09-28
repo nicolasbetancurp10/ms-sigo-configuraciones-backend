@@ -87,7 +87,13 @@ export class EquipoService {
         let responseUpdateAsociacion = null;
         if (data.retry) {
             if (data.nuevo_segmento && data.segmento_actual) {
-                return this.editAsociacion(data.codigo_equipo, data.terminal, data.segmento_actual, data.nuevo_segmento, data.retry);
+                return this.editAsociacion(
+                    data.codigo_equipo,
+                    data.terminal,
+                    data.segmento_actual,
+                    data.nuevo_segmento,
+                    data.retry,
+                );
             }
         }
 
@@ -106,7 +112,8 @@ export class EquipoService {
             data.subzona = geo.response.subzona;
         }
 
-        if( data.visualizacion_widget !== undefined ||
+        if (
+            data.visualizacion_widget !== undefined ||
             data.direccion ||
             data.correo ||
             data.telefono ||
@@ -123,21 +130,30 @@ export class EquipoService {
             data.dane_departamento ||
             data.subzona ||
             data.nombre ||
-            data.horario_detallado){
-                const equipos = EquipoEditEntity.create(data); 
-                !equipos.horario_detallado ? delete equipos.horario_detallado : equipos.horario_detallado;
-                responseUpdate = await this.equiposApi.modifyEquipo(equipos);
-                if (!responseUpdate) return Result.notOk('El servicio de modificar se encuentra caído');
-            }
-        
+            data.horario_detallado
+        ) {
+            const equipos = EquipoEditEntity.create(data);
+            !equipos.horario_detallado ? delete equipos.horario_detallado : equipos.horario_detallado;
+            console.log('Equipo a editar: ', equipos);
+            responseUpdate = await this.equiposApi.modifyEquipo(equipos);
+            console.log('responseUpdate: ', responseUpdate);
+            if (!responseUpdate) return Result.notOk('El servicio de modificar se encuentra caído');
+        }
 
         if (data.segmento_actual && data.nuevo_segmento) {
-            responseUpdateAsociacion = await this.editAsociacion(data.codigo_equipo, data.terminal, data.segmento_actual, data.nuevo_segmento, data.retry);
+            responseUpdateAsociacion = await this.editAsociacion(
+                data.codigo_equipo,
+                data.terminal,
+                data.segmento_actual,
+                data.nuevo_segmento,
+                data.retry,
+            );
+            console.log('responseUpdateA: ', responseUpdateAsociacion);
             return responseUpdateAsociacion;
         }
 
         if (responseUpdate?.includes('éxito')) return Result.ok(responseUpdate);
-        if(!responseUpdate && responseUpdateAsociacion) return Result.ok('Asociación modificada con éxito.');
+        if (!responseUpdate && responseUpdateAsociacion) return Result.ok('Asociación modificada con éxito.');
         return Result.notOk(responseUpdate);
     }
 
@@ -164,8 +180,9 @@ export class EquipoService {
                 }
                 return Result.notOkAliado('El servicio para la modificación de la asociación se encuentra caído.');
             }
-            if(retry) return Result.ok('Asociación modificada con éxito.');
-            return Result.ok('Equipo modificado con éxito.')
+            console.log('Retry: ', retry);
+            if (retry) return Result.ok('Asociación modificada con éxito.');
+            return Result.ok('Equipo modificado con éxito.');
         } catch {
             return Result.notOkAliado('Error en la modificación de asociación del equipo, reintentar.');
         }
@@ -230,11 +247,7 @@ export class EquipoService {
                     data.id_segmento_antes,
                     data.id_segmento,
                 );
-                if (!equiposResponse)
-                    return Result.notOkAliado('Error en la modificación de asociación del equipo, reintentar');
-                if (equiposResponse.isError === true)
-                    return Result.notOk('Error en la modificación de asociación del equipo, solicitar soporte');
-                return Result.ok('Equipo asociaco con exito');
+                return equiposResponse;
             }
         }
         const ronderoEntity = EquiposRonderosEntity.create(data);
