@@ -6,17 +6,17 @@ export class EquipoEditEntity {
     readonly codigo_equipo: string;
     readonly usuario: string;
     horario_detallado?: HorarioDetallado | null;
-    atributos?: AtributosAdicionales[] | null;
+    atributos?: AtributosAdicionales[];
 
     constructor(data: IEditEquipos) {
         this.terminal = data.terminal;
         this.codigo_equipo = data.codigo_equipo;
         this.usuario = data.usuario_equipo;
         this.horario_detallado = data.horario_detallado ? data.horario_detallado : null;
-        this.atributos = data ? this.atributosAdicionales(data) : null;
+        this.atributos = data ? this.atributosAdicionales(data, data.horario_detallado ? true : false) : []; // Agrego la verificación del horario y cambio null por []
     }
 
-    atributosAdicionales(atributos: IAtributosAdicionales): AtributosAdicionales[] {
+    atributosAdicionales(atributos: IAtributosAdicionales, horario_detallado: boolean): AtributosAdicionales[] {
         const atributos_adicionales: AtributosAdicionales[] | null = [];
         if (atributos.alto)
             atributos_adicionales.push({
@@ -137,10 +137,8 @@ export class EquipoEditEntity {
                 valor: String(atributos.visualizacion_widget),
                 tipo_validacion: 'buleano',
             });
-        atributos_adicionales.length === 0 ? null : atributos_adicionales;
-        if(!atributos.segmento_actual || !atributos.nuevo_segmento){
-            if (atributos_adicionales.length === 0) throw new Error('Debe enviar al menos un atributo para modificar');
-        }
+        atributos_adicionales.length === 0 ? [] : atributos_adicionales;
+        if (atributos_adicionales.length === 0 && !horario_detallado) throw new Error('Debe enviar al menos un atributo para modificar'); // Agregué la validación del horario para evitar que cuando no haya atributos adicionales pero sí se vaya a modificar el equipo con atributos []
         return atributos_adicionales;
     }
 

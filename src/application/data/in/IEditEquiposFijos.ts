@@ -5,6 +5,9 @@ export interface IEditEquipos extends IAtributosAdicionales {
     codigo_equipo: string;
     usuario_equipo: string;
     horario_detallado?: HorarioDetallado;
+    segmento_actual?: number;
+    nuevo_segmento?: number;
+    retry?: boolean;
 }
 
 export interface IAtributosAdicionales {
@@ -26,7 +29,4 @@ export interface IAtributosAdicionales {
     dane_departamento?: string;
     subzona?: string;
     nombre?: string;
-    segmento_actual?: number;
-    nuevo_segmento?: number;
-    retry?: boolean;
 }

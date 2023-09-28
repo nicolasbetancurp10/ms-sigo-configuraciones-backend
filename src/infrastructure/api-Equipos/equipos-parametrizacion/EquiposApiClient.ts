@@ -43,16 +43,12 @@ export class EquiposApiClient {
 
     async modifyEquipo(data: EquipoEditEntity): Promise<string | null> {
         try {
-            console.log(data.codigo_equipo, data.terminal, data.atributos);
             const response = await got.put<AsociarYModificarResponse>({
                 url: `${URL_EQUIPOS}equipo`,
                 responseType: 'json',
                 resolveBodyOnly: true,
                 json: data,
             });
-            if(!response.data){
-                return 'No hay nada para modificar en equipos.'
-            }
             return response.data;
         } catch (e) {
             console.error(`No se pudo obtener conectar al servicio de modificar`, e);
