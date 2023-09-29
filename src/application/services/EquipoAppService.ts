@@ -170,21 +170,19 @@ export class EquipoService {
                 segmento_actual,
                 nuevo_segmento,
             );
-            console.log(reasociacion);
             if (reasociacion.isError) {
                 return Result.notOk('Error en la modificación de asociación del equipo, solicitar soporte.');
             }
             if (!reasociacion) {
                 if (retry) {
-                    return Result.notOkAliado('Error en la modificación de asociación del equipo, reintentar');
+                    return Result.notOkAliado(`Error en la modificación del equipo ${codigo_equipo}-${terminal} en el servicio de asociación. Reintentar.`);
                 }
                 return Result.notOkAliado('El servicio para la modificación de la asociación se encuentra caído.');
             }
-            console.log('Retry: ', retry);
             if (retry) return Result.ok('Asociación modificada con éxito.');
             return Result.ok('Equipo modificado con éxito.');
         } catch {
-            return Result.notOkAliado('Error en la modificación de asociación del equipo, reintentar.');
+            return Result.notOkAliado(`Error en la modificación del equipo ${codigo_equipo}-${terminal} en el servicio de asociación. Reintentar.`);
         }
     }
 
