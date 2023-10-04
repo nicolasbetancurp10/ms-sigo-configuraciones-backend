@@ -3,7 +3,7 @@ PROJECT="${PWD##*/}"
 echo "Deploying ${PROJECT} into ${ENV}"
 case $ENV in
     "production")
-        SERVER=desarrollo@192.168.222.4;
+        SERVER=desarrollo@192.168.222.3;
         DEST="/disco/services/sigo-configuraciones/services/${PROJECT}";
     ;;
     "testing")

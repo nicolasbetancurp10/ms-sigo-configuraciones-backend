@@ -1,14 +1,26 @@
 import { Container } from 'inversify';
 import { IDatabase, IMain } from 'pg-promise';
-import { EquipoService } from '@application/services';
+import { AliadosAppService, EquipoService, SegmentosAppService } from '@application/services';
 import { cm, EquiposDAO } from '@infrastructure/repositories';
 import { EquipoRepository } from '@domain/repository';
 import { TYPES } from '@configuration';
+import { EquiposApiClient } from '@infrastructure/api-Equipos/equipos-parametrizacion';
+import { GeoApiClient } from '@infrastructure/api-geo/equipos-parametrizacion';
+import { EquiposConsultaApiClient } from '@infrastructure/api-client';
+import { AliadosApiClient } from '@infrastructure/api-client/aliados';
+import { SegmentosApiClient } from '@infrastructure/api-client/segmentos';
 
 export const DEPENDENCY_CONTAINER = new Container();
 
 export const createDependencyContainer = (): void => {
     DEPENDENCY_CONTAINER.bind<IDatabase<IMain>>(TYPES.Postgresql).toConstantValue(cm);
     DEPENDENCY_CONTAINER.bind(EquipoService).toSelf().inSingletonScope();
+    DEPENDENCY_CONTAINER.bind(AliadosAppService).toSelf().inSingletonScope();
     DEPENDENCY_CONTAINER.bind<EquipoRepository>(TYPES.EquiposRepository).to(EquiposDAO).inSingletonScope();
+    DEPENDENCY_CONTAINER.bind(EquiposApiClient).toSelf().inSingletonScope();
+    DEPENDENCY_CONTAINER.bind(GeoApiClient).toSelf().inSingletonScope();
+    DEPENDENCY_CONTAINER.bind(EquiposConsultaApiClient).toSelf().inSingletonScope();
+    DEPENDENCY_CONTAINER.bind(AliadosApiClient).toSelf().inSingletonScope();
+    DEPENDENCY_CONTAINER.bind(SegmentosAppService).toSelf().inSingletonScope();
+    DEPENDENCY_CONTAINER.bind(SegmentosApiClient).toSelf().inSingletonScope();
 };

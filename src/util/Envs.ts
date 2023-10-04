@@ -5,3 +5,17 @@ export const GCP_PROJECT = process.env.GCP_PROJECT;
 export const getURI = (): string => (process.env.URI ? `/${process.env.URI}` : '');
 
 export const HOST = process.env.HOST || 'localhost';
+
+export const URL_EQUIPOS = process.env.URL_EQUIPOS;
+
+export const URL_EQUIPOS_CONSULTA = process.env.URL_EQUIPOS_CONSULTA;
+
+export const URL_ALIADOS_CONSULTA = process.env.URL_ALIADOS_CONSULTA;
+
+export const GEO_REFERENCIACION = process.env.GEO_REFERENCIACION;
+
+export const URL_SEGMENTOS_CONSULTA = process.env.URL_SEGMENTOS_CONSULTA;
+
+export const URL_ALIADOS_ASOCIAR = process.env.URL_ALIADOS_ASOCIAR;
+
+export const URL_ALIADOS_ASOCIACION_CAMBIO = process.env.URL_ALIADOS_ASOCIACION_CAMBIO;

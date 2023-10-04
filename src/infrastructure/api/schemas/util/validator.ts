@@ -4,7 +4,7 @@ export const messages = (field: string, option?: string): Record<string, string>
     'string.base': `El campo ${field} no es string`,
     'string.length': `El campo ${field} No puede estar vacío o tener +/- de
     Buscar esto en ${option} dígitos`,
-    'string.email': `El campo ${field} debe tener un array de correos válidos`,
+    'string.email': `El campo ${field} debe tener un formato de correo válido`,
     'string.max': `El campo ${field} excede el número de caracteres permitidos ${option}`,
     'string.min': `El campo ${field} debe tener al menos ${option} caracteres `,
     'string.pattern.base': `El campo ${field} solo debe contener números `,

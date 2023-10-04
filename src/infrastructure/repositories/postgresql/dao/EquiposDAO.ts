@@ -20,4 +20,52 @@ export class EquiposDAO implements EquipoRepository {
             throw new PostgresError(code as string, message as string);
         }
     }
+    public async getAsociado(asociado: string): Promise<boolean> {
+        try {
+            const query = `SELECT nombre from equipos where id_equipo = '${asociado}'`;
+            const response = await this.db.manyOrNone(query);
+            return response.length > 0 ? true : false;
+        } catch ({ code, name, message, stack }) {
+            console.error(`Error en getAsociado, ${message}`);
+            throw new PostgresError(code as string, message as string);
+        }
+    }
+    public async changeEstadoToAllRonderos(codigos_equipo: string, activo: boolean): Promise<void> {
+        try {
+            const query = `UPDATE equipos SET activo = ${activo} WHERE id_equipo in (${codigos_equipo}) `;
+            await this.db.query(query);
+        } catch ({ code, name, message, stack }) {
+            console.error(`Error en getAsociado, ${message}`);
+            throw new PostgresError(code as string, message as string);
+        }
+    }
+    public async changeEstadoEquipo(codigo_equipo: string, activo: boolean): Promise<void> {
+        try {
+            const query = `UPDATE equipos SET activo = ${activo} WHERE id_equipo = '${codigo_equipo}' `;
+            await this.db.query(query);
+        } catch ({ code, name, message, stack }) {
+            console.error(`Error en getAsociado, ${message}`);
+            throw new PostgresError(code as string, message as string);
+        }
+    }
+    public async getCodigoAsociacion(): Promise<number[]> {
+        try {
+            const query = `SELECT codigo_asociacion from asociaciones`;
+            const response = await this.db.query(query);
+            return response.map((e: any) => e.codigo_asociacion);
+        } catch ({ code, name, message, stack }) {
+            console.error(`Error en getAsociado, ${message}`);
+            throw new PostgresError(code as string, message as string);
+        }
+    }
+    public async getTieneAsociado(codigo_equipo: string, terminal: number): Promise<boolean | null> {
+        try {
+            const query = `SELECT tiene_asociado from equipos WHERE id_equipo = '${codigo_equipo}-${terminal}' `;
+            const response: { tiene_asociado: boolean } | null = await this.db.oneOrNone(query);
+            return response ? response.tiene_asociado : null;
+        } catch ({ code, name, message, stack }) {
+            console.error(`Error en getAsociado, ${message}`);
+            throw new PostgresError(code as string, message as string);
+        }
+    }
 }
