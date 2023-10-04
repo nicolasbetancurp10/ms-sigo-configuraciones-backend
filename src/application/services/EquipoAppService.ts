@@ -252,7 +252,11 @@ export class EquipoService {
         if (data.atributos) {
             const equiposResponse = await this.equiposApi.modifyEquipoRondero(ronderoEntity);
             if (!equiposResponse) return Result.notOk('Error en la actulizacion del equipo por servicio caido ');
-            if (equiposResponse.isError === true) return Result.notOk(equiposResponse.data);
+            if (equiposResponse.isError === true){
+                console.error(equiposResponse);
+                return Result.notOk('Error en la modificación de asociación del equipo, solicitar soporte.');
+            } 
+
         }
         if (data.id_segmento && data.id_segmento_antes) {
             const equiposResponse = await this.editAsociacion(
