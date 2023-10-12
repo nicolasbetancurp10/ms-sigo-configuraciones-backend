@@ -8,6 +8,7 @@ import { equipoRonderoSchema } from '../schemas';
 export const equipoRonderoRoutter = async (req: FastifyRequest, reply: FastifyReply): Promise<FastifyReply | void> => {
     const equipoService = DEPENDENCY_CONTAINER.get(EquipoService);
     const data = validateData<IEquiposRonderos>(equipoRonderoSchema, req.body);
+    data.nombre = data.nombre.trim();
     const response = await equipoService.createEquipoRondero(data);
     return reply.send({ ...response, id: req.id });
 };

@@ -9,6 +9,7 @@ import { movilModificarSchema, ronderoModificarSchema } from '../schemas/IEquipo
 export const equipoFijo = async (req: FastifyRequest, reply: FastifyReply): Promise<FastifyReply | void> => {
     const equipoService = DEPENDENCY_CONTAINER.get(EquipoService);
     const data = validateData<iEquiposFijos>(iEquiposFijosSchema, req.body);
+    data.nombre = data.nombre.trim();
     const response = await equipoService.createEquipoFijo(data);
     return reply.send({ ...response, id: req.id });
 };
@@ -16,6 +17,7 @@ export const equipoFijo = async (req: FastifyRequest, reply: FastifyReply): Prom
 export const editEquipoFijo = async (req: FastifyRequest, reply: FastifyReply): Promise<FastifyReply | void> => {
     const equipoService = DEPENDENCY_CONTAINER.get(EquipoService);
     const data = validateData<IEditEquipos>(editEquiposFijosSchema, req.body);
+    if (data.nombre) data.nombre = data.nombre.trim();
     const response = await equipoService.editEquipoFijo(data);
     return reply.send({ ...response, id: req.id });
 };
@@ -23,6 +25,7 @@ export const editEquipoFijo = async (req: FastifyRequest, reply: FastifyReply): 
 export const equipoMovil = async (req: FastifyRequest, reply: FastifyReply): Promise<FastifyReply | void> => {
     const equipoService = DEPENDENCY_CONTAINER.get(EquipoService);
     const data = validateData<IEquipoMovil>(equipoMovilSchema, req.body);
+    data.nombre = data.nombre.trim();
     const response = await equipoService.createEquipoMovil(data);
     return reply.send({ ...response, id: req.id });
 };
