@@ -25,7 +25,7 @@ export const editEquipoFijo = async (req: FastifyRequest, reply: FastifyReply): 
 export const equipoMovil = async (req: FastifyRequest, reply: FastifyReply): Promise<FastifyReply | void> => {
     const equipoService = DEPENDENCY_CONTAINER.get(EquipoService);
     const data = validateData<IEquipoMovil>(equipoMovilSchema, req.body);
-    if (data.nombre) data.nombre = data.nombre.trim();
+    data.nombre = data.nombre.trim();
     const response = await equipoService.createEquipoMovil(data);
     return reply.send({ ...response, id: req.id });
 };
