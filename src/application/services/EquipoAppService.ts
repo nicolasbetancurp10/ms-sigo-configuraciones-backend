@@ -250,10 +250,11 @@ export class EquipoService {
         }
         const ronderoEntity = EquiposRonderosEntity.create(data);
         if (data.atributos) {
+            console.log(ronderoEntity);
             const equiposResponse = await this.equiposApi.modifyEquipoRondero(ronderoEntity);
-            if (!equiposResponse) return Result.notOk('Error en la actualización del equipo por servicio caído. ');
+            if (!equiposResponse) return Result.notOk('Error en la actualización del equipo por servicio caído.');
             if (equiposResponse.isError === true){
-                console.error(equiposResponse);
+                if(equiposResponse.data[0].cause === 'El nombre del equipo no puede ser vacío.') return Result.notOk(equiposResponse.data[0].cause);
                 return Result.notOk('Error en la modificación de asociación del equipo, solicitar soporte.');
             } 
 
