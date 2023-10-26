@@ -42,4 +42,5 @@ export interface iEquiposFijos {
     aliado?: boolean;
     id_segmento?: string;
     retry?: boolean;
+    especializacion?: number;
 }

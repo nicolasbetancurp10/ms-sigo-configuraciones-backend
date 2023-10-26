@@ -14,4 +14,5 @@ export const equipoMovilSchema = Joi.object<IEquipoMovil>({
     aliado: Joi.boolean().optional().messages(messages('aliado')),
     retry: Joi.boolean().optional().messages(messages('retry')),
     id_segmento: Joi.string().optional().messages(messages('id_segmento')),
+    especializacion: Joi.number().optional().messages(messages('especializacion')),
 });

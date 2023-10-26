@@ -13,6 +13,7 @@ export class EquipoMovilEntity {
     readonly origen: string;
     readonly id_transaccion: number;
     readonly atributos_operativos: AtributosOperativos[];
+    readonly especializacion?: number;
 
     constructor(data: IEquipoMovil) {
         this.codigo_equipo = data.codigo_equipo;
@@ -26,6 +27,7 @@ export class EquipoMovilEntity {
         this.origen = data.origen;
         this.id_transaccion = 1;
         this.atributos_operativos = this.atributosOperativos(data.id_atributos);
+        this.especializacion = data.especializacion ? data.especializacion : undefined;
     }
 
     atributosOperativos(data: string[]): AtributosOperativos[] {

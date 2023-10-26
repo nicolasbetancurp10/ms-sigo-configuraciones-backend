@@ -10,7 +10,7 @@ export const equipoRonderoRoutter = async (req: FastifyRequest, reply: FastifyRe
     const equipoService = DEPENDENCY_CONTAINER.get(EquipoService);
     const data = validateData<IEquiposRonderos>(equipoRonderoSchema, req.body);
     data.nombre = data.nombre.trim();
-    if(data.nombre === '') return reply.send(Result.notOk('El nombre no puede ser vacío.'));
+    if (data.nombre === '') return reply.send(Result.notOk('El nombre no puede ser vacío.'));
     const response = await equipoService.createEquipoRondero(data);
     return reply.send({ ...response, id: req.id });
 };

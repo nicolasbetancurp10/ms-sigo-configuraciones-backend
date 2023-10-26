@@ -14,6 +14,7 @@ export class EquipoRonderoEntity {
     readonly id_transaccion: number;
     readonly atributos_operativos: AtributosOperativos[];
     readonly tiene_asociacion: boolean;
+    readonly especializacion?: number;
 
     constructor(data: IEquiposRonderos) {
         this.codigo_equipo = data.codigo_equipo;
@@ -28,6 +29,7 @@ export class EquipoRonderoEntity {
         this.id_transaccion = 1;
         this.atributos_operativos = this.atributosOperativos();
         this.tiene_asociacion = true;
+        this.especializacion = data.especializacion ? data.especializacion : undefined;
     }
 
     atributosOperativos(): AtributosOperativos[] {
