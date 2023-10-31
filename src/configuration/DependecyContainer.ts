@@ -1,8 +1,8 @@
 import { Container } from 'inversify';
 import { IDatabase, IMain } from 'pg-promise';
 import { AliadosAppService, EquipoService, SegmentosAppService } from '@application/services';
-import { cm, EquiposDAO } from '@infrastructure/repositories';
-import { EquipoRepository } from '@domain/repository';
+import { AuditoriaDAO, cm, EquiposDAO } from '@infrastructure/repositories';
+import { AuditoriaRepository, EquipoRepository } from '@domain/repository';
 import { TYPES } from '@configuration';
 import { EquiposApiClient } from '@infrastructure/api-Equipos/equipos-parametrizacion';
 import { GeoApiClient } from '@infrastructure/api-geo/equipos-parametrizacion';
@@ -23,4 +23,5 @@ export const createDependencyContainer = (): void => {
     DEPENDENCY_CONTAINER.bind(AliadosApiClient).toSelf().inSingletonScope();
     DEPENDENCY_CONTAINER.bind(SegmentosAppService).toSelf().inSingletonScope();
     DEPENDENCY_CONTAINER.bind(SegmentosApiClient).toSelf().inSingletonScope();
+    DEPENDENCY_CONTAINER.bind<AuditoriaRepository>(TYPES.AuditoriaRepository).to(AuditoriaDAO).inSingletonScope();
 };

@@ -63,4 +63,5 @@ export const iEquiposFijosSchema = Joi.object<iEquiposFijos>({
     aliado: Joi.boolean().optional().messages(messages('aliado')),
     id_segmento: Joi.string().optional().messages(messages('id_segmento')),
     retry: Joi.boolean().optional().messages(messages('retry')),
+    id_transaccion: Joi.number().integer().optional().messages(messages('id_transaccion'))
 });
