@@ -11,7 +11,7 @@ export const equipoFijo = async (req: FastifyRequest, reply: FastifyReply): Prom
     const equipoService = DEPENDENCY_CONTAINER.get(EquipoService);
     const data = validateData<iEquiposFijos>(iEquiposFijosSchema, req.body);
     data.nombre = data.nombre.trim();
-    if(data.nombre === '') return reply.send(Result.notOk('El nombre no puede ser vacío.'));
+    if (data.nombre === '') return reply.send(Result.notOk('El nombre no puede ser vacío.'));
     const response = await equipoService.createEquipoFijo(data);
     return reply.send({ ...response, id: req.id });
 };
@@ -20,7 +20,7 @@ export const editEquipoFijo = async (req: FastifyRequest, reply: FastifyReply): 
     const equipoService = DEPENDENCY_CONTAINER.get(EquipoService);
     const data = validateData<IEditEquipos>(editEquiposFijosSchema, req.body);
     if (data.nombre) data.nombre = data.nombre.trim();
-    if(data.nombre === '') return reply.send(Result.notOk('El nombre no puede ser vacío.'));
+    if (data.nombre === '') return reply.send(Result.notOk('El nombre no puede ser vacío.'));
     const response = await equipoService.editEquipoFijo(data);
     return reply.send({ ...response, id: req.id });
 };
@@ -29,7 +29,7 @@ export const equipoMovil = async (req: FastifyRequest, reply: FastifyReply): Pro
     const equipoService = DEPENDENCY_CONTAINER.get(EquipoService);
     const data = validateData<IEquipoMovil>(equipoMovilSchema, req.body);
     data.nombre = data.nombre.trim();
-    if(data.nombre === '') return reply.send(Result.notOk('El nombre no puede ser vacío.'));
+    if (data.nombre === '') return reply.send(Result.notOk('El nombre no puede ser vacío.'));
     const response = await equipoService.createEquipoMovil(data);
     return reply.send({ ...response, id: req.id });
 };

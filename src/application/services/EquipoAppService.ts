@@ -183,7 +183,6 @@ export class EquipoService {
             data.longitud = +geo.response.longitud;
             data.subzona = geo.response.subzona;
         }
-
         if (
             data.visualizacion_widget !== undefined ||
             data.direccion ||
@@ -202,13 +201,14 @@ export class EquipoService {
             data.dane_departamento ||
             data.subzona ||
             data.nombre ||
-            data.horario_detallado
+            data.horario_detallado || 
+            data.especializacion === null ||
+            data.especializacion
         ) {
             const equipos = EquipoEditEntity.create(data);
+            console.log('equipos: ', equipos);
             !equipos.horario_detallado ? delete equipos.horario_detallado : equipos.horario_detallado;
-            console.log('Equipo a editar: ', equipos);
             responseUpdate = await this.equiposApi.modifyEquipo(equipos);
-            console.log('responseUpdate: ', responseUpdate);
             if (!responseUpdate) return Result.notOk('El servicio de modificar se encuentra caído');
         }
 

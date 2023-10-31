@@ -63,5 +63,6 @@ export const editEquiposFijosSchema = Joi.object<IEditEquipos>({
     nombre: Joi.string().optional().messages(messages('nombre')),
     segmento_actual: Joi.number().optional().messages(messages('segmento_actual')),
     nuevo_segmento: Joi.number().optional().messages(messages('nuevo_segmento')),
-    retry: Joi.boolean().optional().messages(messages('retry'))
+    retry: Joi.boolean().optional().messages(messages('retry')),
+    especializacion: Joi.number().optional().allow(null).messages(messages('especializacion')),
 });

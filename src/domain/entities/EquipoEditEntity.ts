@@ -123,6 +123,13 @@ export class EquipoEditEntity {
                 valor: atributos.nombre,
                 tipo_validacion: 'nombre',
             });
+        if (atributos.especializacion || atributos.especializacion === null)
+            atributos_adicionales.push({
+                id_atributo: 500,
+                nombre_campo: 'especializacion',
+                valor: atributos.especializacion ? String(atributos.especializacion) : 'null',
+                tipo_validacion: 'numericonull',
+            });
         if (atributos.telefono)
             atributos_adicionales.push({
                 id_atributo: 4,
@@ -138,7 +145,8 @@ export class EquipoEditEntity {
                 tipo_validacion: 'buleano',
             });
         atributos_adicionales.length === 0 ? [] : atributos_adicionales;
-        if (atributos_adicionales.length === 0 && !horario_detallado) throw new Error('Debe enviar al menos un atributo para modificar');
+        if (atributos_adicionales.length === 0 && !horario_detallado)
+            throw new Error('Debe enviar al menos un atributo para modificar');
         return atributos_adicionales;
     }
 

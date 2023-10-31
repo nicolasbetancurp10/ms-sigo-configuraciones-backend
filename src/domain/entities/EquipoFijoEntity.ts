@@ -15,6 +15,7 @@ export class EquipoFijoEntity {
     readonly usuario: string;
     readonly origen: string;
     readonly id_transaccion: number;
+    readonly especializacion?: number;
 
     constructor(data: iEquiposFijos, latitud: number, longitud: number, subzona: string) {
         this.codigo_equipo = data.codigo_droop;
@@ -30,6 +31,7 @@ export class EquipoFijoEntity {
         this.usuario = data.usuario_equipo;
         this.origen = data.origen;
         this.id_transaccion = 1;
+        this.especializacion = data.especializacion ? data.especializacion : undefined;
     }
 
     atributosOperativos(aliado: boolean | undefined): AtributosOperativos[] {

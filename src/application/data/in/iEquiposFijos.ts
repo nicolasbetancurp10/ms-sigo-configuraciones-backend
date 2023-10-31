@@ -42,6 +42,5 @@ export interface iEquiposFijos {
     aliado?: boolean;
     id_segmento?: string;
     retry?: boolean;
-    scheduler?: boolean;
-    id_transaccion?: number;
+    especializacion?: number;
 }
