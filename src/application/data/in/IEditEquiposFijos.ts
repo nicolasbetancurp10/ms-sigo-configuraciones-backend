@@ -29,4 +29,5 @@ export interface IAtributosAdicionales {
     dane_departamento?: string;
     subzona?: string;
     nombre?: string;
+    especializacion?: number | null;
 }
