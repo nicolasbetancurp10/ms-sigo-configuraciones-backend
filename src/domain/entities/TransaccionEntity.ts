@@ -1,7 +1,7 @@
 import { ITransaccion } from '@domain/interfaces';
 
 export class TransaccionEntity {
-    readonly equipo: string | null;
+    readonly equipo: string | null | undefined;
     readonly terminal: number | null;
     readonly equipo_fijo: boolean | null;
     readonly tabla_equipos: boolean | null;

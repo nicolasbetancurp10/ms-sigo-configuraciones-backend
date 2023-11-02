@@ -8,6 +8,8 @@ export interface IEditEquipos extends IAtributosAdicionales {
     segmento_actual?: number;
     nuevo_segmento?: number;
     retry?: boolean;
+    scheduler?: boolean;
+    id_transaccion?: number;
 }
 
 export interface IAtributosAdicionales {

@@ -43,4 +43,6 @@ export interface iEquiposFijos {
     id_segmento?: string;
     retry?: boolean;
     especializacion?: number;
+    scheduler?: boolean;
+    id_transaccion?: number;
 }

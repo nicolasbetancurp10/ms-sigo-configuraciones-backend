@@ -1,5 +1,5 @@
 export interface ITransaccion {
-    equipo: string | null;
+    equipo: string | null | undefined;
     terminal: number | null;
     equipo_fijo: boolean | null;
     tabla_equipos: boolean | null;

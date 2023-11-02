@@ -1,6 +1,6 @@
 export interface IErroresReplica {
     id_transaccion: number | null;
-    equipo: string | null;
+    equipo?: string | null;
     terminal: number | null;
     empleado: string | null;
     tabla: string | null;

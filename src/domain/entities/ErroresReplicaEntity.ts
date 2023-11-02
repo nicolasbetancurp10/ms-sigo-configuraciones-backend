@@ -2,7 +2,7 @@ import { IErroresReplica } from '@domain/interfaces';
 
 export class ErorresReplicaEntity {
     readonly id_transaccion: number | null;
-    readonly equipo: string | null;
+    readonly equipo: string | null | undefined;
     readonly terminal: number | null;
     readonly empleado: string | null;
     readonly tabla: string | null;

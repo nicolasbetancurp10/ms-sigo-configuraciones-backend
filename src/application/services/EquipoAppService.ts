@@ -74,7 +74,7 @@ export class EquipoService {
             if (data.aliado) {
                 if (!data.id_segmento) return Result.notOk('El id_segmento es obligatorio cuando es droop aliado');
                 const response = await this.aliadoApiClient.relateAliado(data, false);
-                if (response.isError === true) {
+                if (response.isError === true || (typeof response === 'string' && response.includes('Error'))) {
                     let idAuditoriaTransaction = data.id_transaccion ? data.id_transaccion : null;
                     if (!data.scheduler) {
                         const transaccion = TransaccionEntity.create({
@@ -88,8 +88,8 @@ export class EquipoService {
                             response: 'Fallo al asociar en aliados.',
                             tiempo_respuesta: null,
                             usuario: null,
-                            origen_app: 'ms-equipos-parametrizacion',
-                            accion: 'ASOCIAR PUNTO DROOP ALIADOS',
+                            origen_app: 'ms-sigo-configuraciones-backend',
+                            accion: 'ASOCIAR EQUIPO DROOP ALIADOS',
                         });
                         idAuditoriaTransaction = await this.auditoriaRepository.updateEquipo(transaccion);
                         if (idAuditoriaTransaction) {
@@ -115,7 +115,7 @@ export class EquipoService {
         if (data.aliado) {
             if (!data.id_segmento) return Result.notOk('El id_segmento es obligatorio cuando es droop aliado');
             const response = await this.aliadoApiClient.relateAliado(data, false);
-            if (response.isError === true) {
+            if (response.isError === true || (typeof response === 'string' && response.includes('Error'))) {
                 let idAuditoriaTransaction = data.id_transaccion ? data.id_transaccion : null;
                 if (!data.scheduler) {
                     const transaccion = TransaccionEntity.create({
@@ -129,8 +129,8 @@ export class EquipoService {
                         response: 'Fallo al asociar en aliados.',
                         tiempo_respuesta: null,
                         usuario: null,
-                        origen_app: 'ms-equipos-parametrizacion',
-                        accion: 'ASOCIAR PUNTO DROOP ALIADOS',
+                        origen_app: 'ms-sigo-configuraciones-backend',
+                        accion: 'ASOCIAR EQUIPO DROOP ALIADOS',
                     });
                     idAuditoriaTransaction = await this.auditoriaRepository.updateEquipo(transaccion);
                     if (idAuditoriaTransaction) {
@@ -159,13 +159,7 @@ export class EquipoService {
         let responseUpdateAsociacion = null;
         if (data.retry) {
             if (data.nuevo_segmento && data.segmento_actual) {
-                return this.editAsociacion(
-                    data.codigo_equipo,
-                    data.terminal,
-                    data.segmento_actual,
-                    data.nuevo_segmento,
-                    data.retry,
-                );
+                return this.editAsociacion(data);
             }
         }
 
@@ -201,7 +195,7 @@ export class EquipoService {
             data.dane_departamento ||
             data.subzona ||
             data.nombre ||
-            data.horario_detallado || 
+            data.horario_detallado ||
             data.especializacion === null ||
             data.especializacion
         ) {
@@ -214,11 +208,7 @@ export class EquipoService {
 
         if (data.segmento_actual && data.nuevo_segmento) {
             responseUpdateAsociacion = await this.editAsociacion(
-                data.codigo_equipo,
-                data.terminal,
-                data.segmento_actual,
-                data.nuevo_segmento,
-                data.retry,
+                data
             );
             console.log('responseUpdateA: ', responseUpdateAsociacion);
             return responseUpdateAsociacion;
@@ -229,32 +219,174 @@ export class EquipoService {
         return Result.notOk(responseUpdate);
     }
 
-    async editAsociacion(
-        codigo_equipo: string,
-        terminal: number,
-        segmento_actual: number,
-        nuevo_segmento: number,
-        retry?: boolean,
-    ): Promise<any> {
+    async editAsociacion(data: IEditEquipos): Promise<any> {
         try {
             const reasociacion = await this.aliadoApiClient.editAsociacion(
-                `${codigo_equipo}-${terminal}`,
-                segmento_actual,
-                nuevo_segmento,
+                `${data.codigo_equipo}-${data.terminal}`,
+                data.segmento_actual,
+                data.nuevo_segmento,
             );
             if (reasociacion.isError) {
+                let idAuditoriaTransaction = data.id_transaccion ? data.id_transaccion : null;
+                if (!data.scheduler) {
+                    const transaccion = TransaccionEntity.create({
+                        equipo: data.codigo_equipo,
+                        terminal: data.terminal,
+                        equipo_fijo: null,
+                        tabla_equipos: true,
+                        tabla_gtequipos: null,
+                        coleccion_widgetdroop: null,
+                        payload: JSON.stringify(data),
+                        response: 'Fallo al asociar en aliados.',
+                        tiempo_respuesta: null,
+                        usuario: null,
+                        origen_app: 'ms-sigo-configuraciones-backend',
+                        accion: 'EDITAR ASOCIACION EQUIPO DROOP ALIADOS',
+                    });
+                    idAuditoriaTransaction = await this.auditoriaRepository.updateEquipo(transaccion);
+                    if (idAuditoriaTransaction) {
+                        const erroresEntity = ErorresReplicaEntity.create({
+                            id_transaccion: idAuditoriaTransaction,
+                            equipo: data.codigo_equipo,
+                            terminal: data.terminal,
+                            empleado: data.usuario_equipo,
+                            tabla: 'Dominio aliados',
+                            repositorio: 'aliados',
+                            query: JSON.stringify(data),
+                            error: reasociacion,
+                        });
+                        this.auditoriaRepository.insertErrorReplica(erroresEntity);
+                    }
+                }
                 return Result.notOk('Error en la modificación de asociación del equipo, solicitar soporte.');
             }
-            if (!reasociacion) {
-                if (retry) {
-                    return Result.notOkAliado(`Error en la modificación del equipo ${codigo_equipo}-${terminal} en el servicio de asociación. Reintentar.`);
+            if (typeof reasociacion === 'string' && reasociacion.includes('Error')) {
+                if (data.retry) {
+                    return Result.notOkAliado(`Error en la modificación del equipo ${data.codigo_equipo}-${data.terminal} en el servicio de asociación. Reintentar.`);
+                }
+                let idAuditoriaTransaction = data.id_transaccion ? data.id_transaccion : null;
+                if (!data.scheduler) {
+                    const transaccion = TransaccionEntity.create({
+                        equipo: data.codigo_equipo,
+                        terminal: data.terminal,
+                        equipo_fijo: null,
+                        tabla_equipos: true,
+                        tabla_gtequipos: null,
+                        coleccion_widgetdroop: null,
+                        payload: JSON.stringify(data),
+                        response: 'Fallo al asociar en aliados.',
+                        tiempo_respuesta: null,
+                        usuario: null,
+                        origen_app: 'ms-sigo-configuraciones-backend',
+                        accion: 'EDITAR ASOCIACION EQUIPO DROOP ALIADOS',
+                    });
+                    idAuditoriaTransaction = await this.auditoriaRepository.updateEquipo(transaccion);
+                    if (idAuditoriaTransaction) {
+                        const erroresEntity = ErorresReplicaEntity.create({
+                            id_transaccion: idAuditoriaTransaction,
+                            equipo: data.codigo_equipo,
+                            terminal: data.terminal,
+                            empleado: data.usuario_equipo,
+                            tabla: 'Dominio aliados',
+                            repositorio: 'aliados',
+                            query: JSON.stringify(data),
+                            error: reasociacion,
+                        });
+                        this.auditoriaRepository.insertErrorReplica(erroresEntity);
+                    }
                 }
                 return Result.notOkAliado('El servicio para la modificación de la asociación se encuentra caído.');
             }
-            if (retry) return Result.ok('Asociación modificada con éxito.');
+            if (data.retry) return Result.ok('Asociación modificada con éxito.');
             return Result.ok('Equipo modificado con éxito.');
         } catch {
-            return Result.notOkAliado(`Error en la modificación del equipo ${codigo_equipo}-${terminal} en el servicio de asociación. Reintentar.`);
+            return Result.notOkAliado(`Error en la modificación del equipo ${data.codigo_equipo}-${data.terminal} en el servicio de asociación. Reintentar.`);
+        }
+    }
+
+    async editAsociacionMovil(data: EquipoMovilAliado): Promise<any> {
+        try {
+            const reasociacion = await this.aliadoApiClient.editAsociacion(
+                `${data.codigo_equipo}-${data.terminal}`,
+                data.id_segmento_antes,
+                data.id_segmento,
+            );
+            if (reasociacion.isError) {
+                let idAuditoriaTransaction = data.id_transaccion ? data.id_transaccion : null;
+                if (!data.scheduler) {
+                    const transaccion = TransaccionEntity.create({
+                        equipo: data.codigo_equipo,
+                        terminal: data.terminal,
+                        equipo_fijo: null,
+                        tabla_equipos: true,
+                        tabla_gtequipos: null,
+                        coleccion_widgetdroop: null,
+                        payload: JSON.stringify(data),
+                        response: 'Fallo al asociar en aliados.',
+                        tiempo_respuesta: null,
+                        usuario: null,
+                        origen_app: 'ms-sigo-configuraciones-backend',
+                        accion: 'EDITAR ASOCIACION EQUIPO MOVIL ALIADOS',
+                    });
+                    idAuditoriaTransaction = await this.auditoriaRepository.updateEquipo(transaccion);
+                    if (idAuditoriaTransaction) {
+                        const erroresEntity = ErorresReplicaEntity.create({
+                            id_transaccion: idAuditoriaTransaction,
+                            equipo: data.codigo_equipo,
+                            terminal: data.terminal,
+                            empleado: data.usuario,
+                            tabla: 'Dominio aliados',
+                            repositorio: 'aliados',
+                            query: JSON.stringify(data),
+                            error: reasociacion,
+                        });
+                        this.auditoriaRepository.insertErrorReplica(erroresEntity);
+                    }
+                }
+                return Result.notOk('Error en la modificación de asociación del equipo, solicitar soporte.');
+            }
+            if (!reasociacion) {
+                if (data.retry) {
+                    return Result.notOkAliado(`Error en la modificación del equipo ${data.codigo_equipo}-${data.terminal} en el servicio de asociación. Reintentar.`);
+                }
+                let idAuditoriaTransaction = data.id_transaccion ? data.id_transaccion : null;
+                if (!data.scheduler) {
+                    const transaccion = TransaccionEntity.create({
+                        equipo: data.codigo_equipo,
+                        terminal: data.terminal,
+                        equipo_fijo: null,
+                        tabla_equipos: true,
+                        tabla_gtequipos: null,
+                        coleccion_widgetdroop: null,
+                        payload: JSON.stringify(data),
+                        response: 'Fallo al asociar en aliados.',
+                        tiempo_respuesta: null,
+                        usuario: null,
+                        origen_app: 'ms-sigo-configuraciones-backend',
+                        accion: 'EDITAR ASOCIACION EQUIPO MOVIL ALIADOS',
+                    });
+                    idAuditoriaTransaction = await this.auditoriaRepository.updateEquipo(transaccion);
+                    if (idAuditoriaTransaction) {
+                        const erroresEntity = ErorresReplicaEntity.create({
+                            id_transaccion: idAuditoriaTransaction,
+                            equipo: data.codigo_equipo,
+                            terminal: data.terminal,
+                            empleado: data.usuario,
+                            tabla: 'Dominio aliados',
+                            repositorio: 'aliados',
+                            query: JSON.stringify(data),
+                            error: reasociacion,
+                        });
+                        this.auditoriaRepository.insertErrorReplica(erroresEntity);
+                    }
+                }
+                return Result.notOkAliado('El servicio para la modificación de la asociación se encuentra caído.');
+            }
+            if (data.retry) return Result.ok('Asociación modificada con éxito.');
+            return Result.ok('Equipo modificado con éxito.');
+        } catch {
+
+            return Result.notOkAliado(`Error en la modificación del equipo ${data.codigo_equipo}-${data.terminal} en el servicio de asociación. Reintentar.`);
         }
     }
 
@@ -268,7 +400,7 @@ export class EquipoService {
                 try {
                     if (!data.id_segmento) return Result.notOk('El id_segmento es obligatorio cuando es movil aliado');
                     const response = await this.aliadoApiClient.relateAliado(remodel(data), true);
-                    if (response.isError === true) {
+                    if (response.isError === true || (typeof response === 'string' && response.includes('Error'))) {
                         let idAuditoriaTransaction = data.id_transaccion ? data.id_transaccion : null;
                         if (!data.scheduler) {
                             const transaccion = TransaccionEntity.create({
@@ -282,7 +414,7 @@ export class EquipoService {
                                 response: 'Fallo al asociar en aliados.',
                                 tiempo_respuesta: null,
                                 usuario: null,
-                                origen_app: 'ms-equipos-parametrizacion',
+                                origen_app: 'ms-sigo-configuraciones-backend',
                                 accion: 'ASOCIAR EQUIPO MOVIL ALIADOS',
                             });
                             idAuditoriaTransaction = await this.auditoriaRepository.updateEquipo(transaccion);
@@ -302,6 +434,7 @@ export class EquipoService {
                         }
                         return Result.notOk('Error en la asociacion del equipo, solicitar soporte');
                     }
+                    return Result.ok('Equipo creado con éxito.')
                 } catch (error) {
                     return Result.notOkAliado('Error en la asociacion del equipo, reintentar');
                 }
@@ -311,7 +444,7 @@ export class EquipoService {
             try {
                 if (!data.id_segmento) return Result.notOk('El id_segmento es obligatorio cuando es movil aliado');
                 const response = await this.aliadoApiClient.relateAliado(remodel(data), true);
-                if (response.isError === true) {
+                if (response.isError === true || (typeof response === 'string' && response.includes('Error'))) {
                     let idAuditoriaTransaction = data.id_transaccion ? data.id_transaccion : null;
                     if (!data.scheduler) {
                         const transaccion = TransaccionEntity.create({
@@ -325,7 +458,7 @@ export class EquipoService {
                             response: 'Fallo al asociar en aliados.',
                             tiempo_respuesta: null,
                             usuario: null,
-                            origen_app: 'ms-equipos-parametrizacion',
+                            origen_app: 'ms-sigo-configuraciones-backend',
                             accion: 'ASOCIAR EQUIPO MOVIL ALIADOS',
                         });
                         idAuditoriaTransaction = await this.auditoriaRepository.updateEquipo(transaccion);
@@ -362,7 +495,40 @@ export class EquipoService {
         }
         if (data.id_asociado) {
             const equiposResponse = await this.equiposApi.modifyEquipoRonderoAsociacion(ronderoEntity);
-            if (!equiposResponse) return Result.notOk('Error en la actulizacion de rondero por servicio caido ');
+            if (!equiposResponse) {
+                let idAuditoriaTransaction = data.id_transaccion ? data.id_transaccion : null;
+                if (!data.scheduler) {
+                    const transaccion = TransaccionEntity.create({
+                        equipo: data.codigo_equipo,
+                        terminal: data.terminal,
+                        equipo_fijo: null,
+                        tabla_equipos: true,
+                        tabla_gtequipos: null,
+                        coleccion_widgetdroop: null,
+                        payload: JSON.stringify(data),
+                        response: 'Fallo al asociar rondero.',
+                        tiempo_respuesta: null,
+                        usuario: null,
+                        origen_app: 'ms-sigo-configuraciones-backend',
+                        accion: 'EDITAR ASOCIACION',
+                    });
+                    idAuditoriaTransaction = await this.auditoriaRepository.updateEquipo(transaccion);
+                    if (idAuditoriaTransaction) {
+                        const erroresEntity = ErorresReplicaEntity.create({
+                            id_transaccion: idAuditoriaTransaction,
+                            equipo: data.codigo_equipo,
+                            terminal: data.terminal,
+                            empleado: data.usuario,
+                            tabla: 'asociacion_equipos',
+                            repositorio: 'asociacion_equipos_repository',
+                            query: JSON.stringify(data),
+                            error: 'Error en la actulizacion de rondero por servicio caido ',
+                        });
+                        this.auditoriaRepository.insertErrorReplica(erroresEntity);
+                    }
+                }
+                return Result.notOk('Error en la actulizacion de rondero por servicio caido ');
+            }
             if (equiposResponse.isError === true) return Result.notOk(equiposResponse.data);
         }
         return Result.ok('Equipo modificado con exito');
@@ -371,18 +537,12 @@ export class EquipoService {
     async editEquipoAliadoMovil(data: EquipoMovilAliado): Promise<Response<string | null | errorsResponse[]>> {
         if (data.retry) {
             if (data.id_segmento && data.id_segmento_antes) {
-                const equiposResponse = await this.editAsociacion(
-                    data.codigo_equipo,
-                    data.terminal,
-                    data.id_segmento_antes,
-                    data.id_segmento,
-                );
+                const equiposResponse = await this.editAsociacionMovil(data);
                 return equiposResponse;
             }
         }
         const ronderoEntity = EquiposRonderosEntity.create(data);
         if (data.atributos) {
-            console.log(ronderoEntity);
             const equiposResponse = await this.equiposApi.modifyEquipoRondero(ronderoEntity);
             if (!equiposResponse) return Result.notOk('Error en la actualización del equipo por servicio caído.');
             if (equiposResponse.isError === true) {
@@ -392,12 +552,7 @@ export class EquipoService {
 
         }
         if (data.id_segmento && data.id_segmento_antes) {
-            const equiposResponse = await this.editAsociacion(
-                data.codigo_equipo,
-                data.terminal,
-                data.id_segmento_antes,
-                data.id_segmento,
-            );
+            const equiposResponse = await this.editAsociacionMovil(data);
             if (!equiposResponse)
                 return Result.notOkAliado('Error en la modificación de asociación del equipo, reintentar');
             if (equiposResponse.isError === true) return equiposResponse;
@@ -459,13 +614,45 @@ export class EquipoService {
         const asociacionResponse = await this.equiposApi.asociateEquipo(asociarObject);
         if (asociacionResponse?.includes('correctamente'))
             return Result.ok({ message: asociacionResponse, retry: false });
-        if (!asociacionResponse)
+        if (!asociacionResponse) {
+            let idAuditoriaTransaction = data.id_transaccion ? data.id_transaccion : null;
+            if (!data.scheduler) {
+                const transaccion = TransaccionEntity.create({
+                    equipo: data.codigo_equipo,
+                    terminal: data.terminal,
+                    equipo_fijo: null,
+                    tabla_equipos: true,
+                    tabla_gtequipos: null,
+                    coleccion_widgetdroop: null,
+                    payload: JSON.stringify(data),
+                    response: 'Fallo al asociar rondero.',
+                    tiempo_respuesta: null,
+                    usuario: null,
+                    origen_app: 'ms-sigo-configuraciones-backend',
+                    accion: 'ASOCIAR',
+                });
+                idAuditoriaTransaction = await this.auditoriaRepository.updateEquipo(transaccion);
+                if (idAuditoriaTransaction) {
+                    const erroresEntity = ErorresReplicaEntity.create({
+                        id_transaccion: idAuditoriaTransaction,
+                        equipo: data.codigo_equipo,
+                        terminal: data.terminal,
+                        empleado: data.usuario,
+                        tabla: 'asociacion_equipos',
+                        repositorio: 'asociacion_equipos_repository',
+                        query: JSON.stringify(data),
+                        error: 'Error en la actulizacion de rondero por servicio caido ',
+                    });
+                    this.auditoriaRepository.insertErrorReplica(erroresEntity);
+                }
+            }
             return Result.notOk([
                 {
                     cause: 'Error en la asociación del equipo, servicio caído, reintentar',
                     retry: true,
                 },
             ]);
+        }
         if (asociacionResponse.includes('ya tiene una asociacion'))
             return Result.notOk([
                 {
@@ -474,6 +661,37 @@ export class EquipoService {
                     retry: false,
                 },
             ]);
+            let idAuditoriaTransaction = data.id_transaccion ? data.id_transaccion : null;
+            if (!data.scheduler) {
+                const transaccion = TransaccionEntity.create({
+                    equipo: data.codigo_equipo,
+                    terminal: data.terminal,
+                    equipo_fijo: null,
+                    tabla_equipos: true,
+                    tabla_gtequipos: null,
+                    coleccion_widgetdroop: null,
+                    payload: JSON.stringify(data),
+                    response: 'Fallo al asociar rondero.',
+                    tiempo_respuesta: null,
+                    usuario: null,
+                    origen_app: 'ms-sigo-configuraciones-backend',
+                    accion: 'ASOCIAR',
+                });
+                idAuditoriaTransaction = await this.auditoriaRepository.updateEquipo(transaccion);
+                if (idAuditoriaTransaction) {
+                    const erroresEntity = ErorresReplicaEntity.create({
+                        id_transaccion: idAuditoriaTransaction,
+                        equipo: data.codigo_equipo,
+                        terminal: data.terminal,
+                        empleado: data.usuario,
+                        tabla: 'asociacion_equipos',
+                        repositorio: 'asociacion_equipos_repository',
+                        query: JSON.stringify(data),
+                        error: 'Error en la actulizacion de rondero por servicio caido ',
+                    });
+                    this.auditoriaRepository.insertErrorReplica(erroresEntity);
+                }
+            }
         return Result.notOk([
             {
                 cause: 'Error en la asociación del equipo, solicitar soporte',
@@ -509,3 +727,4 @@ export class EquipoService {
         return Result.ok(`Estado actualizado exitosamente del equipo ${data.asociado}`);
     }
 }
+

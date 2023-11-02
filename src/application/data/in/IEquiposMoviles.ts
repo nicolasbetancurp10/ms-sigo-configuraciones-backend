@@ -11,4 +11,6 @@ export interface IEquipoMovil {
     retry?: boolean;
     id_segmento?: string;
     especializacion?: number;
+    scheduler?: boolean;
+    id_transaccion?: number;
 }

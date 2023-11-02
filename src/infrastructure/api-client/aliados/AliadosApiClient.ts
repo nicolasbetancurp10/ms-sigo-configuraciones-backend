@@ -21,7 +21,7 @@ export class AliadosApiClient {
         }
     }
 
-    async relateAliado(data: iEquiposFijos | IEquipoMovilRemodel, movil: boolean): Promise<any> {
+    async relateAliado(data: iEquiposFijos | IEquipoMovilRemodel, movil: boolean): Promise<any | string> {
         const body = {
             id_segmentos: data.id_segmento,
             codigo_equipo: data.codigo_droop,
@@ -39,11 +39,11 @@ export class AliadosApiClient {
             });
             return response;
         } catch (e) {
-            throw new Error(`Error en el consumo a Api de asociar equipo aliado ${e}`);
+             return `Error en el consumo a Api de asociar equipo aliado ${e}`;
         }
     }
 
-    async editAsociacion(codigo_equipo: string, segmento_actual: number, nuevo_segmento: number): Promise<any> {
+    async editAsociacion(codigo_equipo: string, segmento_actual?: number, nuevo_segmento?: number): Promise<any> {
         const body = {
             id_equipo : codigo_equipo,
             id_segmentos_asociado : segmento_actual,
@@ -58,7 +58,7 @@ export class AliadosApiClient {
             });
             return response;
         } catch (e) {
-            throw new Error(`Error en el consumo a API para el cambio de asociación de equipo ${e}`);
+            return `Error en el consumo a API para el cambio de asociación de equipo ${e}`;
         }
     }
 }

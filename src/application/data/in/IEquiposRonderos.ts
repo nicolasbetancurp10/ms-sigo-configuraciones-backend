@@ -6,4 +6,6 @@ export interface IEquiposRonderos {
     usuario: string;
     activo: boolean;
     especializacion?: number;
+    scheduler?: boolean;
+    id_transaccion?: number;
 }

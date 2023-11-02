@@ -10,4 +10,6 @@ export const equipoRonderoSchema = Joi.object<IEquiposRonderos>({
     asociado: Joi.string().required().messages(messages('asociado')),
     activo: Joi.boolean().required().messages(messages('activo')),
     especializacion: Joi.number().optional().messages(messages('especializacion')),
+    scheduler: Joi.boolean().optional().messages(messages('scheduler')),
+    id_transaccion: Joi.number().integer().optional().messages(messages('id_transaccion'))
 });
