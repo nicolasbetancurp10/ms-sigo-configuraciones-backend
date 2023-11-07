@@ -200,7 +200,6 @@ export class EquipoService {
             data.especializacion
         ) {
             const equipos = EquipoEditEntity.create(data);
-            console.log('equipos: ', equipos);
             !equipos.horario_detallado ? delete equipos.horario_detallado : equipos.horario_detallado;
             responseUpdate = await this.equiposApi.modifyEquipo(equipos);
             if (!responseUpdate) return Result.notOk('El servicio de modificar se encuentra caído');

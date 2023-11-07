@@ -18,7 +18,6 @@ export class EquiposApiClient {
                 resolveBodyOnly: true,
                 json: data,
             });
-            console.log(response);
             return response;
         } catch (e) {
             console.error(`No se pudo obtener conectar al servicio de equipos`, e);
@@ -80,7 +79,6 @@ export class EquiposApiClient {
             codigos_equipos,
             activo,
         };
-        console.log(body);
         try {
             const response = await got.put<ResponseDataActivate>({
                 url: `${URL_EQUIPOS}equipo/activo`,
@@ -88,7 +86,6 @@ export class EquiposApiClient {
                 resolveBodyOnly: true,
                 json: body,
             });
-            console.log(response);
             return response.isError;
         } catch (e) {
             console.error(`No se pudo obtener conectar al servicio de modificar`, e);

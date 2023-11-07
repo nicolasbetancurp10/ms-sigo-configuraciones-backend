@@ -18,21 +18,21 @@ export class EquipoEditEntity {
 
     atributosAdicionales(atributos: IAtributosAdicionales, horario_detallado: boolean): AtributosAdicionales[] {
         const atributos_adicionales: AtributosAdicionales[] | null = [];
-        if (atributos.alto)
+        if (atributos.alto !== undefined)
             atributos_adicionales.push({
                 id_atributo: 8,
                 nombre_campo: 'alto',
                 valor: String(atributos.alto),
                 tipo_validacion: 'numerico',
             });
-        if (atributos.ancho)
+        if (atributos.ancho !== undefined)
             atributos_adicionales.push({
                 id_atributo: 9,
                 nombre_campo: 'ancho',
                 valor: String(atributos.ancho),
                 tipo_validacion: 'numerico',
             });
-        if (atributos.largo)
+        if (atributos.largo !== undefined)
             atributos_adicionales.push({
                 id_atributo: 10,
                 nombre_campo: 'largo',
