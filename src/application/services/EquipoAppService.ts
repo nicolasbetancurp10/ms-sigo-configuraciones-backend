@@ -52,7 +52,6 @@ export class EquipoService {
 
     async codigoEquipoExisting(data: IEquipoExisting): Promise<Response<boolean | null>> {
         const GtResponse = await this.GtRepository.existingEquipo(data);
-        console.log('Response: ', GtResponse);
         return Result.okBoolean(GtResponse);
     }
 
