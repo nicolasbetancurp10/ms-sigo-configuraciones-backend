@@ -4,6 +4,7 @@ import {
     EquipoMovilAliado,
     EquipoRondero,
     IEditEquipos,
+    IEquipoExisting,
     IEquipoMovil,
     IEquipoSugerido,
     IEquiposEstado,
@@ -11,11 +12,17 @@ import {
     iEquiposFijos,
 } from '@application/data/in';
 import { DEPENDENCY_CONTAINER, TYPES } from '@configuration';
-import { AuditoriaRepository, EquipoRepository } from '@domain/repository';
+import { AuditoriaRepository, EquipoRepository, GtEquiposRepository } from '@domain/repository';
 import { filterRange, findFirstCodigoEquipo } from '@domain/services';
 import { GeoApiClient } from '@infrastructure/api-geo/equipos-parametrizacion';
 import { EquiposApiClient } from '@infrastructure/api-Equipos/equipos-parametrizacion';
-import { EquipoEditEntity, EquipoFijoEntity, EquipoRonderoEntity, ErorresReplicaEntity, TransaccionEntity } from '@domain/entities';
+import {
+    EquipoEditEntity,
+    EquipoFijoEntity,
+    EquipoRonderoEntity,
+    ErorresReplicaEntity,
+    TransaccionEntity,
+} from '@domain/entities';
 import { EquipoMovilEntity } from '@domain/entities/EquipoMovilEntity';
 import { EquiposConsultaApiClient } from '@infrastructure/api-client';
 import { errorsResponse } from '@application/data/out/IEquiposMoviles';
@@ -26,6 +33,7 @@ import { remodel } from '@application/util/remodelEquipomovil';
 @injectable()
 export class EquipoService {
     private equipoRepository = DEPENDENCY_CONTAINER.get<EquipoRepository>(TYPES.EquiposRepository);
+    private GtRepository = DEPENDENCY_CONTAINER.get<GtEquiposRepository>(TYPES.GtRepository);
     private geo = DEPENDENCY_CONTAINER.get(GeoApiClient);
     private equiposApi = DEPENDENCY_CONTAINER.get(EquiposApiClient);
     private consultaEquiposApiClient = DEPENDENCY_CONTAINER.get(EquiposConsultaApiClient);
@@ -40,6 +48,12 @@ export class EquipoService {
         const codigoEquipoSuggested = findFirstCodigoEquipo(equiposInRange, data.fin, data.inicio);
         if (!codigoEquipoSuggested) return Result.ok(0);
         return Result.ok(+codigoEquipoSuggested);
+    }
+
+    async codigoEquipoExisting(data: IEquipoExisting): Promise<Response<boolean | null>> {
+        const GtResponse = await this.GtRepository.existingEquipo(data);
+        console.log('Response: ', GtResponse);
+        return Result.okBoolean(GtResponse);
     }
 
     async dataErrors(data: IEquipoSugerido) {
@@ -206,9 +220,7 @@ export class EquipoService {
         }
 
         if (data.segmento_actual && data.nuevo_segmento) {
-            responseUpdateAsociacion = await this.editAsociacion(
-                data
-            );
+            responseUpdateAsociacion = await this.editAsociacion(data);
             console.log('responseUpdateA: ', responseUpdateAsociacion);
             return responseUpdateAsociacion;
         }
@@ -261,7 +273,9 @@ export class EquipoService {
             }
             if (typeof reasociacion === 'string' && reasociacion.includes('Error')) {
                 if (data.retry) {
-                    return Result.notOkAliado(`Error en la modificación del equipo ${data.codigo_equipo}-${data.terminal} en el servicio de asociación. Reintentar.`);
+                    return Result.notOkAliado(
+                        `Error en la modificación del equipo ${data.codigo_equipo}-${data.terminal} en el servicio de asociación. Reintentar.`,
+                    );
                 }
                 let idAuditoriaTransaction = data.id_transaccion ? data.id_transaccion : null;
                 if (!data.scheduler) {
@@ -299,7 +313,9 @@ export class EquipoService {
             if (data.retry) return Result.ok('Asociación modificada con éxito.');
             return Result.ok('Equipo modificado con éxito.');
         } catch {
-            return Result.notOkAliado(`Error en la modificación del equipo ${data.codigo_equipo}-${data.terminal} en el servicio de asociación. Reintentar.`);
+            return Result.notOkAliado(
+                `Error en la modificación del equipo ${data.codigo_equipo}-${data.terminal} en el servicio de asociación. Reintentar.`,
+            );
         }
     }
 
@@ -346,7 +362,9 @@ export class EquipoService {
             }
             if (!reasociacion) {
                 if (data.retry) {
-                    return Result.notOkAliado(`Error en la modificación del equipo ${data.codigo_equipo}-${data.terminal} en el servicio de asociación. Reintentar.`);
+                    return Result.notOkAliado(
+                        `Error en la modificación del equipo ${data.codigo_equipo}-${data.terminal} en el servicio de asociación. Reintentar.`,
+                    );
                 }
                 let idAuditoriaTransaction = data.id_transaccion ? data.id_transaccion : null;
                 if (!data.scheduler) {
@@ -384,8 +402,9 @@ export class EquipoService {
             if (data.retry) return Result.ok('Asociación modificada con éxito.');
             return Result.ok('Equipo modificado con éxito.');
         } catch {
-
-            return Result.notOkAliado(`Error en la modificación del equipo ${data.codigo_equipo}-${data.terminal} en el servicio de asociación. Reintentar.`);
+            return Result.notOkAliado(
+                `Error en la modificación del equipo ${data.codigo_equipo}-${data.terminal} en el servicio de asociación. Reintentar.`,
+            );
         }
     }
 
@@ -433,7 +452,7 @@ export class EquipoService {
                         }
                         return Result.notOk('Error en la asociacion del equipo, solicitar soporte');
                     }
-                    return Result.ok('Equipo creado con éxito.')
+                    return Result.ok('Equipo creado con éxito.');
                 } catch (error) {
                     return Result.notOkAliado('Error en la asociacion del equipo, reintentar');
                 }
@@ -545,10 +564,10 @@ export class EquipoService {
             const equiposResponse = await this.equiposApi.modifyEquipoRondero(ronderoEntity);
             if (!equiposResponse) return Result.notOk('Error en la actualización del equipo por servicio caído.');
             if (equiposResponse.isError === true) {
-                if (equiposResponse.data[0].cause === 'El nombre del equipo no puede ser vacío.') return Result.notOk(equiposResponse.data[0].cause);
+                if (equiposResponse.data[0].cause === 'El nombre del equipo no puede ser vacío.')
+                    return Result.notOk(equiposResponse.data[0].cause);
                 return Result.notOk('Error en la modificación de asociación del equipo, solicitar soporte.');
             }
-
         }
         if (data.id_segmento && data.id_segmento_antes) {
             const equiposResponse = await this.editAsociacionMovil(data);
@@ -660,37 +679,37 @@ export class EquipoService {
                     retry: false,
                 },
             ]);
-            let idAuditoriaTransaction = data.id_transaccion ? data.id_transaccion : null;
-            if (!data.scheduler) {
-                const transaccion = TransaccionEntity.create({
+        let idAuditoriaTransaction = data.id_transaccion ? data.id_transaccion : null;
+        if (!data.scheduler) {
+            const transaccion = TransaccionEntity.create({
+                equipo: data.codigo_equipo,
+                terminal: data.terminal,
+                equipo_fijo: null,
+                tabla_equipos: true,
+                tabla_gtequipos: null,
+                coleccion_widgetdroop: null,
+                payload: JSON.stringify(data),
+                response: 'Fallo al asociar rondero.',
+                tiempo_respuesta: null,
+                usuario: null,
+                origen_app: 'ms-sigo-configuraciones-backend',
+                accion: 'ASOCIAR',
+            });
+            idAuditoriaTransaction = await this.auditoriaRepository.updateEquipo(transaccion);
+            if (idAuditoriaTransaction) {
+                const erroresEntity = ErorresReplicaEntity.create({
+                    id_transaccion: idAuditoriaTransaction,
                     equipo: data.codigo_equipo,
                     terminal: data.terminal,
-                    equipo_fijo: null,
-                    tabla_equipos: true,
-                    tabla_gtequipos: null,
-                    coleccion_widgetdroop: null,
-                    payload: JSON.stringify(data),
-                    response: 'Fallo al asociar rondero.',
-                    tiempo_respuesta: null,
-                    usuario: null,
-                    origen_app: 'ms-sigo-configuraciones-backend',
-                    accion: 'ASOCIAR',
+                    empleado: data.usuario,
+                    tabla: 'asociacion_equipos',
+                    repositorio: 'asociacion_equipos_repository',
+                    query: JSON.stringify(data),
+                    error: 'Error en la actulizacion de rondero por servicio caido ',
                 });
-                idAuditoriaTransaction = await this.auditoriaRepository.updateEquipo(transaccion);
-                if (idAuditoriaTransaction) {
-                    const erroresEntity = ErorresReplicaEntity.create({
-                        id_transaccion: idAuditoriaTransaction,
-                        equipo: data.codigo_equipo,
-                        terminal: data.terminal,
-                        empleado: data.usuario,
-                        tabla: 'asociacion_equipos',
-                        repositorio: 'asociacion_equipos_repository',
-                        query: JSON.stringify(data),
-                        error: 'Error en la actulizacion de rondero por servicio caido ',
-                    });
-                    this.auditoriaRepository.insertErrorReplica(erroresEntity);
-                }
+                this.auditoriaRepository.insertErrorReplica(erroresEntity);
             }
+        }
         return Result.notOk([
             {
                 cause: 'Error en la asociación del equipo, solicitar soporte',
@@ -726,4 +745,3 @@ export class EquipoService {
         return Result.ok(`Estado actualizado exitosamente del equipo ${data.asociado}`);
     }
 }
-

@@ -1,5 +1,5 @@
 import { FastifyInstance } from 'fastify';
-import { equipoSugeridoRoutter } from './EquipoSugeridoRoutter';
+import { equipoExistenteRoutter, equipoSugeridoRoutter } from './EquipoSugeridoRoutter';
 import { editEquipoFijo, equipoFijo, equipoMovil, equipoMovilAliado, equipoRondero } from './Equipos';
 import { equiposEstadoRoutter } from './EquiposEstado';
 import { equipoRonderoRoutter } from './EquipoRonderRoutter';
@@ -17,4 +17,5 @@ export const initRoutes = async (application: FastifyInstance): Promise<void> =>
     application.get('/segmentos', segmentosRouter);
     application.put('/equipoRondero', equipoRondero);
     application.put('/equipoMovil', equipoMovilAliado);
+    application.get('/equipo-existente', equipoExistenteRoutter);
 };
