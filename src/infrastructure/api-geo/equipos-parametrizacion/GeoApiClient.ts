@@ -24,7 +24,7 @@ export class GeoApiClient {
             if (response.response) return response;
         } catch (e) {
             console.error(`No se pudo obtener conectar al servicio de geo`, e);
-            throw new Error(`El equipo no pudo ser registrado`);
+            throw new Error(`Error en el servicio de GEO`);
         }
     }
 }

@@ -73,11 +73,17 @@ export class EquiposApiClient {
         }
     }
 
-    async changeStateEquipo(terminal: number, codigos_equipos: string[], activo: boolean): Promise<boolean | null> {
+    async changeStateEquipo(
+        terminal: number,
+        codigos_equipos: string[],
+        activo: boolean,
+        usuario: string,
+    ): Promise<boolean | null> {
         const body = {
             terminal,
             codigos_equipos,
             activo,
+            usuario,
         };
         try {
             const response = await got.put<ResponseDataActivate>({

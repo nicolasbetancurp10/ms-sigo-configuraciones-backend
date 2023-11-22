@@ -3,6 +3,7 @@ import { DEPENDENCY_CONTAINER, TYPES } from '@configuration';
 import { IDatabase, IMain } from 'pg-promise';
 import { GtEquiposRepository } from '@domain/repository';
 import { IEquipoExisting } from '@application/data/in';
+import { PostgresError } from '@domain/exceptions';
 
 @injectable()
 export class GtEquiposDAO implements GtEquiposRepository {
@@ -15,9 +16,9 @@ export class GtEquiposDAO implements GtEquiposRepository {
                 [entity.equipo, entity.terminal],
             );
             return response.exists;
-        } catch (error) {
-            console.error('Error en consulta gt', error);
-            return false;
+        } catch ({ code, name, message, stack }) {
+            console.error('Error en consulta gt', message);
+            throw new PostgresError(code as string, message as string);
         }
     }
 }

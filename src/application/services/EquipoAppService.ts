@@ -733,13 +733,23 @@ export class EquipoService {
             });
             codigosEquiposToChange.push(idAsociado);
             const codigosEquipos = codigosEquiposToChange.map((codigo) => codigo.split('-')[0]);
-            const activate = await this.equiposApi.changeStateEquipo(data.terminal, codigosEquipos, data.activo);
+            const activate = await this.equiposApi.changeStateEquipo(
+                data.terminal,
+                codigosEquipos,
+                data.activo,
+                data.usuario ?? '',
+            );
             if (activate) return Result.notOk(`Error cambiando el estado de los equipos en parametrizacion`);
             return Result.ok(
                 `Estado actualizado exitosamente del equipo ${data.asociado} y sus ${equipos.length} asociados`,
             );
         }
-        const activate = await this.equiposApi.changeStateEquipo(data.terminal, [data.asociado], data.activo);
+        const activate = await this.equiposApi.changeStateEquipo(
+            data.terminal,
+            [data.asociado],
+            data.activo,
+            data.usuario ?? '',
+        );
         if (activate) return Result.notOk(`Error cambiando el estado de los equipos en parametrizacion`);
         return Result.ok(`Estado actualizado exitosamente del equipo ${data.asociado}`);
     }
