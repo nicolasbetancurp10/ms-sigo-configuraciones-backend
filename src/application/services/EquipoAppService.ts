@@ -627,6 +627,7 @@ export class EquipoService {
             terminal: data.terminal,
             asociado: `${data.asociado}-${data.terminal}`,
             codigo_tipo_asociacion: 1,
+            usuario: data.usuario,
         };
         const asociacionResponse = await this.equiposApi.asociateEquipo(asociarObject);
         if (asociacionResponse?.includes('correctamente'))
