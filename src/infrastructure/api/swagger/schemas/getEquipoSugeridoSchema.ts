@@ -1,8 +1,8 @@
 export const getEquipoSugeridoSchema = {
     schema: {
         description:
-            'Endpoint para obtener un codigo sugerido para un nuevo equipo, con base a los codigos disponibles de la base de datos. El codigo se elige desde el codigo 1 al 999 y eligiendo el más bajo disponible',
-        tags: ['Paises'],
+            'Endpoint para obtener un codigo sugerido para un nuevo equipo con base a los codigos disponibles de la base de datos. El codigo se elige desde el codigo 1 al 999 y eligiendo el codigo disponible más bajo',
+        tags: ['obtener codigo sugerido'],
         params: {
             type: 'object',
             properties: {
@@ -19,7 +19,8 @@ export const getEquipoSugeridoSchema = {
                 properties: {
                     isError: { type: 'boolean', example: false },
                     data: {
-                        type: 'number', example: 115 
+                        type: 'number', example: 115,
+                        nullable: true
                     },
                     timestamp: { type: 'string', example: '2023-11-30T21:26:38.154Z' },
                     id: { type: 'string', example: '17f8e2cd702db9a0019fc543ebc7c2e2b5f051c1' },
@@ -31,7 +32,7 @@ export const getEquipoSugeridoSchema = {
                 properties: {
                     message: {
                         type: 'string',
-                        example: 'Route GET:/cm-maestros-territorios-ms/api/v1/paises/49 not found',
+                        example: 'Route GET:/ms-sigo-configuraciones/api/v1/equipo-sugerido/inicio/:inicio/fin/:fin/terminal/:terminal not found',
                     },
                     error: { type: 'string', example: 'Not Found' },
                     statusCode: { type: 'number', example: 404 },
