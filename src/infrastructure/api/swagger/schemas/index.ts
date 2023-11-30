@@ -1,3 +1,3 @@
-export * from './exampleGetSchema';
-export * from './examplePostSchema';
+export * from './putEquipoFijoSchema';
+export * from './postEquipoFijoSchema';
 export * from './getEquipoSugeridoSchema';
