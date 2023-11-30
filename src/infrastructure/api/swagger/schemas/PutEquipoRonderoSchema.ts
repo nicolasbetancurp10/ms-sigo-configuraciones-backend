@@ -10,14 +10,15 @@ export const PutEquipoRonderoSchema = {
                 usuario: { type: 'string', example: 'User' },
                 atributos: {
                     type: 'array',
-                    items: [
-                        {
+                    items: {
+                        type: 'object',
+                        properties: {
                             id_atributo: { type: 'number', example: 200 },
                             nombre_campo: { type: 'string', example: 'nombre' },
                             valor: { type: 'string', example: 'Rondero' },
                             tipo_validacion: { type: 'string', example: 'nombre' },
                         },
-                    ],
+                    },
                 },
                 id_asociado: { type: 'string', example: '1' },
             },

@@ -11,14 +11,15 @@ export const PutEquipoMovilSchema = {
 
                 atributos: {
                     type: 'array',
-                    items: [
-                        {
+                    items: {
+                        type: 'object',
+                        properties: {
                             id_atributo: { type: 'number', example: 200 },
                             nombre_campo: { type: 'string', example: 'nombre' },
                             valor: { type: 'string', example: 'Rondero' },
                             tipo_validacion: { type: 'string', example: 'nombre' },
                         },
-                    ],
+                    },
                 },
                 id_segmento: { type: 'string', example: '1' },
                 id_segmento_antes: { type: 'string', example: '2' },
