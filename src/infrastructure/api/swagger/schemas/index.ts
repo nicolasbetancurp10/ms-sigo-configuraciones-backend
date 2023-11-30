@@ -5,3 +5,6 @@ export * from './PostEquipoRonderoSchema';
 export * from './PutEquipoMovilSchema';
 export * from './PutEquipoRonderoSchema';
 export * from './GetSegmentosSchema';
+export * from './GetAliadosSchema';
+export * from './GetEquipoExistenteSchema';
+export * from './PutCambiarEstadoSchema';

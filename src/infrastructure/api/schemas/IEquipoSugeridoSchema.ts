@@ -12,4 +12,3 @@ export const equipoExistenteSchema = Joi.object<IEquipoExisting>({
     equipo: Joi.any().required().messages(messages('equipo')),
     terminal: Joi.any().required().messages(messages('terminal')),
 }).unknown(true);
-

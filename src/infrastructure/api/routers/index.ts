@@ -11,6 +11,9 @@ import {
     PutEquipoMovilSchema,
     PutEquipoRonderoSchema,
     GetSegmentosSchema,
+    GetAliadosSchema,
+    GetEquipoExistenteSchema,
+    PutCambiarEstadoSchema,
 } from '../swagger';
 
 export const initRoutes = async (application: FastifyInstance): Promise<void> => {
@@ -19,10 +22,10 @@ export const initRoutes = async (application: FastifyInstance): Promise<void> =>
     application.put('/equipoFijo', editEquipoFijo);
     application.post('/equipoMovil', PostEquipoMovilSchema, equipoMovil);
     application.post('/equipoRondero', PostEquipoRonderoSchema, equipoRonderoRoutter);
-    application.put('/cambiar-estado', equiposEstadoRoutter);
-    application.get('/aliados', aliadosRouter);
+    application.put('/cambiar-estado', PutCambiarEstadoSchema, equiposEstadoRoutter);
+    application.get('/aliados', GetAliadosSchema, aliadosRouter);
     application.get('/segmentos', GetSegmentosSchema, segmentosRouter);
     application.put('/equipoRondero', PutEquipoRonderoSchema, equipoRondero);
     application.put('/equipoMovil', PutEquipoMovilSchema, equipoMovilAliado);
-    application.get('/equipo-existente', equipoExistenteRoutter);
+    application.get('/equipo-existente', GetEquipoExistenteSchema, equipoExistenteRoutter);
 };
