@@ -1,19 +1,176 @@
 export const postEquipoFijoSchema = {
     schema: {
-        description: 'Endpoint para crear los equipos rondero',
-        tags: ['Crear equipo rondero'],
+        description: 'Endpoint para crear equipos fijos',
+        tags: ['Crear equipo fijo'],
         body: {
             type: 'object',
             properties: {
-                nombre: { type: 'string', example: 'Equipo1' },
-                codigo_equipo: { type: 'string', example: '110' },
-                usuario: { type: 'string', example: 'User1' },
+                categoria: { type: 'number', example: 2 },
+                nombre: { type: 'string', example: 'EmanuelSwagger' },
                 terminal: { type: 'number', example: 2 },
-                asociado: { type: 'string', example: '2' },
+                usuario_equipo: { type: 'string', example: 'danielajaramillo@coordiutil.com' },
+                visualizacion_widget: { type: 'boolean', example: true },
+                dane_departamento: { type: 'string', example: '5' },
+                fijo_principal: { type: 'boolean', example: false },
+                correo: { type: 'string', example: 'egomez@coordinadora.com' },
+                codigo_dane: { type: 'string', example: '05001000' },
+                departamento: { type: 'string', example: 'Antioquia' },
+                ciudad: { type: 'string', example: 'Medellín' },
+                direccion: { type: 'string', example: 'Carrera 67 # 52 sur - 72' },
+                especializacion: { type: 'number', example: 2 },
+                telefono: { type: 'string', example: '3136640809' },
+                largo: { type: 'string', example: '1' },
+                ancho: { type: 'string', example: '1' },
+                alto: { type: 'string', example: '1' },
+                horario_detallado: {
+                    type: 'object',
+                    properties: {
+                        Lunes: {
+                            type: 'object',
+                            properties: {
+                                veinticuatro_horas: { type: 'boolean', example: false },
+                                abierto: { type: 'boolean', example: true },
+                                horarios: {
+                                    type: 'array',
+                                    items: {
+                                        type: 'object',
+                                        properties: {
+                                            horaInicio: { type: 'string', example: '00:15' },
+                                            horaFin: { type: 'string', example: '00:30' },
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        Martes: {
+                            type: 'object',
+                            properties: {
+                                veinticuatro_horas: { type: 'boolean', example: true },
+                                abierto: { type: 'boolean', example: true },
+                                horarios: {
+                                    type: 'array',
+                                    items: {
+                                        type: 'object',
+                                        properties: {
+                                            horaInicio: { type: 'null' },
+                                            horaFin: { type: 'null' },
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        Miercoles: {
+                            type: 'object',
+                            properties: {
+                                veinticuatro_horas: { type: 'boolean', example: false },
+                                abierto: { type: 'boolean', example: true },
+                                horarios: {
+                                    type: 'array',
+                                    items: {
+                                        type: 'object',
+                                        properties: {
+                                            horaInicio: { type: 'string', example: '01:00' },
+                                            horaFin: { type: 'string', example: '02:00' },
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        Jueves: {
+                            type: 'object',
+                            properties: {
+                                veinticuatro_horas: { type: 'boolean', example: false },
+                                abierto: { type: 'boolean', example: false },
+                                horarios: {
+                                    type: 'array',
+                                    items: {
+                                        type: 'object',
+                                        properties: {
+                                            horaInicio: { type: 'null' },
+                                            horaFin: { type: 'null' },
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        Viernes: {
+                            type: 'object',
+                            properties: {
+                                veinticuatro_horas: { type: 'boolean', example: false },
+                                abierto: { type: 'boolean', example: false },
+                                horarios: {
+                                    type: 'array',
+                                    items: {
+                                        type: 'object',
+                                        properties: {
+                                            horaInicio: { type: 'null' },
+                                            horaFin: { type: 'null' },
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        Sabado: {
+                            type: 'object',
+                            properties: {
+                                veinticuatro_horas: { type: 'boolean', example: false },
+                                abierto: { type: 'boolean', example: false },
+                                horarios: {
+                                    type: 'array',
+                                    items: {
+                                        type: 'object',
+                                        properties: {
+                                            horaInicio: { type: 'null' },
+                                            horaFin: { type: 'null' },
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        Domingo: {
+                            type: 'object',
+                            properties: {
+                                veinticuatro_horas: { type: 'boolean', example: false },
+                                abierto: { type: 'boolean', example: false },
+                                horarios: {
+                                    type: 'array',
+                                    items: {
+                                        type: 'object',
+                                        properties: {
+                                            horaInicio: { type: 'null' },
+                                            horaFin: { type: 'null' },
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                    },
+                },
                 activo: { type: 'boolean', example: true },
-                especializacion: { type: 'number', example: 2 }
+                origen: { type: 'string', example: 'front' },
+                codigo_droop: { type: 'string', example: '3160' },
             },
-            required: ['nombre', 'codigo_equipo', 'usuario', 'terminal', 'asociado', 'activo'],
+            required: [
+                'categoria',
+                'terminal',
+                'nombre',
+                'codigo_droop',
+                'usuario_equipo',
+                'fijo_principal',
+                'correo',
+                'codigo_dane',
+                'departamento',
+                'ciudad',
+                'direccion',
+                'activo',
+                'largo',
+                'ancho',
+                'alto',
+                'dane_departamento',
+                'visualizacion_widget',
+                'horario_detallado',
+                'origen',
+            ],
         },
         response: {
             '200': {
@@ -23,32 +180,19 @@ export const postEquipoFijoSchema = {
                     isError: { type: 'boolean', example: false },
                     data: {
                         oneOf: [
-                            { type: 'string', example: 'Equipo creado con éxito' },
+                            { type: 'string', example: 'Equipo guardado con exito' },
                             {
-                                field: { type: 'string', example: 'codigo_equipo' },
-                                cause: { type: 'string', example: 'El equipo 1 ya existe en la terminal 29' },
-                                retry: { type: 'boolean', example: false },
+                                field: { type: 'string', example: 'codigo_droop' },
+                                cause: { type: 'string', example: 'El equipo 3161 ya existe en la terminal 2' },
+                            },
+                            {
+                                field: { type: 'string', example: 'direccion' },
+                                cause: { type: 'string', example: 'dirección no georreferenciada' },
                             },
                         ],
                     },
-                    timestamp: { type: 'string', example: '2021-08-25T20:41:25.008Z' },
-                    id: { type: 'string', example: '8e6de25ccccd83b689e2bd0bb6f551cc5baa20ba' },
-                },
-            },
-            '400': {
-                description: 'Transacción fallida',
-                type: 'object',
-                properties: {
-                    isError: { type: 'boolean', example: true },
-                    message: {
-                        type: 'string',
-                        example: 'Los datos de entrada no corresponden con el esquema definido',
-                    },
-                    code: { type: 'string', example: 'BAD_MESSAGE' },
-                    cause: { type: 'string', example: 'El campo usuario No puede estar vacío' },
-                    timestamp: { type: 'string', format: 'date-time', example: '2023-03-22T21:00:00.000Z' },
-                    statusCode: { type: 'number', example: 400 },
-                    id: { type: 'string', example: '3630e2ec94581ea7c0ea21dce2ff72d24c698745' },
+                    timestamp: { type: 'string', example: '2023-11-30T23:14:26.351Z' },
+                    id: { type: 'string', example: '7292ad9189caceec8cd608dcc42a9e31f6ae3262' },
                 },
             },
             '404': {
@@ -57,26 +201,26 @@ export const postEquipoFijoSchema = {
                 properties: {
                     message: {
                         type: 'string',
-                        example: 'Route GET:/ms-sigo-configuraciones-backend/api/v1/equipoMovil not found',
+                        example: 'Route GET:/ms-sigo-configuraciones-backend/api/v1/equipoFijo not found',
                     },
                     error: { type: 'string', example: 'Not Found' },
                     statusCode: { type: 'number', example: '404' },
                 },
             },
-            '500': {
+            500: {
                 description: 'Error de servidor',
                 type: 'object',
                 properties: {
                     isError: { type: 'boolean', example: true },
                     message: {
                         type: 'string',
-                        example: 'Error al consultar codigo droopError: getaddrinfo ENOTFOUND dbcmtest.loc',
+                        example: 'connect EHOSTUNREACH 192.168.2.73:5432',
                     },
-                    code: { type: 'string', example: 'UNKNOWN_ERROR' },
-                    cause: { type: 'string', example: 'Default translator error' },
-                    timestamp: { type: 'string', format: 'date-time', example: '2023-03-22T20:52:41.413Z' },
-                    statusCode: { type: 'number', example: '500' },
-                    id: { type: 'string', example: '9085d074fd57bb27361465acffa3f4f6f439af7b' },
+                    code: { type: 'string', example: 'REPOSITORY_ERROR' },
+                    cause: { type: 'string', example: 'Error desconocido' },
+                    timestamp: { type: 'string', example: '2023-11-28T22:07:01.106Z' },
+                    statusCode: { type: 'number', example: 500 },
+                    id: { type: 'string', example: 'c357478e05aff1b9408ca36bd73770d676326234' },
                 },
             },
         },
