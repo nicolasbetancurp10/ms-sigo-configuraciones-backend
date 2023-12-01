@@ -11,7 +11,7 @@ export const postEquipoFijoSchema = {
                 usuario_equipo: { type: 'string', example: 'danielajaramillo@coordiutil.com' },
                 visualizacion_widget: { type: 'boolean', example: true },
                 dane_departamento: { type: 'string', example: '5' },
-                fijo_principal: { type: 'boolean', example: false },
+                fijo_principal: { type: 'string', example: 'false' },
                 correo: { type: 'string', example: 'egomez@coordinadora.com' },
                 codigo_dane: { type: 'string', example: '05001000' },
                 departamento: { type: 'string', example: 'Antioquia' },
