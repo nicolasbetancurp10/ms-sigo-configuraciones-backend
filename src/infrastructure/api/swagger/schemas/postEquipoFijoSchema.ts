@@ -35,8 +35,8 @@ export const postEquipoFijoSchema = {
                                     items: {
                                         type: 'object',
                                         properties: {
-                                            horaInicio: { type: 'string', example: '00:15' },
-                                            horaFin: { type: 'string', example: '00:30' },
+                                            horaInicio: { type: 'string', example: '00:15', nullable: true},
+                                            horaFin: { type: 'string', example: '00:30', nullable: true},
                                         },
                                     },
                                 },
@@ -52,8 +52,8 @@ export const postEquipoFijoSchema = {
                                     items: {
                                         type: 'object',
                                         properties: {
-                                            horaInicio: { type: 'null' },
-                                            horaFin: { type: 'null' },
+                                            horaInicio: { type: 'string', example: '00:15', nullable: true},
+                                            horaFin: { type: 'string', example: '00:30', nullable: true},
                                         },
                                     },
                                 },
@@ -69,8 +69,8 @@ export const postEquipoFijoSchema = {
                                     items: {
                                         type: 'object',
                                         properties: {
-                                            horaInicio: { type: 'string', example: '01:00' },
-                                            horaFin: { type: 'string', example: '02:00' },
+                                            horaInicio: { type: 'string', example: '01:00', nullable: true},
+                                            horaFin: { type: 'string', example: '02:00', nullable: true},
                                         },
                                     },
                                 },
@@ -86,8 +86,8 @@ export const postEquipoFijoSchema = {
                                     items: {
                                         type: 'object',
                                         properties: {
-                                            horaInicio: { type: 'null' },
-                                            horaFin: { type: 'null' },
+                                            horaInicio: { type: 'string', example: '00:15', nullable: true},
+                                            horaFin: { type: 'string', example: '00:30', nullable: true},
                                         },
                                     },
                                 },
@@ -103,8 +103,8 @@ export const postEquipoFijoSchema = {
                                     items: {
                                         type: 'object',
                                         properties: {
-                                            horaInicio: { type: 'null' },
-                                            horaFin: { type: 'null' },
+                                            horaInicio: { type: 'string', example: '00:15', nullable: true},
+                                            horaFin: { type: 'string', example: '00:30', nullable: true},
                                         },
                                     },
                                 },
@@ -120,8 +120,8 @@ export const postEquipoFijoSchema = {
                                     items: {
                                         type: 'object',
                                         properties: {
-                                            horaInicio: { type: 'null' },
-                                            horaFin: { type: 'null' },
+                                            horaInicio: { type: 'string', example: '00:15', nullable: true},
+                                            horaFin: { type: 'string', example: '00:30', nullable: true},
                                         },
                                     },
                                 },
@@ -137,8 +137,8 @@ export const postEquipoFijoSchema = {
                                     items: {
                                         type: 'object',
                                         properties: {
-                                            horaInicio: { type: 'null' },
-                                            horaFin: { type: 'null' },
+                                            horaInicio: { type: 'string', example: '00:15', nullable: true},
+                                            horaFin: { type: 'string', example: '00:30', nullable: true},
                                         },
                                     },
                                 },
