@@ -15,7 +15,7 @@ export const swagger_config: FastifyDynamicSwaggerOptions = {
             },
         },
         host: HOST,
-        schemes: [HOST === 'api.coordinadora.com' ? 'https' : 'http'],
+        schemes: [HOST === 'api.coordinadora.com' || 'api-testing.coordinadora.com' ? 'https' : 'http'],
         consumes: ['application/json'],
         produces: ['application/json'],
     },
