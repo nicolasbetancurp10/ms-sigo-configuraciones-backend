@@ -96,7 +96,7 @@ export const putEquipoFijoSchema = {
                     Viernes: {
                       type: 'object',
                       properties: {
-                        veinticuatro_horas: { type: 'boolean', example: true },
+                        veinticuatro_horas: { type: 'boolean', example: false },
                         abierto: { type: 'boolean', example: true },
                         horarios: {
                           type: 'array',
@@ -114,7 +114,7 @@ export const putEquipoFijoSchema = {
                       type: 'object',
                       properties: {
                         veinticuatro_horas: { type: 'boolean', example: false },
-                        abierto: { type: 'boolean', example: false },
+                        abierto: { type: 'boolean', example: true },
                         horarios: {
                           type: 'array',
                           items: {
@@ -131,7 +131,7 @@ export const putEquipoFijoSchema = {
                       type: 'object',
                       properties: {
                         veinticuatro_horas: { type: 'boolean', example: false },
-                        abierto: { type: 'boolean', example: false },
+                        abierto: { type: 'boolean', example: true },
                         horarios: {
                           type: 'array',
                           items: {

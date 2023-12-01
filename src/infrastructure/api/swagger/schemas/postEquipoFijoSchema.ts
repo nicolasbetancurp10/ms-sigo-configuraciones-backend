@@ -45,7 +45,7 @@ export const postEquipoFijoSchema = {
                         Martes: {
                             type: 'object',
                             properties: {
-                                veinticuatro_horas: { type: 'boolean', example: true },
+                                veinticuatro_horas: { type: 'boolean', example: false },
                                 abierto: { type: 'boolean', example: true },
                                 horarios: {
                                     type: 'array',
@@ -80,7 +80,7 @@ export const postEquipoFijoSchema = {
                             type: 'object',
                             properties: {
                                 veinticuatro_horas: { type: 'boolean', example: false },
-                                abierto: { type: 'boolean', example: false },
+                                abierto: { type: 'boolean', example: true },
                                 horarios: {
                                     type: 'array',
                                     items: {
@@ -97,7 +97,7 @@ export const postEquipoFijoSchema = {
                             type: 'object',
                             properties: {
                                 veinticuatro_horas: { type: 'boolean', example: false },
-                                abierto: { type: 'boolean', example: false },
+                                abierto: { type: 'boolean', example: true },
                                 horarios: {
                                     type: 'array',
                                     items: {
@@ -114,7 +114,7 @@ export const postEquipoFijoSchema = {
                             type: 'object',
                             properties: {
                                 veinticuatro_horas: { type: 'boolean', example: false },
-                                abierto: { type: 'boolean', example: false },
+                                abierto: { type: 'boolean', example: true },
                                 horarios: {
                                     type: 'array',
                                     items: {
@@ -131,7 +131,7 @@ export const postEquipoFijoSchema = {
                             type: 'object',
                             properties: {
                                 veinticuatro_horas: { type: 'boolean', example: false },
-                                abierto: { type: 'boolean', example: false },
+                                abierto: { type: 'boolean', example: true },
                                 horarios: {
                                     type: 'array',
                                     items: {
