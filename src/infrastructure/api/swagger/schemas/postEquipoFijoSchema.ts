@@ -1,6 +1,6 @@
 export const postEquipoFijoSchema = {
     schema: {
-        description: 'Endpoint para crear equipos fijos',
+        description: 'Endpoint para crear equipos fijos, la transacción se realiza por medio de un body con todos los parametros que se solicitan para crear el equipo.',
         tags: ['Crear equipo fijo'],
         body: {
             type: 'object',

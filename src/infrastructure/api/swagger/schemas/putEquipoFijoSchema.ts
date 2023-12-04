@@ -1,6 +1,6 @@
 export const putEquipoFijoSchema = {
     schema: {
-        description: 'Endpoint para modificar los equipos fijos',
+        description: 'Endpoint para modificar los equipos fijos, la transacción se realiza por medio de un body con todos los parametros que se solicitan para modificar el equipo.',
         tags: ['Modificar equipos fijos'],
         body: {
             type: 'object',
