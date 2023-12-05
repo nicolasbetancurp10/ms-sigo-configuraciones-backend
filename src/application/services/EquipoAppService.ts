@@ -220,7 +220,6 @@ export class EquipoService {
 
         if (data.segmento_actual && data.nuevo_segmento) {
             responseUpdateAsociacion = await this.editAsociacion(data);
-            console.log('responseUpdateA: ', responseUpdateAsociacion);
             return responseUpdateAsociacion;
         }
 
@@ -720,17 +719,14 @@ export class EquipoService {
 
     async changeEstadoEquipo(data: IEquiposEstado): Promise<Response<string | null>> {
         const codigosAsociados = await this.equipoRepository.getCodigoAsociacion();
-        //console.log('activacion --------------------- ', codigosAsociados);
         if (!codigosAsociados.includes(data.codigo_asociacion))
             return Result.notOk('El código de asociación no es válido');
         const asociadoExist = await this.equipoRepository.getAsociado(`${data.asociado}-${data.terminal}`);
-        //console.log('activacion --------------------- ', asociadoExist);
         const idAsociado = `${data.asociado}-${data.terminal}`;
         if (!asociadoExist)
             return Result.notOk(`No existe ningún equipo con asociación al código ${data.asociado}-${data.terminal}`);
         if (data.rondero) {
             const equipos = await this.consultaEquiposApiClient.getEquipo(data);
-            //console.log('equipos --------------------- ', equipos);
             const codigosEquiposToChange: string[] = [];
             equipos.forEach((e) => {
                 codigosEquiposToChange.push(`${e.codigo_equipo}-${e.terminal}`);
@@ -743,7 +739,6 @@ export class EquipoService {
                 data.activo,
                 data.usuario ?? '',
             );
-            //console.log('activacion --------------------- ', activate);
             if (activate) return Result.notOk(`Error cambiando el estado de los equipos en parametrizacion`);
             return Result.ok(
                 `Estado actualizado exitosamente del equipo ${data.asociado} y sus ${equipos.length} asociados`,
@@ -755,7 +750,6 @@ export class EquipoService {
             data.activo,
             data.usuario ?? '',
         );
-        //console.log('activacion --------------------- ', activate);
         if (activate) return Result.notOk(`Error cambiando el estado de los equipos en parametrizacion`);
         return Result.ok(`Estado actualizado exitosamente del equipo ${data.asociado}`);
     }

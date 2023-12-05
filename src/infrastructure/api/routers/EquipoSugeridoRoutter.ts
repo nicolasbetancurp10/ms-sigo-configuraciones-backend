@@ -19,6 +19,5 @@ export const equipoExistenteRoutter = async (
     const equipoService = DEPENDENCY_CONTAINER.get(EquipoService);
     const data = validateData<IEquipoExisting>(equipoExistenteSchema, req.query);
     const response = await equipoService.codigoEquipoExisting(data);
-    console.log('responsewee', response);
     return reply.send({ ...response, id: req.id });
 };
