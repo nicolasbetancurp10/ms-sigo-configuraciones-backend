@@ -8,7 +8,7 @@ case $ENV in
     ;;
     "testing")
         SERVER=desarrollo@172.17.21.5;
-        DEST="/data/services/public/sigo-configuraciones/services/${PROJECT}";
+        DEST="/data/services/public/sigo-maestros/services/${PROJECT}";
     ;;
     *)
         echo "Can't deploy. ${ENV} is an invalid environment"

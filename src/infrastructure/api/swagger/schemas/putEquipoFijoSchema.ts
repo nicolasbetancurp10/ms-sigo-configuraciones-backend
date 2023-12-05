@@ -180,7 +180,7 @@ export const putEquipoFijoSchema = {
                 properties: {
                     message: {
                         type: 'string',
-                        example: 'Route GET:/ms-sigo-configuraciones-backend/api/v1/equipoFijo not found',
+                        example: 'Route GET:/cm-mestros-equipos-backend/api/v1/equipoFijo not found',
                     },
                     error: { type: 'string', example: 'Not Found' },
                     statusCode: { type: 'number', example: '404' },

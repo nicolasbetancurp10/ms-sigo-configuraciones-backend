@@ -25,7 +25,7 @@ export class EquipoRonderoEntity {
         this.tiene_atributos_adicionales = false;
         this.tiene_horario_detallado = false;
         this.usuario = data.usuario;
-        this.origen = 'sigo-configuraciones-backend';
+        this.origen = 'maestros-equipos-backend';
         this.id_transaccion = 1;
         this.atributos_operativos = this.atributosOperativos();
         this.tiene_asociacion = true;

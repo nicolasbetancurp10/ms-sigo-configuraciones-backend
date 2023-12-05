@@ -101,7 +101,7 @@ export class EquipoService {
                             response: 'Fallo al asociar en aliados.',
                             tiempo_respuesta: null,
                             usuario: null,
-                            origen_app: 'ms-sigo-configuraciones-backend',
+                            origen_app: 'cm-maestros-equipos-backend',
                             accion: 'ASOCIAR EQUIPO DROOP ALIADOS',
                         });
                         idAuditoriaTransaction = await this.auditoriaRepository.updateEquipo(transaccion);
@@ -142,7 +142,7 @@ export class EquipoService {
                         response: 'Fallo al asociar en aliados.',
                         tiempo_respuesta: null,
                         usuario: null,
-                        origen_app: 'ms-sigo-configuraciones-backend',
+                        origen_app: 'cm-maestros-equipos-backend',
                         accion: 'ASOCIAR EQUIPO DROOP ALIADOS',
                     });
                     idAuditoriaTransaction = await this.auditoriaRepository.updateEquipo(transaccion);
@@ -250,7 +250,7 @@ export class EquipoService {
                         response: 'Fallo al asociar en aliados.',
                         tiempo_respuesta: null,
                         usuario: null,
-                        origen_app: 'ms-sigo-configuraciones-backend',
+                        origen_app: 'cm-maestros-equipos-backend',
                         accion: 'EDITAR ASOCIACION EQUIPO DROOP ALIADOS',
                     });
                     idAuditoriaTransaction = await this.auditoriaRepository.updateEquipo(transaccion);
@@ -289,7 +289,7 @@ export class EquipoService {
                         response: 'Fallo al asociar en aliados.',
                         tiempo_respuesta: null,
                         usuario: null,
-                        origen_app: 'ms-sigo-configuraciones-backend',
+                        origen_app: 'cm-maestros-equipos-backend',
                         accion: 'EDITAR ASOCIACION EQUIPO DROOP ALIADOS',
                     });
                     idAuditoriaTransaction = await this.auditoriaRepository.updateEquipo(transaccion);
@@ -339,7 +339,7 @@ export class EquipoService {
                         response: 'Fallo al asociar en aliados.',
                         tiempo_respuesta: null,
                         usuario: null,
-                        origen_app: 'ms-sigo-configuraciones-backend',
+                        origen_app: 'cm-maestros-equipos-backend',
                         accion: 'EDITAR ASOCIACION EQUIPO MOVIL ALIADOS',
                     });
                     idAuditoriaTransaction = await this.auditoriaRepository.updateEquipo(transaccion);
@@ -378,7 +378,7 @@ export class EquipoService {
                         response: 'Fallo al asociar en aliados.',
                         tiempo_respuesta: null,
                         usuario: null,
-                        origen_app: 'ms-sigo-configuraciones-backend',
+                        origen_app: 'cm-maestros-equipos-backend',
                         accion: 'EDITAR ASOCIACION EQUIPO MOVIL ALIADOS',
                     });
                     idAuditoriaTransaction = await this.auditoriaRepository.updateEquipo(transaccion);
@@ -431,7 +431,7 @@ export class EquipoService {
                                 response: 'Fallo al asociar en aliados.',
                                 tiempo_respuesta: null,
                                 usuario: null,
-                                origen_app: 'ms-sigo-configuraciones-backend',
+                                origen_app: 'cm-maestros-equipos-backend',
                                 accion: 'ASOCIAR EQUIPO MOVIL ALIADOS',
                             });
                             idAuditoriaTransaction = await this.auditoriaRepository.updateEquipo(transaccion);
@@ -475,7 +475,7 @@ export class EquipoService {
                             response: 'Fallo al asociar en aliados.',
                             tiempo_respuesta: null,
                             usuario: null,
-                            origen_app: 'ms-sigo-configuraciones-backend',
+                            origen_app: 'cm-maestros-equipos-backend',
                             accion: 'ASOCIAR EQUIPO MOVIL ALIADOS',
                         });
                         idAuditoriaTransaction = await this.auditoriaRepository.updateEquipo(transaccion);
@@ -526,7 +526,7 @@ export class EquipoService {
                         response: 'Fallo al asociar rondero.',
                         tiempo_respuesta: null,
                         usuario: null,
-                        origen_app: 'ms-sigo-configuraciones-backend',
+                        origen_app: 'cm-maestros-equipos-backend',
                         accion: 'EDITAR ASOCIACION',
                     });
                     idAuditoriaTransaction = await this.auditoriaRepository.updateEquipo(transaccion);
@@ -646,7 +646,7 @@ export class EquipoService {
                     response: 'Fallo al asociar rondero.',
                     tiempo_respuesta: null,
                     usuario: null,
-                    origen_app: 'ms-sigo-configuraciones-backend',
+                    origen_app: 'cm-maestros-equipos-backend',
                     accion: 'ASOCIAR',
                 });
                 idAuditoriaTransaction = await this.auditoriaRepository.updateEquipo(transaccion);
@@ -692,7 +692,7 @@ export class EquipoService {
                 response: 'Fallo al asociar rondero.',
                 tiempo_respuesta: null,
                 usuario: null,
-                origen_app: 'ms-sigo-configuraciones-backend',
+                origen_app: 'cm-maestros-equipos-backend',
                 accion: 'ASOCIAR',
             });
             idAuditoriaTransaction = await this.auditoriaRepository.updateEquipo(transaccion);

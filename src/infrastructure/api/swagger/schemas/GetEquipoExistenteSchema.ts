@@ -43,7 +43,7 @@ export const GetEquipoExistenteSchema = {
                 properties: {
                     message: {
                         type: 'string',
-                        example: 'Route GET:/ms-sigo-configuraciones-backend/api/v1/Segmentos not found',
+                        example: 'Route GET:/cm-mestros-equipos-backend/api/v1/Segmentos not found',
                     },
                     error: { type: 'string', example: 'Not Found' },
                     statusCode: { type: 'number', example: '404' },

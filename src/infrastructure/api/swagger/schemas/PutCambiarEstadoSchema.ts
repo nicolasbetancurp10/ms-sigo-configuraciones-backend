@@ -47,7 +47,7 @@ export const PutCambiarEstadoSchema = {
                 properties: {
                     message: {
                         type: 'string',
-                        example: 'Route PUT:/ms-sigo-configuraciones-backend/api/v1/cambiar-estado not found',
+                        example: 'Route PUT:/cm-mestros-equipos-backend/api/v1/cambiar-estado not found',
                     },
                     error: { type: 'string', example: 'Not Found' },
                 },
