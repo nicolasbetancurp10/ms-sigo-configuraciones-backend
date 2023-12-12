@@ -2,7 +2,7 @@ export const getEquipoSugeridoSchema = {
     schema: {
         description:
             'Endpoint para obtener un equipo sugerido para un nuevo equipo con base a los codigos disponibles de la base de datos. El codigo se elige desde el codigo 1 al 999 y eligiendo el codigo disponible más bajo',
-        tags: ['obtener codigo sugerido'],
+        tags: ['obtener equipo sugerido'],
         params: {
             type: 'object',
             properties: {
