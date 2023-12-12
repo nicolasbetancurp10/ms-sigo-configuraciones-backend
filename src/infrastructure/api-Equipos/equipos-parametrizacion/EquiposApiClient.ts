@@ -86,7 +86,8 @@ export class EquiposApiClient {
             usuario,
         };
         try {
-            const response = await got.put<ResponseDataActivate>({
+            console.log(`${URL_EQUIPOS}equipos/estados`);
+            const response = await got.patch<ResponseDataActivate>({
                 url: `${URL_EQUIPOS}equipos/estados`,
                 responseType: 'json',
                 resolveBodyOnly: true,
