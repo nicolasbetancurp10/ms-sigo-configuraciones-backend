@@ -1,7 +1,7 @@
 export const GetSegmentosSchema = {
     schema: {
         description: 'Endpoint para obtener información de segmentos.',
-        tags: ['Segmentos'],
+        tags: ['Obtener Segmentos'],
         querystring: {
             type: 'object',
             properties: {

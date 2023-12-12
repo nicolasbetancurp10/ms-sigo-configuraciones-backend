@@ -1,7 +1,7 @@
 export const GetEquipoExistenteSchema = {
     schema: {
         description: 'Endpoint para obtener información de equipo existente.',
-        tags: ['equipo', 'existente'],
+        tags: ['equipo existente'],
         querystring: {
             type: 'object',
             properties: {

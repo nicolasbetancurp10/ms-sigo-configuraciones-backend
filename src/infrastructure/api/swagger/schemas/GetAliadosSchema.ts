@@ -1,7 +1,7 @@
 export const GetAliadosSchema = {
     schema: {
         description: 'Endpoint para obtener información de equipos aliados.',
-        tags: ['aliados'],
+        tags: ['Obtener aliados'],
         querystring: {
             type: 'object',
             properties: {
