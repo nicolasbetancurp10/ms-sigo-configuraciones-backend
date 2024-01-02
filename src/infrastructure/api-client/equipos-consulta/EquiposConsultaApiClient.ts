@@ -11,7 +11,7 @@ export class EquiposConsultaApiClient {
         try {
             const response = await got.get<APIConsultaEquiposResponse>({
                 url:
-                    `${URL_EQUIPOS_CONSULTA}asociacion?tipo_asociacion=${data.codigo_asociacion}&codigo_asociado=${data.asociado}&terminal=` +
+                    `${URL_EQUIPOS_CONSULTA}equipos/asociaciones?tipo_asociacion=${data.codigo_asociacion}&codigo_asociado=${data.asociado}&terminal=` +
                     data.terminal,
                 responseType: 'json',
                 resolveBodyOnly: true,

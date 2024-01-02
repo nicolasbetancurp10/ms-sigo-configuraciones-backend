@@ -16,6 +16,14 @@ export class Result {
         };
     }
 
+    static okBoolean<T>(data: T): Response<T> {
+        return {
+            isError: false,
+            data: data,
+            timestamp: new Date(),
+        };
+    }
+
     static notOk<T>(data: T): Response<T | null> {
         return {
             isError: true,

@@ -4,4 +4,5 @@ export interface IEquiposEstado {
     rondero: boolean;
     codigo_asociacion: number;
     activo: boolean;
+    usuario: string;
 }

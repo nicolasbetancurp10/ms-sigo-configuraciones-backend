@@ -13,12 +13,11 @@ export class EquiposApiClient {
     async createEquipo(data: EquipoFijoEntity | EquipoMovilEntity): Promise<EquiposResponse | null> {
         try {
             const response = await got.post<EquiposResponse>({
-                url: `${URL_EQUIPOS}equipo`,
+                url: `${URL_EQUIPOS}equipos`,
                 responseType: 'json',
                 resolveBodyOnly: true,
                 json: data,
             });
-            console.log(response);
             return response;
         } catch (e) {
             console.error(`No se pudo obtener conectar al servicio de equipos`, e);
@@ -28,7 +27,7 @@ export class EquiposApiClient {
     async asociateEquipo(data: IEquiposRelacionDataIn): Promise<string | null> {
         try {
             const response = await got.post<AsociarYModificarResponse>({
-                url: `${URL_EQUIPOS}relacion`,
+                url: `${URL_EQUIPOS}equipos/asociaciones`,
                 responseType: 'json',
                 resolveBodyOnly: true,
                 json: data,
@@ -43,7 +42,7 @@ export class EquiposApiClient {
     async modifyEquipo(data: EquipoEditEntity): Promise<string | null> {
         try {
             const response = await got.put<AsociarYModificarResponse>({
-                url: `${URL_EQUIPOS}equipo`,
+                url: `${URL_EQUIPOS}equipos`,
                 responseType: 'json',
                 resolveBodyOnly: true,
                 json: data,
@@ -58,7 +57,7 @@ export class EquiposApiClient {
     async modifyEquipoRondero(data: EquiposRonderosEntity): Promise<string | null | any> {
         try {
             const response = await got.put<any>({
-                url: `${URL_EQUIPOS}equipo`,
+                url: `${URL_EQUIPOS}equipos`,
                 responseType: 'json',
                 resolveBodyOnly: true,
                 json: {
@@ -74,21 +73,26 @@ export class EquiposApiClient {
         }
     }
 
-    async changeStateEquipo(terminal: number, codigos_equipos: string[], activo: boolean): Promise<boolean | null> {
+    async changeStateEquipo(
+        terminal: number,
+        codigos_equipos: string[],
+        activo: boolean,
+        usuario: string,
+    ): Promise<boolean | null> {
         const body = {
             terminal,
             codigos_equipos,
             activo,
+            usuario,
         };
-        console.log(body);
         try {
-            const response = await got.put<ResponseDataActivate>({
-                url: `${URL_EQUIPOS}equipo/activo`,
+            console.log(`${URL_EQUIPOS}equipos/estados`);
+            const response = await got.patch<ResponseDataActivate>({
+                url: `${URL_EQUIPOS}equipos/estados`,
                 responseType: 'json',
                 resolveBodyOnly: true,
                 json: body,
             });
-            console.log(response);
             return response.isError;
         } catch (e) {
             console.error(`No se pudo obtener conectar al servicio de modificar`, e);
@@ -97,8 +101,8 @@ export class EquiposApiClient {
     }
     async modifyEquipoRonderoAsociacion(data: EquiposRonderosEntity): Promise<string | null | any> {
         try {
-            const response = await got.put<any>({
-                url: `${URL_EQUIPOS}relacion`,
+            const response = await got.patch<any>({
+                url: `${URL_EQUIPOS}equipos/asociaciones`,
                 responseType: 'json',
                 resolveBodyOnly: true,
                 json: {

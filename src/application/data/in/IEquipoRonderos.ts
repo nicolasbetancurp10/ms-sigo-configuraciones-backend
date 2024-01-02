@@ -4,6 +4,8 @@ export interface EquipoRondero {
     usuario: string;
     atributos?: Atributo[];
     id_asociado?: string;
+    scheduler?: boolean;
+    id_transaccion?: number;
 }
 
 export interface Atributo {
@@ -21,4 +23,6 @@ export interface EquipoMovilAliado {
     id_segmento?: number;
     id_segmento_antes?: number;
     retry?: boolean;
+    scheduler?: boolean;
+    id_transaccion?: number;
 }

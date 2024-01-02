@@ -18,21 +18,21 @@ export class EquipoEditEntity {
 
     atributosAdicionales(atributos: IAtributosAdicionales, horario_detallado: boolean): AtributosAdicionales[] {
         const atributos_adicionales: AtributosAdicionales[] | null = [];
-        if (atributos.alto)
+        if (atributos.alto !== undefined)
             atributos_adicionales.push({
                 id_atributo: 8,
                 nombre_campo: 'alto',
                 valor: String(atributos.alto),
                 tipo_validacion: 'numerico',
             });
-        if (atributos.ancho)
+        if (atributos.ancho !== undefined)
             atributos_adicionales.push({
                 id_atributo: 9,
                 nombre_campo: 'ancho',
                 valor: String(atributos.ancho),
                 tipo_validacion: 'numerico',
             });
-        if (atributos.largo)
+        if (atributos.largo !== undefined)
             atributos_adicionales.push({
                 id_atributo: 10,
                 nombre_campo: 'largo',
@@ -123,6 +123,13 @@ export class EquipoEditEntity {
                 valor: atributos.nombre,
                 tipo_validacion: 'nombre',
             });
+        if (atributos.especializacion || atributos.especializacion === null)
+            atributos_adicionales.push({
+                id_atributo: 500,
+                nombre_campo: 'especializacion',
+                valor: atributos.especializacion ? String(atributos.especializacion) : 'null',
+                tipo_validacion: 'numericonull',
+            });
         if (atributos.telefono)
             atributos_adicionales.push({
                 id_atributo: 4,
@@ -138,7 +145,8 @@ export class EquipoEditEntity {
                 tipo_validacion: 'buleano',
             });
         atributos_adicionales.length === 0 ? [] : atributos_adicionales;
-        if (atributos_adicionales.length === 0 && !horario_detallado) throw new Error('Debe enviar al menos un atributo para modificar');
+        if (atributos_adicionales.length === 0 && !horario_detallado)
+            throw new Error('Debe enviar al menos un atributo para modificar');
         return atributos_adicionales;
     }
 

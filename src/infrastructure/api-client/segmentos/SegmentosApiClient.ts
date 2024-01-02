@@ -13,7 +13,6 @@ export class SegmentosApiClient {
                 responseType: 'json',
                 resolveBodyOnly: true,
             });
-            console.log(URL_SEGMENTOS_CONSULTA);
             return response.data;
         } catch (e) {
             throw new Error(`Error en el consumo a Api de segmentos consulta ${e}`);

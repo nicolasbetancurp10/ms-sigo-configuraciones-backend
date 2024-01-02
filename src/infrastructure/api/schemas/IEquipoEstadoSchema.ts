@@ -8,4 +8,5 @@ export const EquipoEstadoSchema = Joi.object<IEquiposEstado>({
     rondero: Joi.boolean().required().messages(messages('rondero')),
     codigo_asociacion: Joi.number().integer().required().messages(messages('codigo_asociacion')),
     activo: Joi.boolean().required().messages(messages('activo')),
+    usuario: Joi.string().required().messages(messages('usuario')),
 });

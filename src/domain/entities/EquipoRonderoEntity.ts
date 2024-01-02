@@ -14,6 +14,7 @@ export class EquipoRonderoEntity {
     readonly id_transaccion: number;
     readonly atributos_operativos: AtributosOperativos[];
     readonly tiene_asociacion: boolean;
+    readonly especializacion?: number;
 
     constructor(data: IEquiposRonderos) {
         this.codigo_equipo = data.codigo_equipo;
@@ -24,10 +25,11 @@ export class EquipoRonderoEntity {
         this.tiene_atributos_adicionales = false;
         this.tiene_horario_detallado = false;
         this.usuario = data.usuario;
-        this.origen = 'sigo-configuraciones-backend';
+        this.origen = 'maestros-equipos-backend';
         this.id_transaccion = 1;
         this.atributos_operativos = this.atributosOperativos();
         this.tiene_asociacion = true;
+        this.especializacion = data.especializacion ? data.especializacion : undefined;
     }
 
     atributosOperativos(): AtributosOperativos[] {
