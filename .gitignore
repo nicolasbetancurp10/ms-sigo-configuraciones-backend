@@ -30,4 +30,4 @@ coverage
 # IDE - VSCode
 !.vscode/launch.json
 .terraform
-.env
+.local.env

@@ -1,0 +1,39 @@
+trigger:
+  branches:
+    exclude:
+      - '*'
+  paths:
+    exclude:
+      - '*'
+
+variables:
+  - name: isFeatureBranch
+    value: $[startsWith(variables['Build.SourceBranch'], 'refs/heads/feature')]
+  - name: istestingBranch
+    value: $[startsWith(variables['Build.SourceBranch'], 'refs/heads/test')]
+  - name: ismasterBranch
+    value: $[startsWith(variables['Build.SourceBranch'], 'refs/heads/main')]
+  - name: npm_config_cache
+    value: $(Pipeline.Workspace)/.npm
+  
+
+  - ${{ if eq(variables['System.PullRequest.targetBranchName'], 'dev') }}:
+      - group: ms-sigo-configuraciones-backend-dev
+  - ${{ if eq(variables['System.PullRequest.targetBranchName'], 'main') }}:
+      - group: ms-sigo-configuraciones-backend-prod
+  - ${{ if eq(variables['Build.SourceBranchName'], 'main') }}:
+      - group: ms-sigo-configuraciones-backend-prod
+  - ${{ if eq(variables['Build.SourceBranch'], 'refs/heads/dev') }}:
+      - group: ms-sigo-configuraciones-backend-dev
+  - ${{ if eq(variables['Build.SourceBranchName'], 'test') }}:
+      - group: ms-sigo-configuraciones-backend-test
+
+resources:
+  repositories:
+    - repository: template-apis-op-gcp
+      type: git
+      name: DevopsInfrasture/template-apis-op-gcp
+      ref: refs/heads/dev
+
+extends:
+  template: init3.yml@template-apis-op-gcp
