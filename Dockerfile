@@ -1,4 +1,4 @@
-FROM node:14-alpine
+FROM node@sha256:426f843809ae05f324883afceebaa2b9cab9cb697097dbb1a2a7a41c5701de72
 
 RUN mkdir -p /user/src/app
 
