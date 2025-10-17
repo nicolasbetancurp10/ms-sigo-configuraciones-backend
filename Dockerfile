@@ -1,4 +1,4 @@
-FROM node:14-alpine
+FROM node:18.20.3-alpine3.19
 
 RUN mkdir -p /user/src/app
 
