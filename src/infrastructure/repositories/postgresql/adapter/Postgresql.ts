@@ -9,7 +9,7 @@ const PG_CONECTION: IConnectionParameters = {
     user: process.env.POSTGRES_USER,
     password: process.env.POSTGRES_PASS,
     database: process.env.POSTGRES_DATABASE,
-    connectionTimeoutMillis: 1000,
+    connectionTimeoutMillis: 1500,
     max: 30,
     idleTimeoutMillis: 3000,
     query_timeout: 2500,
