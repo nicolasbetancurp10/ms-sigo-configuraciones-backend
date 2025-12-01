@@ -28,21 +28,21 @@
         "pre-commit": "yarn test && yarn lint"
     },
     "dependencies": {
-        "@fastify/cors": "^7.0.0",
-        "@fastify/formbody": "^6.0.0",
-        "@fastify/helmet": "^8.0.0",
-        "@fastify/swagger": "^6.0.0",
+        "@fastify/cors": "7.0.0",
+        "@fastify/formbody": "6.0.0",
+        "@fastify/helmet": "8.0.0",
+        "@fastify/swagger": "6.0.0",
         "@google-cloud/firestore": "5.0.2",
-        "crypto": "^1.0.1",
-        "dotenv": "^16.0.0",
-        "fastify": "^3.28.0",
+        "crypto": "1.0.1",
+        "dotenv": "16.0.0",
+        "fastify": "3.28.0",
         "got": "11.8.2",
         "inversify": "6.0.1",
         "joi": "17.6.0",
         "module-alias": "2.2.2",
-        "pg-promise": "^10.11.1",
+        "pg-promise": "10.11.1",
         "reflect-metadata": "0.1.13",
-        "yarn": "^1.22.19"
+        "yarn": "1.22.19"
     },
     "devDependencies": {
         "@commitlint/cli": "16.2.4",
@@ -57,7 +57,7 @@
         "eslint-plugin-prettier": "4.0.0",
         "husky": "7.0.4",
         "jest": "27.5.1",
-        "mock-cloud-firestore": "^0.12.0",
+        "mock-cloud-firestore": "0.12.0",
         "prettier": "2.6.2",
         "rimraf": "3.0.2",
         "standard-version": "9.3.2",
@@ -72,6 +72,22 @@
         "@infrastructure": "dist/infrastructure",
         "@configuration": "dist/configuration",
         "@util": "dist/util"
+    },
+    "resolutions": {
+        "protobufjs": "6.11.4",
+        "form-data": "4.0.4",
+        "@babel/traverse": "7.23.2",
+        "@babel/parser": "7.25.0",
+        "@babel/core": "7.23.2",
+        "@babel/helpers": "7.23.2"
+    },
+    "overrides": {
+        "protobufjs": "6.11.4",
+        "form-data": "4.0.4",
+        "@babel/traverse": "7.23.2",
+        "@babel/parser": "7.25.0",
+        "@babel/core": "7.23.2",
+        "@babel/helpers": "7.23.2"
     },
     "husky": {
         "hooks": {
