@@ -35,6 +35,11 @@ export const middlewares = (app: FastifyInstance): void => {
                 scriptSrc: ['self', 'unsafe-inline', 'https:'],
             },
         },
+        hsts: {
+            maxAge: 31536000,
+            includeSubDomains: true,
+            preload: true,
+        },
         global: true,
     });
 
