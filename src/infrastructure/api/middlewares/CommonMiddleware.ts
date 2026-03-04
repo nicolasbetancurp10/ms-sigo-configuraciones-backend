@@ -6,7 +6,6 @@ import { validatePubSub } from '@infrastructure/api';
 import { env } from 'process';
 import { obtenerValidadorCors } from '@util';
 
-
 export const middlewares = (app: FastifyInstance): void => {
     const allowedOrigins = env?.ALLOWED_ORIGINS ?? '';
 
@@ -25,6 +24,9 @@ export const middlewares = (app: FastifyInstance): void => {
     app.register(formbody);
 
     app.register(helmet, {
+        referrerPolicy: {
+            policy: 'strict-origin-when-cross-origin',
+        },
         contentSecurityPolicy: {
             directives: {
                 defaultSrc: ['self'],
