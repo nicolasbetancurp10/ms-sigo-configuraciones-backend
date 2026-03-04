@@ -37,10 +37,33 @@ export const validateDataPubSub = <T>(schema: Schema, dataToValidate: Body): T =
     );
 };
 
-export const validatePubSub = (dataToValidate: Body, isPubSub?: string | null): PubSubPayload | null => {
-    if (dataToValidate && isPubSub !== null) {
-        const { error, value } = pubSubSchema.validate(dataToValidate, { convert: true });
-        if (!error) return value;
+
+
+export const validatePubSub = (dataToValidate: unknown, isPubSub?: string | null): PubSubPayload | null => {
+    if (!dataToValidate || typeof dataToValidate !== 'object') {
+        return null;
     }
+
+    if (isPubSub === null) {
+        return null;
+    }
+
+    const raw = dataToValidate as Record<string, any>;
+
+    const sanitized = {
+        message: {
+            data: raw?.message?.data,
+            publishTime: raw?.message?.publishTime,
+            messageId: raw?.message?.messageId,
+        },
+    };
+
+    const { error, value } = pubSubSchema.validate(sanitized, {
+        convert: true,
+        abortEarly: false,
+    });
+
+    if (!error) return value;
+
     return null;
 };

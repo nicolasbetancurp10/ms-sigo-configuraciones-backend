@@ -15,7 +15,5 @@ export const pubSubSchema = Joi.object<PubSubPayload>({
         data: Joi.string().required(),
         publishTime: Joi.string().required(),
         messageId: Joi.string().required(),
-    })
-        .unknown(true)
-        .required(),
-}).unknown(true);
+    }).required(),
+});
