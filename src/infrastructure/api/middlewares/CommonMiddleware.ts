@@ -35,9 +35,12 @@ export const middlewares = (app: FastifyInstance): void => {
                 scriptSrc: ['self', 'unsafe-inline', 'https:'],
             },
         },
+        global: true,
     });
 
     app.addHook('onSend', async (req: FastifyRequest, reply: FastifyReply, payload: unknown) => {
+        reply.header('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
+
         const { id, method, url, headers, params, query, body } = req as FastifyRequest & {
             body?: Record<string, unknown>;
         };
@@ -71,5 +74,7 @@ export const middlewares = (app: FastifyInstance): void => {
                 2,
             ),
         );
+
+        return payload;
     });
 };
