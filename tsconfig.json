@@ -1,17 +1,9 @@
 {
     "compilerOptions": {
-        "lib": [
-            "es5",
-            "es6",
-            "es7",
-            "es2015",
-            "es2016",
-            "es2017",
-            "es2018",
-            "esnext"
-        ],
+        "target": "ES2022",
+        "lib": ["ES2022"],
+        "moduleResolution": "node",
         "types": [
-            "reflect-metadata",
             "node",
             "jest"
         ],
@@ -20,11 +12,9 @@
             "./node_modules/@types",
         ],
         "module": "CommonJS",
-        "moduleResolution": "Node",
         "removeComments": true,
         "emitDecoratorMetadata": true,
         "experimentalDecorators": true,
-        "target": "es2017",
         "outDir": "dist",
         "baseUrl": "src",
         "inlineSourceMap": true,

@@ -10,7 +10,7 @@ export class SegmentosAppService {
     private segmentosApi = DEPENDENCY_CONTAINER.get(SegmentosApiClient);
 
     async getSegmentos(data: ISegmentos): Promise<Response<ISegmentosDataOut[] | [] | null>> {
-        let segmentos = await this.segmentosApi.getSegmentos(`id_aliado=${data.id_aliado}`);
+        const segmentos = await this.segmentosApi.getSegmentos(`id_aliado=${data.id_aliado}`);
         if (segmentos.length === 0) return Result.ok([]);
         segmentos.forEach((element) => {
             delete element.equipos_asociados;
@@ -20,7 +20,7 @@ export class SegmentosAppService {
                 id: element.id_segmento,
                 nombre: element.nombre_segmento,
                 segmento: `${element.id_segmento}-${element.nombre_segmento}`,
-                estado: element.estado
+                estado: element.estado,
             };
         });
         return Result.ok(segmentoRemodel);

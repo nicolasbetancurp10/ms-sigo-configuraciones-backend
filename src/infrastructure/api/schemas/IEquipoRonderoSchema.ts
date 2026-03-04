@@ -16,7 +16,7 @@ export const ronderoModificarSchema = Joi.object<EquipoRondero>({
     atributos: Joi.array().items(atributoSchema).messages(messages('atributos')),
     id_asociado: Joi.string().messages(messages('id_asociado')),
     scheduler: Joi.boolean().optional().messages(messages('scheduler')),
-    id_transaccion: Joi.number().integer().optional().messages(messages('id_transaccion'))
+    id_transaccion: Joi.number().integer().optional().messages(messages('id_transaccion')),
 });
 
 export const movilModificarSchema = Joi.object<EquipoMovilAliado>({
@@ -28,6 +28,5 @@ export const movilModificarSchema = Joi.object<EquipoMovilAliado>({
     id_segmento_antes: Joi.string().optional().messages(messages('id_segmento_antes')),
     retry: Joi.boolean().optional().messages(messages('retry')),
     scheduler: Joi.boolean().optional().messages(messages('scheduler')),
-    id_transaccion: Joi.number().integer().optional().messages(messages('id_transaccion'))
-
+    id_transaccion: Joi.number().integer().optional().messages(messages('id_transaccion')),
 });

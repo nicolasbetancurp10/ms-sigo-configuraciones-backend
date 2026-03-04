@@ -1,30 +1,48 @@
 import { FastifyError, FastifyInstance } from 'fastify';
 import { ErrorCode, Exception } from '@domain/exceptions';
 
-const buildErrorResponse = (error: FastifyError, cause?: string, statusCode?: number, errorCode?: ErrorCode) => {
+type Fastifyish = Partial<Pick<FastifyError, 'message' | 'code' | 'statusCode' | 'stack'>>;
+
+const toFastifyError = (err: unknown): FastifyError => {
+    if (typeof err === 'object' && err !== null && 'message' in err) {
+        return err as FastifyError;
+    }
+
     return {
-        isError: true,
-        message: error.message,
-        code: error.code || errorCode,
-        cause: cause || error.stack,
-        timestap: new Date(),
-        statusCode: statusCode || error.statusCode,
-    };
+        name: 'Error',
+        message: String(err),
+        code: 'UNKNOWN',
+        statusCode: 500,
+    } as FastifyError;
 };
 
-const translateError = (error: FastifyError) => {
-    if (error instanceof SyntaxError) {
-        return buildErrorResponse(error, 'Syntax error in JSON', 500, ErrorCode.SYNTAX_ERROR);
+const buildErrorResponse = (error: Fastifyish, cause?: string, statusCode?: number, errorCode?: ErrorCode) => ({
+    isError: true,
+    message: error.message ?? 'Unexpected error',
+    code: typeof error.code === 'string' ? error.code : errorCode,
+    cause: cause ?? error.stack,
+    timestamp: new Date(),
+    statusCode: statusCode ?? (typeof error.statusCode === 'number' ? error.statusCode : 500),
+});
+
+const translateError = (error: unknown) => {
+    const e = toFastifyError(error);
+
+    if (e instanceof SyntaxError) {
+        return buildErrorResponse(e, 'Syntax error in JSON', 500, ErrorCode.SYNTAX_ERROR);
     }
-    if (error instanceof Exception) return buildErrorResponse(error, error.cause ? error.cause : undefined);
-    console.error('log default translator: ', error);
-    return buildErrorResponse(error, 'Default translator error', 500, ErrorCode.UNKNOWN_ERROR);
+
+    if (e instanceof Exception) {
+        return buildErrorResponse(e, e.cause ?? undefined);
+    }
+
+    console.error('log default translator: ', e);
+    return buildErrorResponse(e, 'Default translator error', 500, ErrorCode.UNKNOWN_ERROR);
 };
 
 export const errorHandler = (application: FastifyInstance): void => {
     application.setErrorHandler((error, req, reply) => {
         const exception = translateError(error);
-        reply.statusCode = exception?.statusCode || 500;
-        reply.send({ ...exception, id: req.id });
+        reply.code(exception.statusCode).send({ ...exception, id: req.id });
     });
 };

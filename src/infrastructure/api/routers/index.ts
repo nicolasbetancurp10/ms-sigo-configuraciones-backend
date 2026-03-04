@@ -20,9 +20,13 @@ import {
 } from '../swagger';
 
 export const initRoutes = async (application: FastifyInstance): Promise<void> => {
-    application.get('/equipo-sugerido/inicio/:inicio/fin/:fin/terminal/:terminal', getEquipoSugeridoSchema,equipoSugeridoRoutter);
-    application.post('/equipoFijo', postEquipoFijoSchema,equipoFijo);
-    application.put('/equipoFijo', putEquipoFijoSchema,editEquipoFijo);
+    application.get(
+        '/equipo-sugerido/inicio/:inicio/fin/:fin/terminal/:terminal',
+        getEquipoSugeridoSchema,
+        equipoSugeridoRoutter,
+    );
+    application.post('/equipoFijo', postEquipoFijoSchema, equipoFijo);
+    application.put('/equipoFijo', putEquipoFijoSchema, editEquipoFijo);
     application.post('/equipoMovil', PostEquipoMovilSchema, equipoMovil);
     application.post('/equipoRondero', PostEquipoRonderoSchema, equipoRonderoRoutter);
     application.put('/cambiar-estado', PutCambiarEstadoSchema, equiposEstadoRoutter);

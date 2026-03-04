@@ -19,8 +19,9 @@ export const getEquipoSugeridoSchema = {
                 properties: {
                     isError: { type: 'boolean', example: false },
                     data: {
-                        type: 'number', example: 115,
-                        nullable: true
+                        type: 'number',
+                        example: 115,
+                        nullable: true,
                     },
                     timestamp: { type: 'string', example: '2023-11-30T21:26:38.154Z' },
                     id: { type: 'string', example: '17f8e2cd702db9a0019fc543ebc7c2e2b5f051c1' },
@@ -32,7 +33,8 @@ export const getEquipoSugeridoSchema = {
                 properties: {
                     message: {
                         type: 'string',
-                        example: 'Route GET:/ms-sigo-configuraciones/api/v1/equipo-sugerido/inicio/:inicio/fin/:fin/terminal/:terminal not found',
+                        example:
+                            'Route GET:/ms-sigo-configuraciones/api/v1/equipo-sugerido/inicio/:inicio/fin/:fin/terminal/:terminal not found',
                     },
                     error: { type: 'string', example: 'Not Found' },
                     statusCode: { type: 'number', example: 404 },

@@ -11,7 +11,7 @@ export const PostEquipoRonderoSchema = {
                 terminal: { type: 'number', example: 2 },
                 asociado: { type: 'string', example: '2' },
                 activo: { type: 'boolean', example: true },
-                especializacion: { type: 'number', example: 2 }
+                especializacion: { type: 'number', example: 2 },
             },
             required: ['nombre', 'codigo_equipo', 'usuario', 'terminal', 'asociado', 'activo'],
         },

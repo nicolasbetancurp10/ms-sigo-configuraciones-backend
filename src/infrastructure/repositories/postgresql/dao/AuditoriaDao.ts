@@ -38,6 +38,7 @@ export class AuditoriaDAO implements AuditoriaRepository {
         }
     }
 
+    // eslint-disable-next-line max-params
     public async updateResponseTimeAndTables(
         id_transaccion: number,
         response: string,

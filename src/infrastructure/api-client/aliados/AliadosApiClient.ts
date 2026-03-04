@@ -39,16 +39,16 @@ export class AliadosApiClient {
             });
             return response;
         } catch (e) {
-             return `Error en el consumo a Api de asociar equipo aliado ${e}`;
+            return `Error en el consumo a Api de asociar equipo aliado ${e}`;
         }
     }
 
     async editAsociacion(codigo_equipo: string, segmento_actual?: number, nuevo_segmento?: number): Promise<any> {
         const body = {
-            id_equipo : codigo_equipo,
-            id_segmentos_asociado : segmento_actual,
-            id_segmentos_asociar : nuevo_segmento
-        }
+            id_equipo: codigo_equipo,
+            id_segmentos_asociado: segmento_actual,
+            id_segmentos_asociar: nuevo_segmento,
+        };
         try {
             const response = await got.put({
                 url: `${URL_ALIADOS_ASOCIACION_CAMBIO}`,

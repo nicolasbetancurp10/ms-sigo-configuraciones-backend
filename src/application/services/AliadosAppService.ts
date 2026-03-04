@@ -12,7 +12,7 @@ export class AliadosAppService {
     async getAliado(data: IAliados): Promise<Response<IAliadosDataOut[] | [] | null>> {
         let vieneTerminal = '';
         data.terminal ? (vieneTerminal = `terminal=${data.terminal}`) : '';
-        let aliado = await this.aliadosApi.getAliado(vieneTerminal);
+        const aliado = await this.aliadosApi.getAliado(vieneTerminal);
         if (aliado.length === 0) return Result.ok([]);
         aliado.forEach((element) => {
             delete element.nombre_terminal;

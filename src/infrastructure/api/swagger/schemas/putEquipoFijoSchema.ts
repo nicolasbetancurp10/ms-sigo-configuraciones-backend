@@ -1,6 +1,7 @@
 export const putEquipoFijoSchema = {
     schema: {
-        description: 'Endpoint para modificar los equipos fijos, la transacción se realiza por medio de un body con todos los parametros que se solicitan para modificar el equipo.',
+        description:
+            'Endpoint para modificar los equipos fijos, la transacción se realiza por medio de un body con todos los parametros que se solicitan para modificar el equipo.',
         tags: ['Modificar equipos fijos'],
         body: {
             type: 'object',
@@ -23,133 +24,133 @@ export const putEquipoFijoSchema = {
                 ancho: { type: 'string', example: '222' },
                 alto: { type: 'string', example: '333' },
                 horario_detallado: {
-                  type: 'object',
-                  properties: {
-                    Lunes: {
-                      type: 'object',
-                      properties: {
-                        veinticuatro_horas: { type: 'boolean', example: false },
-                        abierto: { type: 'boolean', example: true },
-                        horarios: {
-                          type: 'array',
-                          items: {
+                    type: 'object',
+                    properties: {
+                        Lunes: {
                             type: 'object',
                             properties: {
-                              horaInicio: { type: 'string', example: '00:15', nullable: true},
-                              horaFin: { type: 'string', example: '00:30', nullable: true},
-                            }
-                          }
-                        }
-                      }
+                                veinticuatro_horas: { type: 'boolean', example: false },
+                                abierto: { type: 'boolean', example: true },
+                                horarios: {
+                                    type: 'array',
+                                    items: {
+                                        type: 'object',
+                                        properties: {
+                                            horaInicio: { type: 'string', example: '00:15', nullable: true },
+                                            horaFin: { type: 'string', example: '00:30', nullable: true },
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        Martes: {
+                            type: 'object',
+                            properties: {
+                                veinticuatro_horas: { type: 'boolean', example: false },
+                                abierto: { type: 'boolean', example: true },
+                                horarios: {
+                                    type: 'array',
+                                    items: {
+                                        type: 'object',
+                                        properties: {
+                                            horaInicio: { type: 'string', example: '00:15', nullable: true },
+                                            horaFin: { type: 'string', example: '00:30', nullable: true },
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        Miercoles: {
+                            type: 'object',
+                            properties: {
+                                veinticuatro_horas: { type: 'boolean', example: false },
+                                abierto: { type: 'boolean', example: true },
+                                horarios: {
+                                    type: 'array',
+                                    items: {
+                                        type: 'object',
+                                        properties: {
+                                            horaInicio: { type: 'string', example: '00:15', nullable: true },
+                                            horaFin: { type: 'string', example: '00:30', nullable: true },
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        Jueves: {
+                            type: 'object',
+                            properties: {
+                                veinticuatro_horas: { type: 'boolean', example: false },
+                                abierto: { type: 'boolean', example: true },
+                                horarios: {
+                                    type: 'array',
+                                    items: {
+                                        type: 'object',
+                                        properties: {
+                                            horaInicio: { type: 'string', example: '00:15', nullable: true },
+                                            horaFin: { type: 'string', example: '00:30', nullable: true },
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        Viernes: {
+                            type: 'object',
+                            properties: {
+                                veinticuatro_horas: { type: 'boolean', example: false },
+                                abierto: { type: 'boolean', example: true },
+                                horarios: {
+                                    type: 'array',
+                                    items: {
+                                        type: 'object',
+                                        properties: {
+                                            horaInicio: { type: 'string', example: '00:15', nullable: true },
+                                            horaFin: { type: 'string', example: '00:30', nullable: true },
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        Sabado: {
+                            type: 'object',
+                            properties: {
+                                veinticuatro_horas: { type: 'boolean', example: false },
+                                abierto: { type: 'boolean', example: true },
+                                horarios: {
+                                    type: 'array',
+                                    items: {
+                                        type: 'object',
+                                        properties: {
+                                            horaInicio: { type: 'string', example: '00:15', nullable: true },
+                                            horaFin: { type: 'string', example: '00:30', nullable: true },
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        Domingo: {
+                            type: 'object',
+                            properties: {
+                                veinticuatro_horas: { type: 'boolean', example: false },
+                                abierto: { type: 'boolean', example: true },
+                                horarios: {
+                                    type: 'array',
+                                    items: {
+                                        type: 'object',
+                                        properties: {
+                                            horaInicio: { type: 'string', example: '00:15', nullable: true },
+                                            horaFin: { type: 'string', example: '00:30', nullable: true },
+                                        },
+                                    },
+                                },
+                            },
+                        },
                     },
-                    Martes: {
-                      type: 'object',
-                      properties: {
-                        veinticuatro_horas: { type: 'boolean', example: false },
-                        abierto: { type: 'boolean', example: true },
-                        horarios: {
-                          type: 'array',
-                          items: {
-                            type: 'object',
-                            properties: {
-                              horaInicio: { type: 'string', example: '00:15', nullable: true},
-                              horaFin: { type: 'string', example: '00:30', nullable: true},
-                            }
-                          }
-                        }
-                      }
-                    },
-                    Miercoles: {
-                      type: 'object',
-                      properties: {
-                        veinticuatro_horas: { type: 'boolean', example: false },
-                        abierto: { type: 'boolean', example: true },
-                        horarios: {
-                          type: 'array',
-                          items: {
-                            type: 'object',
-                            properties: {
-                              horaInicio: { type: 'string', example: '00:15', nullable: true},
-                              horaFin: { type: 'string', example: '00:30', nullable: true},
-                            }
-                          }
-                        }
-                      }
-                    },
-                    Jueves: {
-                      type: 'object',
-                      properties: {
-                        veinticuatro_horas: { type: 'boolean', example: false },
-                        abierto: { type: 'boolean', example: true },
-                        horarios: {
-                          type: 'array',
-                          items: {
-                            type: 'object',
-                            properties: {
-                              horaInicio: { type: 'string', example: '00:15', nullable: true},
-                              horaFin: { type: 'string', example: '00:30', nullable: true},
-                            }
-                          }
-                        }
-                      }
-                    },
-                    Viernes: {
-                      type: 'object',
-                      properties: {
-                        veinticuatro_horas: { type: 'boolean', example: false },
-                        abierto: { type: 'boolean', example: true },
-                        horarios: {
-                          type: 'array',
-                          items: {
-                            type: 'object',
-                            properties: {
-                              horaInicio: { type: 'string', example: '00:15', nullable: true},
-                              horaFin: { type: 'string', example: '00:30', nullable: true},
-                            }
-                          }
-                        }
-                      }
-                    },
-                    Sabado: {
-                      type: 'object',
-                      properties: {
-                        veinticuatro_horas: { type: 'boolean', example: false },
-                        abierto: { type: 'boolean', example: true },
-                        horarios: {
-                          type: 'array',
-                          items: {
-                            type: 'object',
-                            properties: {
-                              horaInicio: { type: 'string', example: '00:15', nullable: true},
-                              horaFin: { type: 'string', example: '00:30', nullable: true},
-                            }
-                          }
-                        }
-                      }
-                    },
-                    Domingo: {
-                      type: 'object',
-                      properties: {
-                        veinticuatro_horas: { type: 'boolean', example: false },
-                        abierto: { type: 'boolean', example: true },
-                        horarios: {
-                          type: 'array',
-                          items: {
-                            type: 'object',
-                            properties: {
-                              horaInicio: { type: 'string', example: '00:15', nullable: true},
-                              horaFin: { type: 'string', example: '00:30', nullable: true},
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
                 },
                 codigo_equipo: { type: 'string', example: '3159' },
-                retry: { type: 'boolean', example: false }
+                retry: { type: 'boolean', example: false },
             },
-            required: ['terminal' , 'codigo_equipo' , 'usuario_equipo'],
+            required: ['terminal', 'codigo_equipo', 'usuario_equipo'],
         },
         response: {
             '200': {

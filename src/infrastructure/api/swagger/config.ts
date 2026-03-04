@@ -1,8 +1,7 @@
-import { getURI, HOST } from '@util';
-import { FastifyDynamicSwaggerOptions } from '@fastify/swagger';
+import type { FastifyDynamicSwaggerOptions } from '@fastify/swagger';
+import { HOST } from '@util';
 
 export const swagger_config: FastifyDynamicSwaggerOptions = {
-    routePrefix: `${getURI()}/api/v1/docs`,
     swagger: {
         info: {
             title: 'Onpremises Microservice Template',
@@ -15,10 +14,9 @@ export const swagger_config: FastifyDynamicSwaggerOptions = {
             },
         },
         host: HOST,
-        schemes: [HOST === 'api.coordinadora.com' || 'api-testing.coordinadora.com' ? 'https' : 'http'],
+        schemes: [HOST === 'api.coordinadora.com' || HOST === 'api-testing.coordinadora.com' ? 'https' : 'http'],
         consumes: ['application/json'],
         produces: ['application/json'],
     },
-    exposeRoute: true,
     hideUntagged: true,
 };

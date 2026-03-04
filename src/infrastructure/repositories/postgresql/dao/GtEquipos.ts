@@ -4,6 +4,7 @@ import { IDatabase, IMain } from 'pg-promise';
 import { GtEquiposRepository } from '@domain/repository';
 import { IEquipoExisting } from '@application/data/in';
 import { PostgresError } from '@domain/exceptions';
+import { parseError } from '@util';
 
 @injectable()
 export class GtEquiposDAO implements GtEquiposRepository {
@@ -16,9 +17,10 @@ export class GtEquiposDAO implements GtEquiposRepository {
                 [entity.equipo, entity.terminal],
             );
             return response.exists;
-        } catch ({ code, name, message, stack }) {
-            console.error('Error en consulta gt', message);
-            throw new PostgresError(code as string, message as string);
+        } catch (error: unknown) {
+            const { code, message } = parseError(error);
+            console.error(`Error en getAsociado, ${message}`);
+            throw new PostgresError(code ?? '', message ?? '');
         }
     }
 }

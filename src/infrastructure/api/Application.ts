@@ -13,6 +13,14 @@ import { getURI } from '@util';
 
 export const application = fastify({
     genReqId: (_) => randomBytes(20).toString('hex'),
+    ajv: {
+        plugins: [
+            (ajv) => {
+                ajv.addKeyword({ keyword: 'example' });
+                return ajv;
+            },
+        ],
+    },
 });
 
 // middlewares

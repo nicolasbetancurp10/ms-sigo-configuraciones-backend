@@ -1,28 +1,50 @@
-import { FastifyInstance } from 'fastify';
+import { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import cors from '@fastify/cors';
 import helmet from '@fastify/helmet';
 import formbody from '@fastify/formbody';
 import { validatePubSub } from '@infrastructure/api';
+import { env } from 'process';
+import { obtenerValidadorCors } from '@util';
 
-type Payload = Record<string, unknown>;
 
-export const middlewares = (application: FastifyInstance): void => {
-    application.register(cors);
-    application.register(formbody);
-    application.register(helmet, {
+export const middlewares = (app: FastifyInstance): void => {
+    const allowedOrigins = env?.ALLOWED_ORIGINS ?? '';
+
+    app.register(cors, {
+        origin: (origin, callback) => {
+            obtenerValidadorCors(allowedOrigins)(origin, (err, allow) => {
+                if (typeof allow === 'string') {
+                    callback(err, allow === 'true');
+                } else {
+                    callback(err, allow);
+                }
+            });
+        },
+    });
+
+    app.register(formbody);
+
+    app.register(helmet, {
         contentSecurityPolicy: {
             directives: {
-                defaultSrc: [`'self'`],
-                styleSrc: [`'self'`, `'unsafe-inline'`],
-                imgSrc: [`'self'`, 'data:', 'validator.swagger.io'],
-                scriptSrc: [`'self'`, `https: 'unsafe-inline'`],
+                defaultSrc: ['self'],
+                styleSrc: ['self', 'unsafe-inline'],
+                imgSrc: ['self', 'data:', 'validator.swagger.io'],
+                scriptSrc: ['self', 'unsafe-inline', 'https:'],
             },
         },
     });
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    application.addHook<Payload, any>('onSend', async (req, reply, payload) => {
-        const { id, method, url, headers, params, query, body } = req;
-        const isPubSub = validatePubSub(body, body?.message?.data ? body.message.data : null);
+
+    app.addHook('onSend', async (req: FastifyRequest, reply: FastifyReply, payload: unknown) => {
+        const { id, method, url, headers, params, query, body } = req as FastifyRequest & {
+            body?: Record<string, unknown>;
+        };
+
+        const b = (body ?? {}) as Record<string, any>;
+        const pubsubData = b?.message?.data ?? null;
+
+        const isPubSub = validatePubSub(body, pubsubData);
+
         console.log(
             JSON.stringify(
                 {

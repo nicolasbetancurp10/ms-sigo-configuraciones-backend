@@ -1,2 +1,2 @@
-export * from './ITransaccion'
-export * from './IErroresReplica'
+export * from './ITransaccion';
+export * from './IErroresReplica';
