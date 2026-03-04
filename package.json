@@ -37,7 +37,7 @@
         "@google-cloud/firestore": "5.0.2",
         "crypto": "1.0.1",
         "dotenv": "16.0.0",
-        "got": "11.8.2",
+        "got": "11.8.5",
         "inversify": "6.0.1",
         "joi": "17.6.0",
         "module-alias": "2.2.2",
