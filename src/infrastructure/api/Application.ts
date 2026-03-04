@@ -10,6 +10,7 @@ import { middlewares, errorHandler } from '@infrastructure/api/middlewares';
 import { swagger_config } from '@infrastructure/api/swagger';
 import { initRoutes } from '@infrastructure/api/routers';
 import { getURI } from '@util';
+import { rateLimitMiddleware } from './middlewares/RateLimitMiddleware';
 
 export const application = fastify({
     genReqId: (_) => randomBytes(20).toString('hex'),
@@ -25,6 +26,7 @@ export const application = fastify({
 
 // middlewares
 middlewares(application);
+rateLimitMiddleware(application);
 errorHandler(application);
 
 // swagger

@@ -19,3 +19,8 @@ export const URL_SEGMENTOS_CONSULTA = process.env.URL_SEGMENTOS_CONSULTA;
 export const URL_ALIADOS_ASOCIAR = process.env.URL_ALIADOS_ASOCIAR;
 
 export const URL_ALIADOS_ASOCIACION_CAMBIO = process.env.URL_ALIADOS_ASOCIACION_CAMBIO;
+
+export const RATE_LIMIT_MAX = Number(process.env.RATE_LIMIT_MAX) || 250;
+
+export const RATE_LIMIT_TIME_WINDOW =
+    Number(process.env.RATE_LIMIT_TIME_WINDOW) || 60000;
