@@ -17,8 +17,6 @@
         "experimentalDecorators": true,
         "outDir": "dist",
         "baseUrl": "src",
-        "inlineSourceMap": true,
-        "inlineSources": true,
         "esModuleInterop": true,
         "noUnusedLocals": true,
         "noUnusedParameters": true,
