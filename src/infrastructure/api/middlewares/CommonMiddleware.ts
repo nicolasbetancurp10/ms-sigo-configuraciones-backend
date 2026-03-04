@@ -24,15 +24,14 @@ export const middlewares = (app: FastifyInstance): void => {
     app.register(formbody);
 
     app.register(helmet, {
-        referrerPolicy: {
-            policy: 'strict-origin-when-cross-origin',
-        },
+        referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
         contentSecurityPolicy: {
             directives: {
-                defaultSrc: ['self'],
-                styleSrc: ['self', 'unsafe-inline'],
-                imgSrc: ['self', 'data:', 'validator.swagger.io'],
-                scriptSrc: ['self', 'unsafe-inline', 'https:'],
+                defaultSrc: ["'self'"],
+                styleSrc: ["'self'", "'unsafe-inline'"],
+                imgSrc: ["'self'", 'data:', 'validator.swagger.io'],
+                scriptSrc: ["'self'", "'unsafe-inline'", 'https:'],
+                upgradeInsecureRequests: [],
             },
         },
         hsts: {
@@ -40,7 +39,6 @@ export const middlewares = (app: FastifyInstance): void => {
             includeSubDomains: true,
             preload: true,
         },
-        global: true,
     });
 
     app.addHook('onSend', async (req: FastifyRequest, reply: FastifyReply, payload: unknown) => {

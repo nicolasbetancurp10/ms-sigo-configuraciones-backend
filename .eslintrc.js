@@ -33,13 +33,7 @@ module.exports = {
         'no-multi-spaces': 2,
         'no-trailing-spaces': 2,
 
-        quotes: [
-            'error',
-            'single',
-            {
-                allowTemplateLiterals: true,
-            },
-        ],
+        quotes: ['error', 'single', { allowTemplateLiterals: true, avoidEscape: true }],
 
         'one-var': ['error', 'never'],
         'no-unreachable': 'error',
