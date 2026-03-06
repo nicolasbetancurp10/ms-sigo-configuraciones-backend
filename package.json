@@ -1,6 +1,6 @@
 {
     "name": "cm-hexagonal-nodejs-op-template",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "main": "dist/infrastructure/api/Server.js",
     "description": "Proyecto que contiene la plantilla para los microservicios de Coordinadora",
     "license": "UNLICENSED",
@@ -28,15 +28,15 @@
         "pre-commit": "yarn test && yarn lint"
     },
     "dependencies": {
-        "fastify": "5.7.3",
         "@fastify/cors": "10.0.1",
         "@fastify/formbody": "8.0.1",
         "@fastify/helmet": "12.0.1",
-        "@fastify/swagger": "9.2.0",
         "@fastify/rate-limit": "10.3.0",
+        "@fastify/swagger": "9.2.0",
         "@google-cloud/firestore": "8.3.0",
         "crypto": "1.0.1",
         "dotenv": "16.0.0",
+        "fastify": "5.7.3",
         "got": "11.8.5",
         "inversify": "6.0.1",
         "joi": "17.6.0",
@@ -46,14 +46,14 @@
         "yarn": "1.22.19"
     },
     "devDependencies": {
-        "@typescript-eslint/eslint-plugin": "5.21.0",
-        "@typescript-eslint/parser": "5.21.0",
-        "eslint": "8.14.0",
         "@commitlint/cli": "16.2.4",
         "@commitlint/config-conventional": "16.2.4",
         "@types/jest": "27.4.1",
         "@types/node": "20",
         "@types/supertest": "2.0.12",
+        "@typescript-eslint/eslint-plugin": "6.21.0",
+        "@typescript-eslint/parser": "6.21.0",
+        "eslint": "8.57.0",
         "eslint-config-prettier": "8.5.0",
         "eslint-plugin-prettier": "4.0.0",
         "husky": "7.0.4",

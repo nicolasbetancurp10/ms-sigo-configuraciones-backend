@@ -14,3 +14,10 @@ export interface errorsResponse {
     cause: string;
     retry?: boolean;
 }
+
+export interface EquiposApiMessageResponse {
+    isError: boolean;
+    data: string;
+    timestamp: string;
+    cause: string;
+}

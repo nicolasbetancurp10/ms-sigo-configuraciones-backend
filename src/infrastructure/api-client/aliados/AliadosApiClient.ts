@@ -2,7 +2,7 @@ import 'reflect-metadata';
 import { injectable } from 'inversify';
 import { URL_ALIADOS_ASOCIAR, URL_ALIADOS_CONSULTA, URL_ALIADOS_ASOCIACION_CAMBIO } from '@util';
 import got from 'got';
-import { APIConsultaAliadosResponse, Registros } from './interfaces/APIConsultaEquiposResponse';
+import { AliadoResponse, APIConsultaAliadosResponse, Registros } from './interfaces/APIConsultaEquiposResponse';
 import { iEquiposFijos } from '@application/data/in';
 import { IEquipoMovilRemodel } from '@infrastructure/api-Equipos/equipos-parametrizacion';
 
@@ -21,7 +21,7 @@ export class AliadosApiClient {
         }
     }
 
-    async relateAliado(data: iEquiposFijos | IEquipoMovilRemodel, movil: boolean): Promise<any | string> {
+    async relateAliado(data: iEquiposFijos | IEquipoMovilRemodel, movil: boolean): Promise<AliadoResponse | string> {
         const body = {
             id_segmentos: data.id_segmento,
             codigo_equipo: data.codigo_droop,
@@ -31,7 +31,7 @@ export class AliadosApiClient {
             tipo_equipo: movil ? 'movil' : 'fijo',
         };
         try {
-            const response = await got.post({
+            const response = await got.post<AliadoResponse>({
                 url: `${URL_ALIADOS_ASOCIAR}`,
                 responseType: 'json',
                 resolveBodyOnly: true,
@@ -43,14 +43,18 @@ export class AliadosApiClient {
         }
     }
 
-    async editAsociacion(codigo_equipo: string, segmento_actual?: number, nuevo_segmento?: number): Promise<any> {
+    async editAsociacion(
+        codigo_equipo: string,
+        segmento_actual?: number,
+        nuevo_segmento?: number,
+    ): Promise<AliadoResponse | string> {
         const body = {
             id_equipo: codigo_equipo,
             id_segmentos_asociado: segmento_actual,
             id_segmentos_asociar: nuevo_segmento,
         };
         try {
-            const response = await got.put({
+            const response = await got.put<AliadoResponse>({
                 url: `${URL_ALIADOS_ASOCIACION_CAMBIO}`,
                 responseType: 'json',
                 resolveBodyOnly: true,

@@ -22,5 +22,4 @@ export const URL_ALIADOS_ASOCIACION_CAMBIO = process.env.URL_ALIADOS_ASOCIACION_
 
 export const RATE_LIMIT_MAX = Number(process.env.RATE_LIMIT_MAX) || 250;
 
-export const RATE_LIMIT_TIME_WINDOW =
-    Number(process.env.RATE_LIMIT_TIME_WINDOW) || 60000;
+export const RATE_LIMIT_TIME_WINDOW = Number(process.env.RATE_LIMIT_TIME_WINDOW) || 60000;

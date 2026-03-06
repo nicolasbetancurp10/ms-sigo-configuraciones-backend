@@ -8,6 +8,12 @@ export interface Registros {
     id_segmento: number;
     nombre_segmento: string;
     estado: boolean;
-    equipos_asociados: any;
+    equipos_asociados?: (equiposAsociados | null)[];
 }
 
+export interface equiposAsociados {
+    codigo_equipo: string;
+    terminal: string;
+    activo: boolean;
+    nombre: string;
+}

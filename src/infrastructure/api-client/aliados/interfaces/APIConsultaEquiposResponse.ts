@@ -15,5 +15,10 @@ export interface Registros {
 
 export interface dataResponse {
     registros: Registros[];
-    paginador: any;
+}
+
+export interface AliadoResponse<T = unknown> {
+    isError: boolean;
+    data?: T;
+    timestamp?: string;
 }

@@ -29,6 +29,8 @@ import { errorsResponse } from '@application/data/out/IEquiposMoviles';
 import { AliadosApiClient } from '@infrastructure/api-client/aliados';
 import { EquiposRonderosEntity } from '@domain/entities/EquiposRonderosEntity';
 import { remodel } from '@application/util/remodelEquipomovil';
+import { aliadoErrorToString } from '@application/util/helpers';
+import { AliadoResponse } from '@infrastructure/api-client/aliados/interfaces/APIConsultaEquiposResponse';
 
 @injectable()
 export class EquipoService {
@@ -87,7 +89,10 @@ export class EquipoService {
             if (data.aliado) {
                 if (!data.id_segmento) return Result.notOk('El id_segmento es obligatorio cuando es droop aliado');
                 const response = await this.aliadoApiClient.relateAliado(data, false);
-                if (response.isError === true || (typeof response === 'string' && response.includes('Error'))) {
+                if (
+                    (response as AliadoResponse).isError === true ||
+                    (typeof response === 'string' && response.includes('Error'))
+                ) {
                     let idAuditoriaTransaction = data.id_transaccion ? data.id_transaccion : null;
                     if (!data.scheduler) {
                         const transaccion = TransaccionEntity.create({
@@ -114,13 +119,13 @@ export class EquipoService {
                                 tabla: 'Dominio aliados',
                                 repositorio: 'aliados',
                                 query: JSON.stringify(data),
-                                error: response,
+                                error: aliadoErrorToString(response),
                             });
                             this.auditoriaRepository.insertErrorReplica(erroresEntity);
                             return Result.notOk('No se pudo asociar en aliados.');
                         }
                     }
-                    return Result.notOkAliado(response);
+                    return Result.notOkAliado(aliadoErrorToString(response));
                 }
             }
             if (equiposResponse) return Result.ok(equiposResponse.data);
@@ -128,7 +133,10 @@ export class EquipoService {
         if (data.aliado) {
             if (!data.id_segmento) return Result.notOk('El id_segmento es obligatorio cuando es droop aliado');
             const response = await this.aliadoApiClient.relateAliado(data, false);
-            if (response.isError === true || (typeof response === 'string' && response.includes('Error'))) {
+            if (
+                (response as AliadoResponse).isError === true ||
+                (typeof response === 'string' && response.includes('Error'))
+            ) {
                 let idAuditoriaTransaction = data.id_transaccion ? data.id_transaccion : null;
                 if (!data.scheduler) {
                     const transaccion = TransaccionEntity.create({
@@ -155,13 +163,13 @@ export class EquipoService {
                             tabla: 'Dominio aliados',
                             repositorio: 'aliados',
                             query: JSON.stringify(data),
-                            error: response,
+                            error: aliadoErrorToString(response),
                         });
                         this.auditoriaRepository.insertErrorReplica(erroresEntity);
                         return Result.notOk('No se pudo asociar en aliados.');
                     }
                 }
-                return Result.notOkAliado(response);
+                return Result.notOkAliado(aliadoErrorToString(response));
             }
         }
         return Result.ok('Equipo asociado con exito');
@@ -228,14 +236,14 @@ export class EquipoService {
         return Result.notOk(responseUpdate);
     }
 
-    async editAsociacion(data: IEditEquipos): Promise<any> {
+    async editAsociacion(data: IEditEquipos): Promise<Response<string | null>> {
         try {
             const reasociacion = await this.aliadoApiClient.editAsociacion(
                 `${data.codigo_equipo}-${data.terminal}`,
                 data.segmento_actual,
                 data.nuevo_segmento,
             );
-            if (reasociacion.isError) {
+            if ((reasociacion as AliadoResponse).isError) {
                 let idAuditoriaTransaction = data.id_transaccion ? data.id_transaccion : null;
                 if (!data.scheduler) {
                     const transaccion = TransaccionEntity.create({
@@ -262,7 +270,7 @@ export class EquipoService {
                             tabla: 'Dominio aliados',
                             repositorio: 'aliados',
                             query: JSON.stringify(data),
-                            error: reasociacion,
+                            error: aliadoErrorToString(reasociacion),
                         });
                         this.auditoriaRepository.insertErrorReplica(erroresEntity);
                     }
@@ -301,7 +309,7 @@ export class EquipoService {
                             tabla: 'Dominio aliados',
                             repositorio: 'aliados',
                             query: JSON.stringify(data),
-                            error: reasociacion,
+                            error: aliadoErrorToString(reasociacion),
                         });
                         this.auditoriaRepository.insertErrorReplica(erroresEntity);
                     }
@@ -317,14 +325,15 @@ export class EquipoService {
         }
     }
 
-    async editAsociacionMovil(data: EquipoMovilAliado): Promise<any> {
+    async editAsociacionMovil(data: EquipoMovilAliado): Promise<Response<string | null>> {
         try {
             const reasociacion = await this.aliadoApiClient.editAsociacion(
                 `${data.codigo_equipo}-${data.terminal}`,
                 data.id_segmento_antes,
                 data.id_segmento,
             );
-            if (reasociacion.isError) {
+
+            if ((reasociacion as AliadoResponse).isError) {
                 let idAuditoriaTransaction = data.id_transaccion ? data.id_transaccion : null;
                 if (!data.scheduler) {
                     const transaccion = TransaccionEntity.create({
@@ -351,13 +360,14 @@ export class EquipoService {
                             tabla: 'Dominio aliados',
                             repositorio: 'aliados',
                             query: JSON.stringify(data),
-                            error: reasociacion,
+                            error: aliadoErrorToString(reasociacion),
                         });
                         this.auditoriaRepository.insertErrorReplica(erroresEntity);
                     }
                 }
                 return Result.notOk('Error en la modificación de asociación del equipo, solicitar soporte.');
             }
+
             if (!reasociacion) {
                 if (data.retry) {
                     return Result.notOkAliado(
@@ -390,13 +400,14 @@ export class EquipoService {
                             tabla: 'Dominio aliados',
                             repositorio: 'aliados',
                             query: JSON.stringify(data),
-                            error: reasociacion,
+                            error: aliadoErrorToString(reasociacion),
                         });
                         this.auditoriaRepository.insertErrorReplica(erroresEntity);
                     }
                 }
                 return Result.notOkAliado('El servicio para la modificación de la asociación se encuentra caído.');
             }
+
             if (data.retry) return Result.ok('Asociación modificada con éxito.');
             return Result.ok('Equipo modificado con éxito.');
         } catch {
@@ -412,11 +423,16 @@ export class EquipoService {
             const equiposResponse = await this.equiposApi.createEquipo(entity);
             if (!equiposResponse) return Result.notOk('No se pudo crear el equipo');
             if (equiposResponse.isError) return Result.notOk(equiposResponse.data);
+
             if (data.aliado) {
                 try {
                     if (!data.id_segmento) return Result.notOk('El id_segmento es obligatorio cuando es movil aliado');
                     const response = await this.aliadoApiClient.relateAliado(remodel(data), true);
-                    if (response.isError === true || (typeof response === 'string' && response.includes('Error'))) {
+
+                    if (
+                        (response as AliadoResponse).isError === true ||
+                        (typeof response === 'string' && response.includes('Error'))
+                    ) {
                         let idAuditoriaTransaction = data.id_transaccion ? data.id_transaccion : null;
                         if (!data.scheduler) {
                             const transaccion = TransaccionEntity.create({
@@ -443,7 +459,7 @@ export class EquipoService {
                                     tabla: 'Dominio aliados',
                                     repositorio: 'aliados',
                                     query: JSON.stringify(data),
-                                    error: response,
+                                    error: aliadoErrorToString(response),
                                 });
                                 this.auditoriaRepository.insertErrorReplica(erroresEntity);
                             }
@@ -451,16 +467,21 @@ export class EquipoService {
                         return Result.notOk('Error en la asociacion del equipo, solicitar soporte');
                     }
                     return Result.ok('Equipo creado con éxito.');
-                } catch (error) {
+                } catch {
                     return Result.notOkAliado('Error en la asociacion del equipo, reintentar');
                 }
             }
         }
+
         if (data.retry) {
             try {
                 if (!data.id_segmento) return Result.notOk('El id_segmento es obligatorio cuando es movil aliado');
                 const response = await this.aliadoApiClient.relateAliado(remodel(data), true);
-                if (response.isError === true || (typeof response === 'string' && response.includes('Error'))) {
+
+                if (
+                    (response as AliadoResponse).isError === true ||
+                    (typeof response === 'string' && response.includes('Error'))
+                ) {
                     let idAuditoriaTransaction = data.id_transaccion ? data.id_transaccion : null;
                     if (!data.scheduler) {
                         const transaccion = TransaccionEntity.create({
@@ -487,18 +508,20 @@ export class EquipoService {
                                 tabla: 'Dominio aliados',
                                 repositorio: 'aliados',
                                 query: JSON.stringify(data),
-                                error: response,
+                                error: aliadoErrorToString(response),
                             });
                             this.auditoriaRepository.insertErrorReplica(erroresEntity);
                         }
                     }
                     return Result.notOk('Error en la asociacion del equipo, solicitar soporte');
                 }
+
                 return Result.ok('Equipo asociado con exito');
-            } catch (error) {
+            } catch {
                 return Result.notOkAliado('Error en la asociacion del equipo, reintentar');
             }
         }
+
         return Result.ok('Equipo creado con exito');
     }
 
@@ -557,16 +580,20 @@ export class EquipoService {
                 return equiposResponse;
             }
         }
+
         const ronderoEntity = EquiposRonderosEntity.create(data);
         if (data.atributos) {
             const equiposResponse = await this.equiposApi.modifyEquipoRondero(ronderoEntity);
             if (!equiposResponse) return Result.notOk('Error en la actualización del equipo por servicio caído.');
             if (equiposResponse.isError === true) {
-                if (equiposResponse.data[0].cause === 'El nombre del equipo no puede ser vacío.')
-                    return Result.notOk(equiposResponse.data[0].cause);
+                const firstCause = (equiposResponse.data?.[0] as { cause?: string } | undefined)?.cause;
+                if (firstCause === 'El nombre del equipo no puede ser vacío.') {
+                    return Result.notOk(firstCause);
+                }
                 return Result.notOk('Error en la modificación de asociación del equipo, solicitar soporte.');
             }
         }
+
         if (data.id_segmento && data.id_segmento_antes) {
             const equiposResponse = await this.editAsociacionMovil(data);
             if (!equiposResponse)

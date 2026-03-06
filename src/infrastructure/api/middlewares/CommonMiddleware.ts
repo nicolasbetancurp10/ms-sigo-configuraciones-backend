@@ -48,8 +48,10 @@ export const middlewares = (app: FastifyInstance): void => {
             body?: Record<string, unknown>;
         };
 
-        const b = (body ?? {}) as Record<string, any>;
-        const pubsubData = b?.message?.data ?? null;
+        const b = (body ?? {}) as Record<string, unknown>;
+
+        const pubsubData =
+            typeof b === 'object' && b !== null ? (b as { message?: { data?: string } }).message?.data ?? null : null;
 
         const isPubSub = validatePubSub(body, pubsubData);
 

@@ -3,6 +3,14 @@ import { parse, decode } from '@util';
 import { pubSubSchema, PubSubPayload } from '@infrastructure/api/schemas';
 import { BadMessageException, BadMessagePubSubException } from '@domain/exceptions';
 
+interface RawPubSubMessage {
+    message?: {
+        data?: string;
+        publishTime?: string;
+        messageId?: string;
+    };
+}
+
 type Schema = Joi.ObjectSchema | Joi.ArraySchema;
 type Body = Record<string, unknown> | undefined | unknown;
 
@@ -36,9 +44,6 @@ export const validateDataPubSub = <T>(schema: Schema, dataToValidate: Body): T =
         'No hay mensaje o data para validar, reintente con un mensaje diferente.',
     );
 };
-
-
-
 export const validatePubSub = (dataToValidate: unknown, isPubSub?: string | null): PubSubPayload | null => {
     if (!dataToValidate || typeof dataToValidate !== 'object') {
         return null;
@@ -48,13 +53,13 @@ export const validatePubSub = (dataToValidate: unknown, isPubSub?: string | null
         return null;
     }
 
-    const raw = dataToValidate as Record<string, any>;
+    const raw = dataToValidate as RawPubSubMessage;
 
     const sanitized = {
         message: {
-            data: raw?.message?.data,
-            publishTime: raw?.message?.publishTime,
-            messageId: raw?.message?.messageId,
+            data: raw.message?.data,
+            publishTime: raw.message?.publishTime,
+            messageId: raw.message?.messageId,
         },
     };
 

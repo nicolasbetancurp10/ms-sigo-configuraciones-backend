@@ -7,6 +7,7 @@ import { EquipoEditEntity, EquipoFijoEntity } from '@domain/entities';
 import { EquipoMovilEntity } from '@domain/entities/EquipoMovilEntity';
 import { IEquiposRelacionDataIn } from './interfaces/IAsociarEquipoRequest';
 import { EquiposRonderosEntity } from '@domain/entities/EquiposRonderosEntity';
+import { EquiposApiMessageResponse } from '@application/data/out/IEquiposMoviles';
 
 @injectable()
 export class EquiposApiClient {
@@ -54,9 +55,9 @@ export class EquiposApiClient {
         }
     }
 
-    async modifyEquipoRondero(data: EquiposRonderosEntity): Promise<string | null | any> {
+    async modifyEquipoRondero(data: EquiposRonderosEntity): Promise<EquiposApiMessageResponse | null> {
         try {
-            const response = await got.put<any>({
+            const response = await got.put<EquiposApiMessageResponse>({
                 url: `${URL_EQUIPOS}equipos`,
                 responseType: 'json',
                 resolveBodyOnly: true,
@@ -98,9 +99,9 @@ export class EquiposApiClient {
             return null;
         }
     }
-    async modifyEquipoRonderoAsociacion(data: EquiposRonderosEntity): Promise<string | null | any> {
+    async modifyEquipoRonderoAsociacion(data: EquiposRonderosEntity): Promise<EquiposApiMessageResponse | null> {
         try {
-            const response = await got.patch<any>({
+            const response = await got.patch<EquiposApiMessageResponse>({
                 url: `${URL_EQUIPOS}equipos/asociaciones`,
                 responseType: 'json',
                 resolveBodyOnly: true,
