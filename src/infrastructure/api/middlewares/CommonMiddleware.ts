@@ -41,45 +41,8 @@ export const middlewares = (app: FastifyInstance): void => {
         },
     });
 
-    app.addHook('onSend', async (req: FastifyRequest, reply: FastifyReply, payload: unknown) => {
+    app.addHook('onSend', async (req, reply, payload) => {
         reply.header('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
-
-        const { id, method, url, headers, params, query, body } = req as FastifyRequest & {
-            body?: Record<string, unknown>;
-        };
-
-        const b = (body ?? {}) as Record<string, unknown>;
-
-        const pubsubData =
-            typeof b === 'object' && b !== null ? (b as { message?: { data?: string } }).message?.data ?? null : null;
-
-        const isPubSub = validatePubSub(body, pubsubData);
-
-        console.log(
-            JSON.stringify(
-                {
-                    application: process.env.APP_NAME ?? 'APP_NAME NOT FOUND',
-                    id,
-                    method,
-                    url,
-                    request: {
-                        headers,
-                        body: body ?? {},
-                        buffer: isPubSub ?? {},
-                        messageId: isPubSub ? isPubSub.message.messageId : null,
-                        params,
-                        query,
-                    },
-                    response: {
-                        statusCode: reply.statusCode,
-                        payload,
-                    },
-                },
-                null,
-                2,
-            ),
-        );
-
         return payload;
     });
 };
