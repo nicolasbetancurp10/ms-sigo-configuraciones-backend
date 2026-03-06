@@ -12,7 +12,7 @@
     "scripts": {
         "build": "rimraf dist && tsc -p tsconfig.build.json",
         "infra-as-code": "echo Infrastructure as code",
-        "lint": "eslint . --ext .ts --fix",
+        "lint": "eslint . --ext .ts --fix -f unix",
         "format": "prettier --write \"./src/**/*.ts\"",
         "format-check": "prettier --list-different \"./src/**/*.ts\"",
         "dev": "tsc-watch -p tsconfig.build.json --onSuccess \"node dist/infrastructure/api/Server.js\"",
@@ -93,10 +93,7 @@
         "brace-expansion": "2.0.2",
         "cookie": "1.1.1",
         "node-forge": "1.3.2",
-        "@grpc/grpc-js": "1.8.22",
-        "strip-ansi": "6.0.1",
-        "string-width": "4.2.3",
-        "wrap-ansi": "7.0.0"
+        "@grpc/grpc-js": "1.8.22"
     },
     "overrides": {
         "protobufjs": "6.11.4",
