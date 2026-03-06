@@ -13,7 +13,7 @@ ENV YARN_CACHE_FOLDER=/tmp/yarn-cache
 ENV YARN_GLOBAL_FOLDER=/tmp/yarn-global
 
 # Copiar archivos necesarios para la instalación de dependencias con permisos correctos
-COPY --chown=node:node package.json ./
+COPY --chown=node:node package.json ./ yarn.lock ./
 
 # Configurar Yarn para utilizar los directorios de caché temporales y evitar advertencias
 RUN yarn config set global-folder "$YARN_GLOBAL_FOLDER" \
