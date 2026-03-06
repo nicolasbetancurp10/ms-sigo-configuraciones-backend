@@ -1,8 +1,7 @@
-import { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
+import { FastifyInstance} from 'fastify';
 import cors from '@fastify/cors';
 import helmet from '@fastify/helmet';
 import formbody from '@fastify/formbody';
-import { validatePubSub } from '@infrastructure/api';
 import { env } from 'process';
 import { obtenerValidadorCors } from '@util';
 
@@ -41,7 +40,7 @@ export const middlewares = (app: FastifyInstance): void => {
         },
     });
 
-    app.addHook('onSend', async (req, reply, payload) => {
+    app.addHook('onSend', async (_req, reply, payload) => {
         reply.header('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
         return payload;
     });
