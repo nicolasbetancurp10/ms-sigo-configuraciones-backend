@@ -1,19 +1,18 @@
 apiVersion: networking.istio.io/v1beta1
 kind: VirtualService
 metadata:
-    name: example-route
-    namespace: apis
+    name: #{SERVICE_NAME}#-router
 spec:
     hosts:
-        - api-dev.coordiutil.com
+        - #{HOST}#
     gateways:
         - apis/api-gateway
     http:
         - match:
               - uri:
-                    exact: /
+                    prefix: /#{DOMAIN}#/#{SERVICE_NAME}#
           route:
               - destination:
-                    host: example
+                    host: #{SERVICE_NAME}#
                     port:
                         number: 8080
