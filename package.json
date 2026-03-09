@@ -1,6 +1,6 @@
 {
     "name": "cm-hexagonal-nodejs-op-template",
-    "version": "1.1.2",
+    "version": "1.2.0",
     "main": "dist/infrastructure/api/Server.js",
     "description": "Proyecto que contiene la plantilla para los microservicios de Coordinadora",
     "license": "UNLICENSED",
