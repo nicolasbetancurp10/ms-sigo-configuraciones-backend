@@ -11,6 +11,10 @@ module.exports = {
         '!src/**/*.d.ts',
         '!src/application/data/in/**/*.ts',
         '!src/application/data/out/**/*.ts',
+        '!src/domain/interfaces/**',
+        '!src/domain/repository/**/*.ts',
+        '!src/**/index.ts',
+        '!src/**/interfaces/**',
     ],
     moduleNameMapper: {
         '^@application/(.*)$': resolve(__dirname, './src/application/$1'),

@@ -68,7 +68,7 @@ export class EquiposDAO implements EquipoRepository {
     public async getCodigoAsociacion(): Promise<number[]> {
         try {
             const query = `SELECT codigo_asociacion from asociaciones`;
-            const response = await this.db.query<CodigoAsociacionRow[]>(query);
+            const response = await this.db.query<{ codigo_asociacion: number }[]>(query);
             return response.map((e) => e.codigo_asociacion);
         } catch (error: unknown) {
             const { code, message } = parseError(error);
