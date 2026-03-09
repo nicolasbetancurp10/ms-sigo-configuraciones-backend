@@ -6,6 +6,8 @@ module.exports = {
     coverageProvider: 'v8',
     roots: ['<rootDir>/src', '<rootDir>/test'],
     testMatch: ['**/*.steps.ts', '**/*.test.ts'],
+    coverageDirectory: './coverage/',
+    collectCoverage: true,
     collectCoverageFrom: [
         'src/**/*.ts',
         '!src/**/*.d.ts',
