@@ -68,20 +68,13 @@ export class EquipoService {
     async createEquipoFijo(data: iEquiposFijos): Promise<Response<string | null | errorsResponse[] | errorsResponse>> {
         const geo = await this.geo.getGeo(data.direccion, data.codigo_dane);
         if (!geo) return Result.notOk([{ field: 'direccion', cause: 'dirección no georreferenciada' }]);
-        if (
-            (geo.response.latitud === '0' && geo.response.longitud === '0') ||
-            (!geo.response.latitud && !geo.response.longitud)
-        )
+        if ((geo.data.latitud === '0' && geo.data.longitud === '0') || (!geo.data.latitud && !geo.data.longitud))
             return Result.notOk([{ field: 'direccion', cause: 'dirección no georreferenciada' }]);
         if (!data.retry) {
             let equiposResponse = null;
             if (!data.scheduler) {
-                const equipos = EquipoFijoEntity.create(
-                    data,
-                    +geo.response.latitud,
-                    +geo.response.longitud,
-                    geo.response.zona_postal,
-                );
+                console.log('gee subzona', geo.data.subzona);
+                const equipos = EquipoFijoEntity.create(data, +geo.data.latitud, +geo.data.longitud, geo.data.subzona);
                 equiposResponse = await this.equiposApi.createEquipo(equipos);
                 if (!equiposResponse) return Result.notOk('No se pudo crear el equipo');
                 if (equiposResponse.isError) return Result.notOk(equiposResponse.data);
@@ -189,14 +182,11 @@ export class EquipoService {
                 return Result.notOk([{ field: 'codigo_dane', cause: 'El codigo_dane es requerido' }]);
             const geo = await this.geo.getGeo(data.direccion, data.codigo_dane);
             if (!geo) return Result.notOk([{ field: 'direccion', cause: 'dirección no georreferenciada' }]);
-            if (
-                (geo.response.latitud === '0' && geo.response.longitud === '0') ||
-                (!geo.response.latitud && !geo.response.longitud)
-            )
+            if ((geo.data.latitud === '0' && geo.data.longitud === '0') || (!geo.data.latitud && !geo.data.longitud))
                 return Result.notOk([{ field: 'direccion', cause: 'dirección no georreferenciada' }]);
-            data.latitud = +geo.response.latitud;
-            data.longitud = +geo.response.longitud;
-            data.subzona = geo.response.subzona;
+            data.latitud = +geo.data.latitud;
+            data.longitud = +geo.data.longitud;
+            data.subzona = geo.data.subzona;
         }
         if (
             data.visualizacion_widget !== undefined ||

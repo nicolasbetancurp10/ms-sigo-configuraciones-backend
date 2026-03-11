@@ -96,7 +96,7 @@ export class EquipoFijoEntity {
                 id_atributo: 7,
                 nombre_campo: 'codigo_dane',
                 valor: data.codigo_dane,
-                tipo_validacion: 'numerico',
+                tipo_validacion: 'alfanumerico',
             },
             {
                 id_atributo: 8,

@@ -9,6 +9,8 @@ import { GeoApiClient } from '@infrastructure/api-geo/equipos-parametrizacion';
 import { EquiposConsultaApiClient } from '@infrastructure/api-client';
 import { AliadosApiClient } from '@infrastructure/api-client/aliados';
 import { SegmentosApiClient } from '@infrastructure/api-client/segmentos';
+import { AuthTokenManagerProvider } from '@infrastructure/api-client/Auth/ConsultarAuthClient';
+import { AuthTokenProvider } from '@domain/repository/AuthTokenProvider';
 
 export const DEPENDENCY_CONTAINER = new Container();
 
@@ -26,4 +28,7 @@ export const createDependencyContainer = (): void => {
     DEPENDENCY_CONTAINER.bind(SegmentosAppService).toSelf().inSingletonScope();
     DEPENDENCY_CONTAINER.bind(SegmentosApiClient).toSelf().inSingletonScope();
     DEPENDENCY_CONTAINER.bind<AuditoriaRepository>(TYPES.AuditoriaRepository).to(AuditoriaDAO).inSingletonScope();
+    DEPENDENCY_CONTAINER.bind<AuthTokenProvider>(TYPES.AuthTokenProvider)
+        .to(AuthTokenManagerProvider)
+        .inSingletonScope();
 };

@@ -4,4 +4,5 @@ export const TYPES = {
     GtPostgres: Symbol.for('GtPostgres'),
     EquiposRepository: Symbol.for('EquiposRepository'),
     AuditoriaRepository: Symbol.for('AuditoriaRepository'),
+    AuthTokenProvider: Symbol.for('AuthTokenProvider'),
 };

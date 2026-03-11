@@ -1,12 +1,14 @@
-export interface GeoResponse {
+export interface IGeoResponse {
+    data: IGeoResponseData;
+    message: string;
+    code: string;
+    status: string;
     isError: boolean;
-    response: dataResponse;
-    timestamp: string;
 }
 
-interface dataResponse {
-    longitud: string;
+export interface IGeoResponseData {
     latitud: string;
-    zona_postal: string;
+    longitud: string;
     subzona: string;
+    confiabilidad: string;
 }
