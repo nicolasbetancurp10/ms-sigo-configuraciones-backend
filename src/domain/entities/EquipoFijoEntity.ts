@@ -90,7 +90,7 @@ export class EquipoFijoEntity {
                 id_atributo: 4,
                 nombre_campo: 'telefono',
                 valor: data.telefono,
-                tipo_validacion: 'telefono',
+                tipo_validacion: 'numerico',
             },
             {
                 id_atributo: 7,

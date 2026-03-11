@@ -66,7 +66,7 @@ describe('EquipoEditEntity', () => {
             { id_atributo: 17, nombre_campo: 'subzona', valor: 'Centro', tipo_validacion: 'alfanumerico' },
             { id_atributo: 200, nombre_campo: 'nombre', valor: 'Equipo fijo', tipo_validacion: 'nombre' },
             { id_atributo: 500, nombre_campo: 'especializacion', valor: '7', tipo_validacion: 'numericonull' },
-            { id_atributo: 4, nombre_campo: 'telefono', valor: '300123456', tipo_validacion: 'telefono' },
+            { id_atributo: 4, nombre_campo: 'telefono', valor: '300123456', tipo_validacion: 'numerico' },
             { id_atributo: 14, nombre_campo: 'visibilidad_widget', valor: 'false', tipo_validacion: 'buleano' },
         ]);
     });
