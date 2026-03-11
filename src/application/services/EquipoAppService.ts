@@ -73,7 +73,6 @@ export class EquipoService {
         if (!data.retry) {
             let equiposResponse = null;
             if (!data.scheduler) {
-                console.log('gee subzona', geo.data.subzona);
                 const equipos = EquipoFijoEntity.create(data, +geo.data.latitud, +geo.data.longitud, geo.data.subzona);
                 equiposResponse = await this.equiposApi.createEquipo(equipos);
                 if (!equiposResponse) return Result.notOk('No se pudo crear el equipo');

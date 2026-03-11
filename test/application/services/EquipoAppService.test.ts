@@ -6,16 +6,20 @@ const getMock = jest.fn();
 type ApiResult<T> = {
     isError: boolean;
     data: T;
-    timestamp?: string;
+    timestamp?: string | Date;
 };
 
 type GeoResponse = {
-    response: {
+    data: {
         latitud: string;
         longitud: string;
-        zona_postal: string;
         subzona: string;
+        confiabilidad: string;
     };
+    message: string;
+    code: string;
+    status: string;
+    isError: boolean;
 };
 
 type ExistingEquipoInput = {
@@ -166,6 +170,19 @@ import { EquiposConsultaApiClient } from '@infrastructure/api-client';
 import { AliadosApiClient } from '@infrastructure/api-client/aliados';
 import { EquipoService } from '@application/services';
 import { EquipoMovilAliado, IEditEquipos } from '@application/data/in';
+
+const buildGeoOk = (latitud = '6.2', longitud = '-75.5', subzona = 'SZ1'): GeoResponse => ({
+    isError: false,
+    data: {
+        latitud,
+        longitud,
+        subzona,
+        confiabilidad: 'Alta',
+    },
+    message: 'OK',
+    code: '200',
+    status: 'success',
+});
 
 const buildHorarioDia = () => ({
     veinticuatro_horas: false,
@@ -513,14 +530,7 @@ describe('EquipoService', () => {
             const service = new EquipoService();
             const data = buildEquipoFijoData();
 
-            geoApiMock.getGeo.mockResolvedValue({
-                response: {
-                    latitud: '0',
-                    longitud: '0',
-                    zona_postal: '050001',
-                    subzona: 'SZ1',
-                },
-            });
+            geoApiMock.getGeo.mockResolvedValue(buildGeoOk('0', '0'));
 
             const result = await service.createEquipoFijo(data);
 
@@ -534,14 +544,7 @@ describe('EquipoService', () => {
             const service = new EquipoService();
             const data = buildEquipoFijoData();
 
-            geoApiMock.getGeo.mockResolvedValue({
-                response: {
-                    latitud: '6.2',
-                    longitud: '-75.5',
-                    zona_postal: '050001',
-                    subzona: 'SZ1',
-                },
-            });
+            geoApiMock.getGeo.mockResolvedValue(buildGeoOk());
             equiposApiMock.createEquipo.mockResolvedValue(null);
 
             const result = await service.createEquipoFijo(data);
@@ -558,14 +561,7 @@ describe('EquipoService', () => {
             const service = new EquipoService();
             const data = buildEquipoFijoData();
 
-            geoApiMock.getGeo.mockResolvedValue({
-                response: {
-                    latitud: '6.2',
-                    longitud: '-75.5',
-                    zona_postal: '050001',
-                    subzona: 'SZ1',
-                },
-            });
+            geoApiMock.getGeo.mockResolvedValue(buildGeoOk());
             equiposApiMock.createEquipo.mockResolvedValue({
                 isError: true,
                 data: [{ cause: 'fallo' }],
@@ -583,14 +579,7 @@ describe('EquipoService', () => {
             const service = new EquipoService();
             const data = buildEquipoFijoData();
 
-            geoApiMock.getGeo.mockResolvedValue({
-                response: {
-                    latitud: '6.2',
-                    longitud: '-75.5',
-                    zona_postal: '050001',
-                    subzona: 'SZ1',
-                },
-            });
+            geoApiMock.getGeo.mockResolvedValue(buildGeoOk());
             equiposApiMock.createEquipo.mockResolvedValue({
                 isError: false,
                 data: 'Equipo creado',
@@ -612,14 +601,7 @@ describe('EquipoService', () => {
                 id_segmento: undefined,
             };
 
-            geoApiMock.getGeo.mockResolvedValue({
-                response: {
-                    latitud: '6.2',
-                    longitud: '-75.5',
-                    zona_postal: '050001',
-                    subzona: 'SZ1',
-                },
-            });
+            geoApiMock.getGeo.mockResolvedValue(buildGeoOk());
             equiposApiMock.createEquipo.mockResolvedValue({
                 isError: false,
                 data: 'Equipo creado',
@@ -641,14 +623,7 @@ describe('EquipoService', () => {
                 id_segmento: '20',
             };
 
-            geoApiMock.getGeo.mockResolvedValue({
-                response: {
-                    latitud: '6.2',
-                    longitud: '-75.5',
-                    zona_postal: '050001',
-                    subzona: 'SZ1',
-                },
-            });
+            geoApiMock.getGeo.mockResolvedValue(buildGeoOk());
             equiposApiMock.createEquipo.mockResolvedValue({
                 isError: false,
                 data: 'Equipo creado',
@@ -679,14 +654,7 @@ describe('EquipoService', () => {
                 scheduler: true,
             };
 
-            geoApiMock.getGeo.mockResolvedValue({
-                response: {
-                    latitud: '6.2',
-                    longitud: '-75.5',
-                    zona_postal: '050001',
-                    subzona: 'SZ1',
-                },
-            });
+            geoApiMock.getGeo.mockResolvedValue(buildGeoOk());
             equiposApiMock.createEquipo.mockResolvedValue({
                 isError: false,
                 data: 'Equipo creado',
@@ -710,14 +678,7 @@ describe('EquipoService', () => {
                 retry: true,
             };
 
-            geoApiMock.getGeo.mockResolvedValue({
-                response: {
-                    latitud: '6.2',
-                    longitud: '-75.5',
-                    zona_postal: '050001',
-                    subzona: 'SZ1',
-                },
-            });
+            geoApiMock.getGeo.mockResolvedValue(buildGeoOk());
             aliadoApiClientMock.relateAliado.mockResolvedValue({
                 isError: false,
                 data: 'ok',
@@ -789,14 +750,7 @@ describe('EquipoService', () => {
         it('debe retornar error si geo devuelve latitud y longitud inválidas', async () => {
             const service = new EquipoService();
 
-            geoApiMock.getGeo.mockResolvedValue({
-                response: {
-                    latitud: '0',
-                    longitud: '0',
-                    zona_postal: '050001',
-                    subzona: 'SZ1',
-                },
-            });
+            geoApiMock.getGeo.mockResolvedValue(buildGeoOk('0', '0'));
 
             const result = await service.editEquipoFijo({
                 ...buildEditEquipoData(),
