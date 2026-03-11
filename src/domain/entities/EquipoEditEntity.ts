@@ -135,7 +135,7 @@ export class EquipoEditEntity {
                 id_atributo: 4,
                 nombre_campo: 'telefono',
                 valor: String(atributos.telefono),
-                tipo_validacion: 'telefono',
+                tipo_validacion: 'numerico',
             });
         if (atributos.visualizacion_widget === false || atributos.visualizacion_widget === true)
             atributos_adicionales.push({

@@ -24,8 +24,8 @@ export const RATE_LIMIT_MAX = Number(process.env.RATE_LIMIT_MAX) || 250;
 
 export const RATE_LIMIT_TIME_WINDOW = Number(process.env.RATE_LIMIT_TIME_WINDOW) || 60000;
 
-export const AUTH_CLIENT_ID = process.env.AUTH_CLIENT_ID || '';
+export const AUTH_CLIENT_ID = process.env.AUTH_CLIENT_ID ?? '';
 
-export const AUTH_CLIENT_SECRET = process.env.AUTH_CLIENT_SECRET || '';
+export const AUTH_CLIENT_SECRET = process.env.AUTH_CLIENT_SECRET ?? '';
 
-export const ENV_CREDENTIAL = process.env.ENV_CREDENTIAL || '';
+export const ENV_CREDENTIAL = process.env.ENV_CREDENTIAL ?? '';
