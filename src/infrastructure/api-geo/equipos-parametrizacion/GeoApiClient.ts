@@ -1,7 +1,7 @@
 import 'reflect-metadata';
 import { inject, injectable } from 'inversify';
 import got from 'got';
-import { GEO_REFERENCIACION } from '@util';
+import { AUTH_CLIENT_ID, AUTH_CLIENT_SECRET, ENV_CREDENTIAL, GEO_REFERENCIACION } from '@util';
 import { TYPES } from '@configuration/Types';
 import { AuthTokenProvider } from '@domain/repository/AuthTokenProvider';
 import { IGeoResponse } from './interfaces/GeoResponse';
@@ -19,6 +19,10 @@ export class GeoApiClient {
                 codigo_dane_ciudad,
             };
             const token = await this.tokenProvider.getToken();
+            console.error('token obtenido', token);
+            console.error('token ENV_CREDENTIAL', ENV_CREDENTIAL);
+            console.error('token AUTH_CLIENT_ID', AUTH_CLIENT_ID);
+            console.error('token AUTH_CLIENT_SECRET', AUTH_CLIENT_SECRET);
             const response = await got.post<IGeoResponse>({
                 headers: {
                     'Content-Type': 'application/json',
