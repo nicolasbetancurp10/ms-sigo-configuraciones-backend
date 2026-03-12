@@ -33,3 +33,4 @@ coverage
 .local.env
 
 .yarn.lock
+.npmrc
