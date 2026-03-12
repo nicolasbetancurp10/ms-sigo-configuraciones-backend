@@ -67,6 +67,7 @@ export class EquipoService {
     }
     async createEquipoFijo(data: iEquiposFijos): Promise<Response<string | null | errorsResponse[] | errorsResponse>> {
         const geo = await this.geo.getGeo(data.direccion, data.codigo_dane);
+        console.error('prueba de logs', geo);
         if (!geo) return Result.notOk([{ field: 'direccion', cause: 'dirección no georreferenciada' }]);
         if ((geo.data.latitud === '0' && geo.data.longitud === '0') || (!geo.data.latitud && !geo.data.longitud))
             return Result.notOk([{ field: 'direccion', cause: 'dirección no georreferenciada' }]);
